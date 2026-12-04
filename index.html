@@ -538,11 +538,63 @@
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-md);
-      padding: 1.1rem;
+      overflow: hidden;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
+    }
+
+    .game-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-warm-tint);
+      cursor: zoom-in;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .game-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .game-media:hover img {
+      transform: scale(1.03);
+    }
+
+    .ref-badge {
+      position: absolute;
+      left: 0.6rem;
+      top: 0.6rem;
+      background: rgba(43, 41, 36, 0.72);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .game-body {
+      padding: 1rem 1.1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
       gap: 0.5rem;
+      flex: 1;
+    }
+
+    .ref-notice {
+      background: var(--blue-soft);
+      border: 1px solid #c5dff3;
+      border-left: 4px solid var(--blue-main);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.88rem;
+      color: var(--ink-primary);
     }
 
     .game-top {
@@ -1135,64 +1187,98 @@
         <p class="section-lead">配合海报「认识圣经」与「游戏」时段，每轮仅需 30–60 秒，让每位幼儿都有机会轮流上台操作。</p>
       </div>
 
+      <div class="ref-notice">
+        <strong>※ 温馨提示：</strong>以下 5 张配图均为<strong>概念参考图</strong>，用于帮助老师快速想象游戏氛围。目前网页尚未正式开发执行，最终成品的互动画面、按钮布局与动态效果将依 4–5 岁触控体验进一步优化，与参考图会有所不同。
+      </div>
+
       <div class="games-grid">
         <div class="game-card">
-          <div class="game-top">
-            <h3 class="game-title">💖 点点接恩典</h3>
-            <span class="age-badge age-4">4岁首选</span>
+          <div class="game-media" data-lightbox="proposal_images/game_01_catch.jpg" data-caption="【概念参考图】点点接恩典：点击飘落的爱心、星星与礼物，点亮大彩虹（实际开发画面将有所不同）" role="button" tabindex="0" aria-label="点击放大查看点点接恩典概念参考图">
+            <img src="proposal_images/game_01_catch.jpg" alt="点点接恩典概念参考图：爱心、星星、小礼物和花朵在彩虹下飘落" loading="lazy" />
+            <span class="ref-badge">概念参考图</span>
           </div>
-          <p class="game-desc">爱心、星星、小礼物从天空缓缓飘落，单指点破变成鲜花，集满 10 颗点亮大彩虹。</p>
-          <div class="game-meta">
-            <span>📖 <strong>教学点：</strong>上帝源源不断的恩典与爱</span>
-            <span>👏 <strong>全班互动：</strong>一起大声数“1、2、3…10！”</span>
-          </div>
-        </div>
-
-        <div class="game-card">
-          <div class="game-top">
-            <h3 class="game-title">🌟 影子找朋友</h3>
-            <span class="age-badge age-4">4岁首选</span>
-          </div>
-          <p class="game-desc">上方 3 个大剪影（圣经、十字架、圣诞树），点选或拖入对应彩色图标，瞬间变亮弹跳。</p>
-          <div class="game-meta">
-            <span>📖 <strong>教学点：</strong>耶稣是真光，照亮黑暗</span>
-            <span>👏 <strong>全班互动：</strong>一起猜剪影是什么图案</span>
+          <div class="game-body">
+            <div class="game-top">
+              <h3 class="game-title">💖 点点接恩典</h3>
+              <span class="age-badge age-4">4岁首选</span>
+            </div>
+            <p class="game-desc">爱心、星星、小礼物从天空缓缓飘落，单指点破变成鲜花，集满 10 颗点亮大彩虹。</p>
+            <div class="game-meta">
+              <span>📖 <strong>教学点：</strong>上帝源源不断的恩典与爱</span>
+              <span>👏 <strong>全班互动：</strong>一起大声数“1、2、3…10！”</span>
+            </div>
           </div>
         </div>
 
         <div class="game-card">
-          <div class="game-top">
-            <h3 class="game-title">🧩 巨块拼图乐</h3>
-            <span class="age-badge age-45">4–5岁</span>
+          <div class="game-media" data-lightbox="proposal_images/game_02_shadow.jpg" data-caption="【概念参考图】影子找朋友：把彩色圣经图标配对到上方剪影（实际开发画面将有所不同）" role="button" tabindex="0" aria-label="点击放大查看影子找朋友概念参考图">
+            <img src="proposal_images/game_02_shadow.jpg" alt="影子找朋友概念参考图：上方为圣经、十字架、圣诞树剪影，下方为对应彩色图标" loading="lazy" />
+            <span class="ref-badge">概念参考图</span>
           </div>
-          <p class="game-desc">仅 4 块超大拼图（2 幅主题图可切：耶稣拥抱幼儿 / 彩虹十字架），拖拽或点击自动磁吸归位。</p>
-          <div class="game-meta">
-            <span>📖 <strong>教学点：</strong>上帝的救赎计划完整美好</span>
-            <span>👏 <strong>全班互动：</strong>台下帮忙指方向“放上面！”</span>
-          </div>
-        </div>
-
-        <div class="game-card">
-          <div class="game-top">
-            <h3 class="game-title">🃏 圣经翻翻乐</h3>
-            <span class="age-badge age-45">4–5岁</span>
-          </div>
-          <p class="game-desc">6 张超大翻翻卡（2×3），图案为十字架、圣经、爱心、小羊、圣诞树、星星，配对成功放烟花。</p>
-          <div class="game-meta">
-            <span>📖 <strong>教学点：</strong>认识圣经与救赎记号</span>
-            <span>👏 <strong>全班互动：</strong>台下当“军师”帮忙记位置</span>
+          <div class="game-body">
+            <div class="game-top">
+              <h3 class="game-title">🌟 影子找朋友</h3>
+              <span class="age-badge age-4">4岁首选</span>
+            </div>
+            <p class="game-desc">上方 3 个大剪影（圣经、十字架、圣诞树），点选或拖入对应彩色图标，瞬间变亮弹跳。</p>
+            <div class="game-meta">
+              <span>📖 <strong>教学点：</strong>耶稣是真光，照亮黑暗</span>
+              <span>👏 <strong>全班互动：</strong>一起猜剪影是什么图案</span>
+            </div>
           </div>
         </div>
 
         <div class="game-card">
-          <div class="game-top">
-            <h3 class="game-title">🐑 小羊找耶稣</h3>
-            <span class="age-badge age-5">5岁进阶</span>
+          <div class="game-media" data-lightbox="proposal_images/game_03_puzzle.jpg" data-caption="【概念参考图】巨块拼图乐：4 块超大磁吸拼图，拼出十字架与彩虹（实际开发画面将有所不同）" role="button" tabindex="0" aria-label="点击放大查看巨块拼图乐概念参考图">
+            <img src="proposal_images/game_03_puzzle.jpg" alt="巨块拼图乐概念参考图：4块超大木质拼图拼出彩虹与金色十字架" loading="lazy" />
+            <span class="ref-badge">概念参考图</span>
           </div>
-          <p class="game-desc">超宽容草地弯路，手指滑行（或分段点击沿途小花）带迷路小羊走回牧羊人耶稣身边，发出“咩～”欢呼。</p>
-          <div class="game-meta">
-            <span>📖 <strong>教学点：</strong>耶稣寻找并带回迷路小羊</span>
-            <span>👏 <strong>全班互动：</strong>全班齐喊“加油！小羊回家啦！”</span>
+          <div class="game-body">
+            <div class="game-top">
+              <h3 class="game-title">🧩 巨块拼图乐</h3>
+              <span class="age-badge age-45">4–5岁</span>
+            </div>
+            <p class="game-desc">仅 4 块超大拼图（2 幅主题图可切：耶稣拥抱幼儿 / 彩虹十字架），拖拽或点击自动磁吸归位。</p>
+            <div class="game-meta">
+              <span>📖 <strong>教学点：</strong>上帝的救赎计划完整美好</span>
+              <span>👏 <strong>全班互动：</strong>台下帮忙指方向“放上面！”</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-card">
+          <div class="game-media" data-lightbox="proposal_images/game_04_memory.jpg" data-caption="【概念参考图】圣经翻翻乐：6 张超大卡片配对圣经图案（实际开发画面将有所不同）" role="button" tabindex="0" aria-label="点击放大查看圣经翻翻乐概念参考图">
+            <img src="proposal_images/game_04_memory.jpg" alt="圣经翻翻乐概念参考图：6张圆角大卡片排列在草地上，翻开小羊和爱心配对" loading="lazy" />
+            <span class="ref-badge">概念参考图</span>
+          </div>
+          <div class="game-body">
+            <div class="game-top">
+              <h3 class="game-title">🃏 圣经翻翻乐</h3>
+              <span class="age-badge age-45">4–5岁</span>
+            </div>
+            <p class="game-desc">6 张超大翻翻卡（2×3），图案为十字架、圣经、爱心、小羊、圣诞树、星星，配对成功放烟花。</p>
+            <div class="game-meta">
+              <span>📖 <strong>教学点：</strong>认识圣经与救赎记号</span>
+              <span>👏 <strong>全班互动：</strong>台下当“军师”帮忙记位置</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-card">
+          <div class="game-media" data-lightbox="proposal_images/game_05_sheep.jpg" data-caption="【概念参考图】小羊找耶稣：沿着宽宽的草地小路带迷路小羊回到耶稣怀抱（实际开发画面将有所不同）" role="button" tabindex="0" aria-label="点击放大查看小羊找耶稣概念参考图">
+            <img src="proposal_images/game_05_sheep.jpg" alt="小羊找耶稣概念参考图：可爱小白羊沿着开满花朵的草地小路走向张开双臂的耶稣" loading="lazy" />
+            <span class="ref-badge">概念参考图</span>
+          </div>
+          <div class="game-body">
+            <div class="game-top">
+              <h3 class="game-title">🐑 小羊找耶稣</h3>
+              <span class="age-badge age-5">5岁进阶</span>
+            </div>
+            <p class="game-desc">超宽容草地弯路，手指滑行（或分段点击沿途小花）带迷路小羊走回牧羊人耶稣身边，发出“咩～”欢呼。</p>
+            <div class="game-meta">
+              <span>📖 <strong>教学点：</strong>耶稣寻找并带回迷路小羊</span>
+              <span>👏 <strong>全班互动：</strong>全班齐喊“加油！小羊回家啦！”</span>
+            </div>
           </div>
         </div>
       </div>
