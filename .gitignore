@@ -1,0 +1,7 @@
+# Keep private notes and poster with QR codes local
+chat.md
+assets/
+WhatsApp Image*.jpeg
+*.tmp
+.DS_Store
+Thumbs.db
