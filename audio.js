@@ -338,6 +338,15 @@ window.VBSAudio = (() => {
       const n2 = pool[Math.floor(Math.random() * pool.length)];
       celesta(n1, 0, 0.32, 0.075);
       celesta(n2, 0.07, 0.38, 0.065);
+    },
+
+    // 8-Key Playable Rainbow Star Piano (Do Re Mi Fa Sol La Ti High-Do!)
+    pianoStar(idx = 0) {
+      const scale = [N.C5, N.D5, N.E5, N.F5, N.G5, N.A5, N.B5, N.C6];
+      const lowScale = [N.C4, N.D4, N.E4, N.F4, N.G4, N.A4, N.B4, N.C5];
+      const i = Math.max(0, Math.min(7, idx));
+      celesta(scale[i], 0, 0.78, 0.24);
+      harp(lowScale[i], 0, 0.85, 0.13);
     }
   };
 

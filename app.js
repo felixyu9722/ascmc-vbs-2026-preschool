@@ -47,33 +47,33 @@
     if (!AudioFX.getSfx()) return;
     stopVoice();
 
-    // If user explicitly switched top bar to English ('en'), speak English via Web Speech
-    if (langMode === 'en' && enFallback && 'speechSynthesis' in window) {
-      try {
-        const u = new SpeechSynthesisUtterance(enFallback);
-        u.lang = 'en-US';
-        u.rate = 0.92;
-        window.speechSynthesis.speak(u);
-      } catch (_) {}
+    // Play bundled real human female voice MP3 — English (`voices/en/*.mp3`) in EN mode, Mandarin (`voices/*.mp3`) otherwise!
+    if (clipId) {
+      const folder = (langMode === 'en') ? 'voices/en' : 'voices';
+      const player = new window.Audio(`${folder}/${clipId}.mp3`);
+      currentVoiceAudio = player;
+      document.querySelectorAll('.speak-btn').forEach(b => b.classList.add('speaking-now'));
+
+      player.onended = () => {
+        document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking-now'));
+        if (currentVoiceAudio === player) currentVoiceAudio = null;
+      };
+      player.onerror = () => {
+        document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking-now'));
+        // Fallback to Web Speech only if MP3 failed
+        if (langMode === 'en' && enFallback && 'speechSynthesis' in window) {
+          try { const u = new SpeechSynthesisUtterance(enFallback); u.lang = 'en-US'; u.rate = 0.92; window.speechSynthesis.speak(u); } catch (_) {}
+        }
+      };
+      player.play().catch(() => {
+        document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking-now'));
+      });
       return;
     }
 
-    // Play bundled real human Mandarin female voice MP3!
-    if (!clipId) return;
-    const player = new window.Audio(`voices/${clipId}.mp3`);
-    currentVoiceAudio = player;
-    document.querySelectorAll('.speak-btn').forEach(b => b.classList.add('speaking-now'));
-
-    player.onended = () => {
-      document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking-now'));
-      if (currentVoiceAudio === player) currentVoiceAudio = null;
-    };
-    player.onerror = () => {
-      document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking-now'));
-    };
-    player.play().catch(() => {
-      document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking-now'));
-    });
+    if (langMode === 'en' && enFallback && 'speechSynthesis' in window) {
+      try { const u = new SpeechSynthesisUtterance(enFallback); u.lang = 'en-US'; u.rate = 0.92; window.speechSynthesis.speak(u); } catch (_) {}
+    }
   }
 
   // ==========================================================================
@@ -446,46 +446,75 @@
   function applyLangUI() {
     document.querySelectorAll('.lang-opt').forEach(b => b.classList.toggle('active', b.dataset.lang === langMode));
     document.getElementById('home-main-title').textContent = UI_STRINGS.mainTitle[langMode];
+    document.getElementById('church-header-text').textContent = langMode === 'en' ? 'Alor Setar Methodist · Sunday School' : '亚罗士打卫理公会 · 主日学';
     document.getElementById('nav-d1').textContent = UI_STRINGS.navD1[langMode];
     document.getElementById('nav-d2').textContent = UI_STRINGS.navD2[langMode];
     document.getElementById('nav-d3').textContent = UI_STRINGS.navD3[langMode];
     document.getElementById('nav-games').textContent = UI_STRINGS.navGames[langMode];
 
+    const g2s = document.getElementById('g2-tag-shadow');
+    const g2t = document.getElementById('g2-tag-token');
+    if (g2s) g2s.textContent = langMode === 'en' ? '☁️ Match the Shadows' : '☁️ 影子配对区';
+    if (g2t) g2t.textContent = langMode === 'en' ? '🎨 Tap a Picture to Pick Up' : '🎨 彩色图案区（点一下拿起）';
+
+    const g3r = document.getElementById('g3-random-btn');
+    if (g3r) g3r.textContent = langMode === 'en' ? '🎲 Random' : '🎲 随机换图';
+
+    const g7c = document.getElementById('g7-clear-btn');
+    if (g7c) g7c.textContent = langMode === 'en' ? '🧹 Clear Colors' : '🧹 清空重涂这张';
+
+    const celSpk = document.getElementById('cel-speak-label');
+    const celBck = document.getElementById('cel-back-label');
+    if (celSpk) celSpk.textContent = langMode === 'en' ? 'Read Bible Verse' : '朗读圣经金句';
+    if (celBck) celBck.textContent = langMode === 'en' ? 'Back' : '返回';
+
     document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (UI_STRINGS[k]) el.textContent = UI_STRINGS[k][langMode]; });
     document.querySelectorAll('[data-gtitle]').forEach(el => { const k = el.dataset.gtitle; if (UI_STRINGS.gTitles[k]) el.textContent = UI_STRINGS.gTitles[k][langMode]; });
     document.querySelectorAll('.st-main-zh').forEach(el => { el.style.display = (langMode === 'en') ? 'none' : 'block'; });
     document.querySelectorAll('.st-main-en').forEach(el => { el.style.display = (langMode === 'zh') ? 'none' : 'block'; });
-    if (currentScreen === 'screen-story') refreshStoryNarrator();
+    buildBibleTreasureBox();
+    if (currentScreen === 'screen-story') { renderStoryTabs(); refreshStoryNarrator(); }
   }
 
   document.querySelectorAll('.lang-opt').forEach(btn => {
-    btn.addEventListener('click', () => { langMode = btn.dataset.lang; AudioFX.sfx.bubble(3); applyLangUI(); });
+    btn.addEventListener('click', () => {
+      langMode = btn.dataset.lang;
+      AudioFX.sfx.bubble(3);
+      applyLangUI();
+      if (currentScreen === 'screen-g5') initG5();
+      else if (currentScreen === 'screen-g7') initG7();
+      else if (currentScreen === 'screen-g8') initG8();
+    });
   });
 
-  // Preschool Bible Treasure Box (With Bundled Real Female Mandarin MP3s!)
+  // Preschool Bible Treasure Box (With Bundled Chinese & English Human Voice MP3s!)
   const BIBLE_TREASURES = [
-    { clip: 'v_gen1_1',  icon: 'sun',        ref: '创世记 1章1节',    zh: '起初，上帝创造天地。', en: 'In the beginning, God created the heavens and the earth.' },
-    { clip: 'v_1jn4_19', icon: 'sparkheart', ref: '约翰一书 4章19节',  zh: '我们爱，因为上帝先爱我们。', en: 'We love because God first loved us.' },
-    { clip: 'v_jhn14_6', icon: 'rainbow',    ref: '约翰福音 14章6节',  zh: '耶稣说：“我就是道路、真理、生命。”', en: 'Jesus said, "I am the way, the truth, and the life."' },
-    { clip: 'v_ps23_1',  icon: 'sheep',      ref: '诗篇 23篇1节',     zh: '耶和华是我的牧者，我必不至缺乏。', en: 'The Lord is my shepherd; I have everything I need.' },
-    { clip: 'v_mrk10_14',icon: 'crown',      ref: '马可福音 10章14节', zh: '耶稣说：“让小孩子到我这里来，不要禁止他们。”', en: 'Jesus said, "Let the little children come to Me."' },
-    { clip: 'v_jer31_3', icon: 'glowstar',   ref: '耶利米书 31章3节',  zh: '上帝说：“我以永远的爱爱你！”', en: 'God says, "I have loved you with an everlasting love!"' }
+    { clip: 'v_gen1_1',  icon: 'sun',        ref: '创世记 1章1节',    refEn: 'Genesis 1:1',   zh: '起初，上帝创造天地。', en: 'In the beginning, God created the heavens and the earth.' },
+    { clip: 'v_1jn4_19', icon: 'sparkheart', ref: '约翰一书 4章19节',  refEn: '1 John 4:19',   zh: '我们爱，因为上帝先爱我们。', en: 'We love because God first loved us.' },
+    { clip: 'v_jhn14_6', icon: 'rainbow',    ref: '约翰福音 14章6节',  refEn: 'John 14:6',     zh: '耶稣说：“我就是道路、真理、生命。”', en: 'Jesus said, "I am the way, the truth, and the life."' },
+    { clip: 'v_ps23_1',  icon: 'sheep',      ref: '诗篇 23篇1节',     refEn: 'Psalm 23:1',    zh: '耶和华是我的牧者，我必不至缺乏。', en: 'The Lord is my shepherd; I have everything I need.' },
+    { clip: 'v_mrk10_14',icon: 'crown',      ref: '马可福音 10章14节', refEn: 'Mark 10:14',    zh: '耶稣说：“让小孩子到我这里来，不要禁止他们。”', en: 'Jesus said, "Let the little children come to Me."' },
+    { clip: 'v_jer31_3', icon: 'glowstar',   ref: '耶利米书 31章3节',  refEn: 'Jeremiah 31:3', zh: '上帝说：“我以永远的爱爱你！”', en: 'God says, "I have loved you with an everlasting love!"' }
   ];
 
   function buildBibleTreasureBox() {
     const list = document.getElementById('bible-box-list');
+    if (!list) return;
     list.innerHTML = '';
     BIBLE_TREASURES.forEach(v => {
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'bible-verse-card';
       card.style.margin = '0'; card.style.textAlign = 'left';
+      const showZh = langMode !== 'en';
+      const showEn = langMode !== 'zh';
       card.innerHTML = `
         <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:4px;">
           <span style="font-size:1.7rem;">${icon3d(v.icon)}</span>
-          <span class="bv-ref">📖 《${v.ref}》</span>
+          <span class="bv-ref">📖 ${langMode === 'en' ? v.refEn : `《${v.ref}》`}</span>
         </div>
-        <p class="bv-zh" style="font-size:clamp(1rem,2.1vmin,1.35rem);">${v.zh}</p>`;
+        ${showZh ? `<p class="bv-zh" style="font-size:clamp(1rem,2.1vmin,1.32rem);">${v.zh}</p>` : ''}
+        ${showEn ? `<p class="bv-en" style="font-size:clamp(0.9rem,1.8vmin,1.1rem);">${v.en}</p>` : ''}`;
       card.addEventListener('click', () => {
         AudioFX.sfx.sparkle();
         playVoiceClip(v.clip, v.en, true);
@@ -528,41 +557,117 @@
   document.getElementById('gospelToast').addEventListener('click', () => playVoiceClip(curHomeMsg.clip, curHomeMsg.en, true));
 
   // ==========================================================================
-  // STARS, NAVIGATION & SCRIPTURE MODAL
+  // 8 PLAYABLE RAINBOW PIANO STARS (Do Re Mi Fa Sol La Ti High-Do!) + MODALS
   // ==========================================================================
+  const PIANO_COLORS = ['#ff595e', '#ff922b', '#f59f00', '#40c057', '#15aabf', '#339af0', '#845ef7', '#f06595'];
+  const PIANO_NAMES  = ['♪ Do', '♫ Re', '♪ Mi', '♫ Fa', '♪ Sol', '♫ La', '♪ Ti', '♫ Do!'];
+  let pianoSliding = false, lastPianoIdx = -1;
+
+  function triggerPianoStar(btn) {
+    if (!btn) return;
+    const i = Number(btn.dataset.star);
+    AudioFX.ensureCtx();
+    AudioFX.sfx.pianoStar(i);
+
+    const col = PIANO_COLORS[i % PIANO_COLORS.length];
+    btn.style.setProperty('--key-glow', col);
+    btn.classList.add('playing-key');
+    setTimeout(() => btn.classList.remove('playing-key'), 260);
+
+    const r = btn.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    burstSprites(cx, cy + 8, 8, ['glowstar', 'sparkles']);
+
+    const pop = document.createElement('div');
+    pop.className = 'piano-note-pop';
+    pop.style.left = `${cx}px`;
+    pop.style.top = `${r.bottom + 8}px`;
+    pop.style.background = col;
+    pop.textContent = PIANO_NAMES[i] || '♪';
+    document.body.appendChild(pop);
+    setTimeout(() => pop.remove(), 750);
+  }
+
   function syncStars() {
-    stars.forEach((lit, i) => document.getElementById(`star-${i}`)?.classList.toggle('lit', !!lit));
     localStorage.setItem('vbs2026_stars', JSON.stringify(stars));
   }
   function awardStar(idx) { stars[idx] = true; syncStars(); }
-  document.querySelectorAll('.star-slot').forEach(btn => {
-    btn.addEventListener('pointerdown', () => { const i = Number(btn.dataset.star); stars[i] = !stars[i]; syncStars(); AudioFX.sfx.woodSnap(i + 2); });
+
+  const pianoBar = document.getElementById('pianoStarBar');
+  pianoBar.addEventListener('pointerdown', e => {
+    const btn = e.target.closest('.piano-star');
+    if (!btn) return;
+    e.preventDefault(); e.stopPropagation();
+    pianoSliding = true;
+    lastPianoIdx = Number(btn.dataset.star);
+    triggerPianoStar(btn);
   });
-  syncStars();
+  window.addEventListener('pointermove', e => {
+    if (!pianoSliding) return;
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    const btn = el?.closest?.('.piano-star');
+    if (btn) {
+      const idx = Number(btn.dataset.star);
+      if (idx !== lastPianoIdx) {
+        lastPianoIdx = idx;
+        triggerPianoStar(btn);
+      }
+    }
+  });
+  ['pointerup', 'pointercancel'].forEach(ev => window.addEventListener(ev, () => { pianoSliding = false; lastPianoIdx = -1; }));
 
   function openModal(id) { document.getElementById(id).classList.add('open'); }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
+  // Complete bilingual Scripture lookup by verseClip so EVERY game & story displays + speaks English in EN mode!
+  const VERSE_EN_LOOKUP = {
+    v_gen1_1:   { refEn: 'Genesis 1:1',    en: 'In the beginning, God created the heavens and the earth.' },
+    v_gen1_29:  { refEn: 'Genesis 1:29',   en: 'God said, "I give you every seed-bearing plant and fruit tree for food."' },
+    v_gen1_31:  { refEn: 'Genesis 1:31',   en: 'God saw all that He had made, and it was very good.' },
+    v_gen7_9:   { refEn: 'Genesis 7:9',    en: 'Pairs of animals came to Noah and entered the ark, just as God commanded.' },
+    v_gen9_13:  { refEn: 'Genesis 9:13',   en: 'I have set My rainbow in the clouds as the sign of My promise.' },
+    v_ps23_1:   { refEn: 'Psalm 23:1',     en: 'The Lord is my shepherd; I have everything I need.' },
+    v_ps23_2:   { refEn: 'Psalm 23:2',     en: 'He lets me rest in green meadows and leads me beside peaceful streams.' },
+    v_ps119_11: { refEn: 'Psalm 119:11',   en: 'I have hidden Your word in my heart, that I might not sin against You.' },
+    v_ps136_1:  { refEn: 'Psalm 136:1',    en: 'Give thanks to the Lord, for He is good! His faithful love endures forever!' },
+    v_ecc3_11:  { refEn: 'Ecclesiastes 3:11', en: 'God has made everything beautiful in its time.' },
+    v_jer31_3:  { refEn: 'Jeremiah 31:3',  en: 'God says, "I have loved you with an everlasting love!"' },
+    v_mat2_11:  { refEn: 'Matthew 2:11',   en: 'They bowed down and worshiped Baby Jesus, and offered Him gifts.' },
+    v_mrk10_14: { refEn: 'Mark 10:14',     en: 'Jesus said, "Let the little children come to Me, and do not hinder them."' },
+    v_luk2_11:  { refEn: 'Luke 2:11',      en: 'Today in the town of David a Savior has been born to you; He is Christ the Lord.' },
+    v_jhn6_9:   { refEn: 'John 6:9',       en: 'Here is a boy with five small barley loaves and two small fish.' },
+    v_jhn6_11:  { refEn: 'John 6:11',      en: 'Jesus took the loaves, gave thanks, and shared them with everyone.' },
+    v_jhn8_12:  { refEn: 'John 8:12',      en: 'Jesus said, "I am the light of the world."' },
+    v_jhn14_6:  { refEn: 'John 14:6',      en: 'Jesus said, "I am the way, the truth, and the life."' },
+    v_act20_35: { refEn: 'Acts 20:35',     en: 'Remember the words of the Lord Jesus: "It is more blessed to give than to receive."' },
+    v_1jn4_19:  { refEn: '1 John 4:19',    en: 'We love because God first loved us.' }
+  };
+
   let celAgainFn = null, celBackId = 'screen-home', activeVerse = { clip: '', en: '' };
 
-  function celebrate({ icons = ['party', 'rainbow', 'sparkheart'], praiseZh, verseClip, verseRef, verseZh, verseEn = '', againLabel = '下一位小朋友', onAgain, backTo = 'screen-home' }) {
+  function celebrate({ icons = ['party', 'rainbow', 'sparkheart'], praiseZh, praiseEn = 'Wonderful Job! Praise the Lord!', verseClip, verseRef, verseZh, verseEn = '', againLabel = '下一位小朋友', againLabelEn = 'Next Player ➔', onAgain, backTo = 'screen-home' }) {
     clearCarry();
+    const vLookup = VERSE_EN_LOOKUP[verseClip] || {};
+    const finalEn = verseEn || vLookup.en || '';
+    const finalRefEn = vLookup.refEn || verseRef;
+
     document.getElementById('cel-icons').innerHTML = icons.map(n => icon3d(n)).join('');
-    document.getElementById('cel-headline').textContent = praiseZh;
-    document.getElementById('cel-bv-ref').textContent = `📖 圣经金句 · 《${verseRef}》`;
+    document.getElementById('cel-headline').textContent = (langMode === 'en') ? praiseEn : praiseZh;
+    document.getElementById('cel-bv-ref').textContent = (langMode === 'en') ? `📖 Holy Bible · ${finalRefEn}` : `📖 圣经金句 · 《${verseRef}》`;
     document.getElementById('cel-bv-zh').textContent = `“${verseZh}”`;
-    document.getElementById('cel-bv-en').textContent = verseEn;
-    document.getElementById('cel-bv-en').style.display = (langMode === 'zh' || !verseEn) ? 'none' : 'block';
-    document.getElementById('cel-again-label').textContent = againLabel;
+    document.getElementById('cel-bv-zh').style.display = (langMode === 'en') ? 'none' : 'block';
+    document.getElementById('cel-bv-en').textContent = finalEn;
+    document.getElementById('cel-bv-en').style.display = (langMode === 'zh' || !finalEn) ? 'none' : 'block';
+    document.getElementById('cel-again-label').textContent = (langMode === 'en') ? againLabelEn : againLabel;
 
     celAgainFn = onAgain;
     celBackId = backTo;
-    activeVerse = { clip: verseClip, en: verseEn };
+    activeVerse = { clip: verseClip, en: finalEn };
 
     openModal('cel-modal');
     AudioFX.sfx.fanfare();
     burstSprites(window.innerWidth / 2, window.innerHeight * 0.34, 52, ['sparkheart', 'glowstar', 'tulip', 'sparkles']);
-    playVoiceClip(verseClip, verseEn, false);
+    playVoiceClip(verseClip, finalEn, false);
   }
 
   const readScriptureNow = () => playVoiceClip(activeVerse.clip, activeVerse.en, true);
@@ -951,12 +1056,15 @@
           <div id="s23-bv" style="position:absolute;width:14%;height:148%;left:56%;border-radius:14px;background:linear-gradient(180deg,#ffe066,#e08700);border:4px solid #fff;opacity:0;transition:opacity 250ms;"></div>
         </div>
 
-        <div id="s23-child" style="position:absolute;bottom:44%;left:11%;width:clamp(80px,14.5vmin,126px);height:clamp(104px,19vmin,162px);z-index:16;transition:left 340ms ease;">${SVG.singleChild}</div>
-        <div id="s23-jesus" style="position:absolute;bottom:43%;right:5%;width:clamp(114px,21vmin,182px);height:clamp(120px,22vmin,192px);z-index:16;">${SVG.jesus}</div>
+        <button type="button" id="s23-child" class="s23-child-btn" style="position:absolute;bottom:44%;left:11%;width:clamp(80px,14.5vmin,126px);height:clamp(104px,19vmin,162px);z-index:20;transition:left 340ms ease, transform 220ms ease;">
+          <span id="s23-tap-me" class="s23-tap-badge" style="display:none;">👆 点我过桥！</span>
+          ${SVG.singleChild}
+        </button>
+        <div id="s23-jesus" style="position:absolute;bottom:43%;right:5%;width:clamp(114px,21vmin,182px);height:clamp(120px,22vmin,192px);z-index:16;cursor:pointer;">${SVG.jesus}</div>
 
         <button type="button" class="toy-btn toy-coral story-cta-btn" id="s23-walk" style="display:none;bottom:auto;top:7%;">
           <span style="width:1.4em;height:1.4em;display:inline-block;">${SVG.footprints}</span>
-          <span>点脚印走过十字架桥到耶稣怀里！</span>
+          <span>点小朋友或点这里，走过十字架天桥！</span>
         </button>
 
         <div id="s23-tray" style="position:absolute;bottom:4%;left:50%;transform:translateX(-50%);z-index:22;display:flex;gap:2.4vmin;">
@@ -981,12 +1089,17 @@
         zone.style.borderStyle = 'solid'; zone.style.borderColor = '#fff3a1';
         zone.style.background = 'radial-gradient(circle,rgba(255,232,117,0.6) 0%,transparent 75%)';
         document.getElementById('s23-walk').style.display = 'inline-flex';
+        const childBtn = document.getElementById('s23-child');
+        const tapBadge = document.getElementById('s23-tap-me');
+        childBtn.classList.add('bridge-ready');
+        tapBadge.textContent = langMode === 'en' ? '👆 Tap Me!' : '👆 点我过桥！';
+        tapBadge.style.display = 'inline-block';
         AudioFX.sfx.fanfare();
         burstSprites(window.innerWidth * 0.5, window.innerHeight * 0.55, 45, ['glowstar', 'sparkheart']);
         setNarrator('s23_2',
-          '哇！变成闪闪发光的金色十字架天桥啦！快点发光的脚印按钮，一步一步走到耶稣温暖的怀抱里吧！',
-          'Wow! A glowing golden Cross bridge! Tap the footprints button to walk right into Jesus’ loving arms!',
-          '全班一起拍手数“一、二、三、四——耶稣抱抱！”'
+          '哇！变成闪闪发光的金色十字架天桥啦！快点一点小朋友，一步一步走过十字架天桥，回到耶稣温暖的怀抱里吧！',
+          'Wow! A glowing golden Cross bridge! Now tap the little child to walk step by step into Jesus’ loving arms!',
+          '请小朋友直接点画面上的小人物（或上方脚印按钮），一步一步走过十字架天桥！'
         );
       }
     }
@@ -1002,30 +1115,50 @@
       });
     });
 
-    document.getElementById('s23-walk').addEventListener('pointerdown', e => {
-      e.preventDefault(); steps++;
-      const xs = ['27%', '43%', '58%', '73%'];
+    function stepChildAcross(e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      AudioFX.ensureCtx();
       const child = document.getElementById('s23-child');
+      if (!placedH || !placedV) {
+        // Gentle hop reminder if bridge isn't built yet!
+        popAnim(child);
+        AudioFX.sfx.boing();
+        playVoiceClip('s23_1', curNarrator.en, true);
+        return;
+      }
+      if (steps >= 4) return;
+      steps++;
+      const xs = ['27%', '43%', '58%', '73%'];
       child.style.left = xs[Math.min(steps - 1, 3)];
+      child.style.transform = 'translateY(-12px)';
+      setTimeout(() => { child.style.transform = ''; }, 200);
       AudioFX.sfx.woodSnap(steps);
       const r = child.getBoundingClientRect();
       burstSprites(r.left + r.width / 2, r.top + r.height / 2, 16, ['sparkheart', 'sparkles']);
       if (steps >= 4) {
         document.getElementById('s23-walk').style.display = 'none';
+        document.getElementById('s23-tap-me').style.display = 'none';
+        child.classList.remove('bridge-ready');
         awardStar(1);
         setTimeout(() => celebrate({
           icons: ['rainbow', 'sparkheart', 'bible'],
-          praiseZh: '太棒啦！走过十字架回到耶稣怀抱，点亮第 2 颗金星！',
+          praiseZh: '太棒啦！走过十字架回到耶稣怀抱！',
+          praiseEn: 'Wonderful! You crossed the Cross Bridge right into Jesus’ arms!',
           verseClip: 'v_jhn14_6',
           verseRef: '约翰福音 14章6节',
           verseZh: '耶稣说：我就是道路、真理、生命；若不借着我，没有人能到父那里去。',
           verseEn: 'John 14:6 — Jesus said, "I am the way, the truth, and the life."',
           againLabel: '继续看第三天故事 ➔',
+          againLabelEn: 'Next: Day 3 Story ➔',
           onAgain: () => openDayStory(3, 0),
           backTo: 'screen-home'
         }), 600);
       }
-    });
+    }
+
+    document.getElementById('s23-child').addEventListener('pointerdown', stepChildAcross);
+    document.getElementById('s23-walk').addEventListener('pointerdown', stepChildAcross);
+    document.getElementById('s23-jesus').addEventListener('pointerdown', e => { if (placedH && placedV) stepChildAcross(e); });
   }
 
   // --- DAY 3 SCENE 1: Touch Lost Lamb -> Carry to Jesus! ---
@@ -1734,11 +1867,11 @@
   //   until AFTER the child visually traces and selects the true path!
   // ==========================================================================
   const FAITH_ITEMS = [
-    { icon: 'bible',     label: '读圣经', clip: 'm_bible' },
-    { icon: 'pray',      label: '常祷告', clip: 'm_pray' },
-    { icon: 'giftheart', label: '爱奉献', clip: 'm_give' },
-    { icon: 'music',     label: '唱诗歌', clip: 'm_praise' },
-    { icon: 'church',    label: '爱教会', clip: 'm_church' }
+    { icon: 'bible',     label: '读圣经', labelEn: 'Read Bible',  clip: 'm_bible' },
+    { icon: 'pray',      label: '常祷告', labelEn: 'Pray Daily',  clip: 'm_pray' },
+    { icon: 'giftheart', label: '爱奉献', labelEn: 'Share Love',  clip: 'm_give' },
+    { icon: 'music',     label: '唱诗歌', labelEn: 'Sing Praise', clip: 'm_praise' },
+    { icon: 'church',    label: '爱教会', labelEn: 'Love Church', clip: 'm_church' }
   ];
 
   // 5 Multi-Waypoint Tangled Crossing Maze Layouts (Each road has 5 waypoints in 0..100% space!)
@@ -1889,7 +2022,7 @@
       entryBtn.style.left = `${entryPt.x}%`;
       entryBtn.style.top = `${entryPt.y}%`;
       entryBtn.style.background = color;
-      entryBtn.textContent = `${idx + 1}号路`;
+      entryBtn.textContent = langMode === 'en' ? `Road ${idx + 1}` : `${idx + 1}号路`;
 
       if (rd.win) {
         // Create 3 HIDDEN Faith Milestone badges (invisible until road is chosen!)
@@ -1901,7 +2034,7 @@
           badge.className = 'g5-faith-badge';
           badge.style.left = `${fp.x}%`;
           badge.style.top = `${fp.y}%`;
-          badge.innerHTML = `${icon3d(fi.icon)} <span>${fi.label}</span>`;
+          badge.innerHTML = `${icon3d(fi.icon)} <span>${langMode === 'en' ? fi.labelEn : fi.label}</span>`;
           meadow.appendChild(badge);
           return { el: badge, t: tVal, fi, shown: false };
         });
@@ -2110,329 +2243,174 @@
   document.getElementById('g6-reset').addEventListener('click', initG6);
 
   // ==========================================================================
-  // GAME 7: 8 AI STORYBOOK ILLUSTRATIONS COLORING STUDIO
-  // - Uses 8 genuine AI-generated watercolor Bible paintings tied to VBS theme!
-  // - Extracts crisp hand-drawn coloring-book ink sketch onto warm drawing paper!
-  // - Supports BOTH 🌈 Magic AI Watercolor Reveal Brush & 🖍️ 9 Custom Crayons!
+  // GAME 7: 8 SIMPLE & CUTE TAP-TO-FILL BIBLE COLORING PAGES
+  // - Pick a color ball -> Tap any white shape on the drawing -> Fills cleanly!
   // ==========================================================================
-  const AI_COLORING_PAGES = [
-    { id: 'c1', zh: '创造花园', en: 'Creation',    icon: 'sun',        src: 'proposal_images/01_day1_creation.jpg',      clip: 'v_gen1_31', ref: '创世记 1章31节',   verse: '上帝看着一切所造的都甚好。' },
-    { id: 'c2', zh: '日月飞鸟', en: 'Day & Night', icon: 'bird',       src: 'stories/story_d1s1_light_sky.jpg',          clip: 'v_gen1_1',  ref: '创世记 1章1节',    verse: '起初，上帝创造天地。' },
-    { id: 'c3', zh: '挪亚方舟', en: "Noah's Ark",  icon: 'rainbow',    src: 'puzzles/puzzle_01_noahs_ark.jpg',           clip: 'v_gen9_13', ref: '创世记 9章13节',   verse: '我把虹放在云彩中，这就可作我与地立约的记号了。' },
-    { id: 'c4', zh: '马槽圣婴', en: 'Baby Jesus',  icon: 'glowstar',   src: 'puzzles/puzzle_02_nativity.jpg',            clip: 'v_luk2_11', ref: '路加福音 2章11节', verse: '因今天在大卫的城里，为你们生了救主，就是主基督。' },
-    { id: 'c5', zh: '平静风浪', en: 'Calm Storm',  icon: 'sailboat',   src: 'stories/story_d2s2_calm_storm.jpg',         clip: 'v_ps136_1', ref: '诗篇 136篇1节',    verse: '你们要称谢耶和华，因他本为善，他的慈爱永远长存！' },
-    { id: 'c6', zh: '救恩天桥', en: 'Cross Bridge',icon: 'crown',      src: 'proposal_images/02_day2_cross_bridge.jpg',  clip: 'v_jhn14_6', ref: '约翰福音 14章6节', verse: '耶稣说：我就是道路、真理、生命。' },
-    { id: 'c7', zh: '寻回小羊', en: 'Good Shepherd',icon: 'sheep',     src: 'stories/story_d3s1_lost_lamb.jpg',          clip: 'v_ps23_1',  ref: '诗篇 23篇1节',     verse: '耶和华是我的牧者，我必不至缺乏。' },
-    { id: 'c8', zh: '永恒大爱', en: "God's Love",  icon: 'sparkheart', src: 'stories/story_d3s2_clean_heart.jpg',        clip: 'v_jer31_3', ref: '耶利米书 31章3节', verse: '上帝说：我以永远的爱爱你，因此我以慈爱吸引你。' }
-  ];
-
-  const PALETTE = ['#ff595e', '#ff922b', '#ffd43b', '#51cf66', '#22b8cf', '#339af0', '#9775fa', '#ff85a1', '#b07d4f'];
-  const CW = 960, CH = 540;
-  let g7PageIdx = 0, g7Mode = 'magic', g7Color = PALETTE[0], g7Painting = false, g7Celebrated = false;
-
-  const g7DispCanvas = document.getElementById('g7-paint-canvas');
-  const g7DispCtx = g7DispCanvas.getContext('2d');
-  const g7OrigCanvas = document.createElement('canvas'); g7OrigCanvas.width = CW; g7OrigCanvas.height = CH;
-  const g7OrigCtx = g7OrigCanvas.getContext('2d');
-  const g7SketchCanvas = document.createElement('canvas'); g7SketchCanvas.width = CW; g7SketchCanvas.height = CH;
-  const g7SketchCtx = g7SketchCanvas.getContext('2d');
-  const g7InkOverlay = document.createElement('canvas'); g7InkOverlay.width = CW; g7InkOverlay.height = CH;
-  const g7InkCtx = g7InkOverlay.getContext('2d');
-  const g7Cells = new Uint8Array(16 * 9);
-  const g7ImgCache = {};
-
-  function updateG7BrushUI() {
-    document.getElementById('g7-magic-brush').classList.toggle('active', g7Mode === 'magic');
-    document.querySelectorAll('#g7-swatches .swatch-btn').forEach(b => {
-      b.classList.toggle('active', g7Mode === 'crayon' && b.dataset.hex === g7Color);
-    });
-  }
+  const PALETTE = ['#ff595e', '#ff922b', '#ffd43b', '#51cf66', '#22b8cf', '#339af0', '#9775fa', '#ff85a1', '#b07d4f', '#94a3b8', '#a3e635', '#ffffff'];
+  let g7PageIdx = 0, g7Color = PALETTE[0];
 
   function initG7Swatches() {
     const sw = document.getElementById('g7-swatches');
     sw.innerHTML = '';
     PALETTE.forEach((hex, idx) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'swatch-btn'; b.dataset.hex = hex;
+      b.type = 'button';
+      b.className = 'swatch-btn' + (idx === 0 ? ' active' : '');
       b.style.background = hex;
       b.addEventListener('pointerdown', e => {
         e.preventDefault();
-        g7Mode = 'crayon'; g7Color = hex;
-        updateG7BrushUI();
+        g7Color = hex;
+        sw.querySelectorAll('.swatch-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
         AudioFX.sfx.bubble(idx % 8);
       });
       sw.appendChild(b);
     });
-    document.getElementById('g7-magic-brush').addEventListener('click', () => {
-      g7Mode = 'magic';
-      updateG7BrushUI();
-      AudioFX.sfx.sparkle();
-    });
-    updateG7BrushUI();
   }
   initG7Swatches();
 
-  // Extract authentic coloring-book black-and-white sketch + transparent ink overlay from AI illustration!
-  let g7HasPixelInk = false;
-  function buildAISketchLayers(img) {
-    g7OrigCtx.clearRect(0, 0, CW, CH);
-    g7OrigCtx.drawImage(img, 0, 0, CW, CH);
-
-    try {
-      const src = g7OrigCtx.getImageData(0, 0, CW, CH).data;
-      const skImg = g7SketchCtx.createImageData(CW, CH);
-      const sk = skImg.data;
-      const inkImg = g7InkCtx.createImageData(CW, CH);
-      const ink = inkImg.data;
-
-      const luma = new Float32Array(CW * CH);
-      for (let i = 0, p = 0; i < src.length; i += 4, p++) {
-        luma[p] = 0.299 * src[i] + 0.587 * src[i + 1] + 0.114 * src[i + 2];
-      }
-
-      for (let y = 0; y < CH; y++) {
-        for (let x = 0; x < CW; x++) {
-          const p = y * CW + x;
-          let edge = 0;
-          if (x > 0 && x < CW - 1 && y > 0 && y < CH - 1) {
-            const gx = -luma[p - CW - 1] + luma[p - CW + 1] - 2 * luma[p - 1] + 2 * luma[p + 1] - luma[p + CW - 1] + luma[p + CW + 1];
-            const gy = -luma[p - CW - 1] - 2 * luma[p - CW] - luma[p - CW + 1] + luma[p + CW - 1] + 2 * luma[p + CW] + luma[p + CW + 1];
-            edge = Math.min(255, Math.hypot(gx, gy) * 0.65);
-          }
-          const darkStroke = luma[p] < 135 ? (135 - luma[p]) * 1.65 : 0;
-          const inkStrength = Math.min(235, Math.max(edge > 34 ? edge : 0, darkStroke));
-          const paperVal = Math.max(38, Math.round(253 - inkStrength * 0.88));
-
-          const idx = p * 4;
-          sk[idx] = paperVal;
-          sk[idx + 1] = Math.max(34, paperVal - 2);
-          sk[idx + 2] = Math.max(30, paperVal - 6);
-          sk[idx + 3] = 255;
-
-          ink[idx] = 42; ink[idx + 1] = 32; ink[idx + 2] = 24;
-          ink[idx + 3] = inkStrength > 45 ? Math.min(210, Math.round(inkStrength * 0.85)) : 0;
-        }
-      }
-      g7SketchCtx.putImageData(skImg, 0, 0);
-      g7InkCtx.putImageData(inkImg, 0, 0);
-      g7HasPixelInk = true;
-    } catch (_) {
-      // Safe fallback when opened via local `file://` protocol!
-      g7HasPixelInk = false;
-      g7SketchCtx.save();
-      g7SketchCtx.fillStyle = '#fffdf8';
-      g7SketchCtx.fillRect(0, 0, CW, CH);
-      g7SketchCtx.filter = 'grayscale(1) contrast(2.1) brightness(1.36)';
-      g7SketchCtx.drawImage(img, 0, 0, CW, CH);
-      g7SketchCtx.restore();
-    }
-  }
-
-  function paintG7At(clientX, clientY, isTap = false) {
-    const rect = g7DispCanvas.getBoundingClientRect();
-    const cx = (clientX - rect.left) * (CW / rect.width);
-    const cy = (clientY - rect.top) * (CH / rect.height);
-    const rad = isTap ? 72 : 54;
-
-    g7DispCtx.save();
-    g7DispCtx.beginPath();
-    g7DispCtx.arc(cx, cy, rad, 0, Math.PI * 2);
-    g7DispCtx.clip();
-
-    if (g7Mode === 'magic') {
-      g7DispCtx.drawImage(g7OrigCanvas, 0, 0, CW, CH);
-    } else if (g7HasPixelInk) {
-      g7DispCtx.globalAlpha = 0.55;
-      g7DispCtx.fillStyle = g7Color;
-      g7DispCtx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
-      g7DispCtx.globalAlpha = 1;
-      g7DispCtx.drawImage(g7InkOverlay, cx - rad, cy - rad, rad * 2, rad * 2, cx - rad, cy - rad, rad * 2, rad * 2);
-    } else {
-      g7DispCtx.globalCompositeOperation = 'multiply';
-      g7DispCtx.globalAlpha = 0.35;
-      g7DispCtx.fillStyle = g7Color;
-      g7DispCtx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
-    }
-    g7DispCtx.restore();
-
-    // Update 16x9 coverage grid
-    for (let gy = 0; gy < 9; gy++) {
-      for (let gx = 0; gx < 16; gx++) {
-        const px = (gx + 0.5) * (CW / 16), py = (gy + 0.5) * (CH / 9);
-        if (Math.hypot(px - cx, py - cy) <= rad * 1.05) g7Cells[gy * 16 + gx] = 1;
-      }
-    }
-    let lit = 0;
-    for (let i = 0; i < g7Cells.length; i++) lit += g7Cells[i];
-    const pct = Math.min(100, Math.round((lit / g7Cells.length) * 100));
-    document.getElementById('g7-progress').textContent = `✨ 涂色进度 ${pct}%`;
-
-    if (pct >= 82 && !g7Celebrated) finishG7Masterpiece();
-  }
-
-  function finishG7Masterpiece() {
-    if (g7Celebrated) return;
-    g7Celebrated = true;
-    if (g7Mode === 'magic') {
-      g7DispCtx.drawImage(g7OrigCanvas, 0, 0, CW, CH);
-    }
-    document.getElementById('g7-progress').textContent = `✨ 涂色完成 100%！`;
-    const page = AI_COLORING_PAGES[g7PageIdx];
-    AudioFX.sfx.sparkle();
-    setTimeout(() => celebrate({
-      icons: ['palette', 'glowstar', 'bible'],
-      praiseZh: `哇！《${page.zh}》绘本涂得太美啦！`,
-      verseClip: page.clip,
-      verseRef: page.ref,
-      verseZh: page.verse,
-      againLabel: '涂下一幅圣经绘本 ➔',
-      onAgain: () => { g7PageIdx = (g7PageIdx + 1) % AI_COLORING_PAGES.length; initG7(); },
-      backTo: 'screen-games'
-    }), 420);
-  }
-
-  let g7StrokeTick = 0;
-  g7DispCanvas.addEventListener('pointerdown', e => {
-    e.preventDefault(); e.stopPropagation();
-    AudioFX.ensureCtx();
-    g7Painting = true;
-    g7DispCanvas.setPointerCapture(e.pointerId);
-    paintG7At(e.clientX, e.clientY, true);
-    AudioFX.sfx.bubble((g7StrokeTick++) % 8);
-    burstSprites(e.clientX, e.clientY, 8, ['sparkles']);
-  });
-  g7DispCanvas.addEventListener('pointermove', e => {
-    if (!g7Painting) return;
-    paintG7At(e.clientX, e.clientY, false);
-    if ((++g7StrokeTick) % 9 === 0) AudioFX.sfx.bubble(g7StrokeTick % 8);
-  });
-  ['pointerup', 'pointercancel'].forEach(ev => g7DispCanvas.addEventListener(ev, () => { g7Painting = false; }));
-
   function initG7() {
-    g7Celebrated = false;
-    g7Cells.fill(0);
-    document.getElementById('g7-progress').textContent = `✨ 涂色进度 0%`;
-    playVoiceClip('g7_intro', '', false);
-
+    playVoiceClip('g7_intro', 'Tap a color ball, then tap any white shape on the drawing to fill it!', false);
     const thumbs = document.getElementById('g7-thumbs');
     thumbs.innerHTML = '';
-    AI_COLORING_PAGES.forEach((p, idx) => {
+    COLORING_PAGES.forEach((p, idx) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'c-thumb-btn' + (idx === g7PageIdx ? ' active' : '');
-      b.innerHTML = `${icon3d(p.icon)} <span>${idx + 1}.${langMode === 'en' ? p.en : p.zh}</span>`;
+      b.type = 'button';
+      b.className = 'c-thumb-btn' + (idx === g7PageIdx ? ' active' : '');
+      b.innerHTML = `${icon3d(p.icon)} <span>${idx + 1}. ${langMode === 'en' ? p.en : p.zh}</span>`;
       b.addEventListener('click', () => { g7PageIdx = idx; AudioFX.sfx.bubble(idx); initG7(); });
       thumbs.appendChild(b);
     });
 
-    const page = AI_COLORING_PAGES[g7PageIdx];
-    const renderReady = img => {
-      buildAISketchLayers(img);
-      g7DispCtx.clearRect(0, 0, CW, CH);
-      g7DispCtx.drawImage(g7SketchCanvas, 0, 0, CW, CH);
-    };
+    const page = COLORING_PAGES[g7PageIdx];
+    const svgStage = document.getElementById('g7-svg-stage');
+    const progEl = document.getElementById('g7-progress');
+    svgStage.innerHTML = page.svg;
 
-    if (g7ImgCache[page.src] && g7ImgCache[page.src].complete) {
-      renderReady(g7ImgCache[page.src]);
-    } else {
-      const img = new Image();
-      img.onload = () => { g7ImgCache[page.src] = img; if (AI_COLORING_PAGES[g7PageIdx].src === page.src) renderReady(img); };
-      img.src = page.src;
-    }
+    const zones = Array.from(svgStage.querySelectorAll('.colorable'));
+    const paintedSet = new Set();
+    let celebrated = false;
+    progEl.textContent = langMode === 'en' ? `✨ Colored 0 / ${zones.length}` : `✨ 已填色 0 / ${zones.length} 块`;
+
+    zones.forEach(z => {
+      z.addEventListener('pointerdown', e => {
+        e.preventDefault(); e.stopPropagation();
+        AudioFX.ensureCtx();
+        z.setAttribute('fill', g7Color);
+        if (g7Color !== '#ffffff') paintedSet.add(z.dataset.zone);
+        progEl.textContent = langMode === 'en'
+          ? `✨ Colored ${paintedSet.size} / ${zones.length}`
+          : `✨ 已填色 ${paintedSet.size} / ${zones.length} 块`;
+        AudioFX.sfx.bubble(paintedSet.size);
+        burstSprites(e.clientX, e.clientY, 10, ['sparkles']);
+
+        if (paintedSet.size >= zones.length && !celebrated) {
+          celebrated = true;
+          setTimeout(() => celebrate({
+            icons: ['palette', 'glowstar', 'bible'],
+            praiseZh: `哇！《${page.zh}》填色完成，太漂亮啦！`,
+            praiseEn: `Awesome! You colored "${page.en}" beautifully!`,
+            verseClip: page.clip,
+            verseRef: page.ref,
+            verseZh: page.verse,
+            verseEn: `${page.refEn} — ${page.verseEn}`,
+            againLabel: '涂下一幅新图画 ➔',
+            againLabelEn: 'Next Coloring Page ➔',
+            onAgain: () => { g7PageIdx = (g7PageIdx + 1) % COLORING_PAGES.length; initG7(); },
+            backTo: 'screen-games'
+          }), 450);
+        }
+      });
+    });
   }
   document.getElementById('g7-clear-top').addEventListener('click', initG7);
   document.getElementById('g7-clear-btn').addEventListener('click', initG7);
-  document.getElementById('g7-finish-btn').addEventListener('click', () => {
-    g7DispCtx.drawImage(g7OrigCanvas, 0, 0, CW, CH);
-    finishG7Masterpiece();
-  });
 
   // ==========================================================================
-  // GAME 8: BIBLE ADVENTURE CHOICE CHALLENGE (NON-MATH + AI BACKGROUNDS!)
-  // - 6 Bible Story Crisis Levels with AI Watercolor Backgrounds!
-  // - 2 Modes: 🌟 3选1 闯关 & 🔥 5选1 移动挑战 (weaving cards + rich wrong/right FX)!
+  // GAME 8: BIBLE ADVENTURE CHOICE CHALLENGE (NON-MATH + BILINGUAL ZH/EN!)
   // ==========================================================================
   const ADVENTURE_QUESTS = [
     {
-      id: 'q1', qClip: 'g8_q1', vClip: 'v_gen1_1', tab: '1.创造真光', icon: 'sun',
+      id: 'q1', qClip: 'g8_q1', vClip: 'v_gen1_1', tab: '1.创造真光', tabEn: '1. Light', icon: 'sun',
       bg: 'stories/story_d1s1_light_sky.jpg',
       zh: '第1关：最开始世界一片黑漆漆，天父上帝先造了什么，照亮温暖的白天呢？',
       en: 'Level 1: In the dark beginning, what did God create to shine warm light in the daytime?',
-      right: { ico: () => icon3d('sun'), label: '温暖大太阳' },
+      right: { ico: () => icon3d('sun'), label: '温暖大太阳', labelEn: 'Warm Sun' },
       decoys: [
-        { ico: () => icon3d('raincloud'), label: '黑黑大雨云' },
-        { ico: () => icon3d('candy'),     label: '甜甜棒棒糖' },
-        { ico: () => icon3d('turtle'),    label: '慢吞吞乌龟' },
-        { ico: () => icon3d('gift'),      label: '蝴蝶结礼盒' }
+        { ico: () => icon3d('raincloud'), label: '黑黑大雨云', labelEn: 'Storm Cloud' },
+        { ico: () => icon3d('candy'),     label: '甜甜棒棒糖', labelEn: 'Sweet Candy' },
+        { ico: () => icon3d('turtle'),    label: '慢吞吞乌龟', labelEn: 'Little Turtle' },
+        { ico: () => icon3d('gift'),      label: '蝴蝶结礼盒', labelEn: 'Gift Box' }
       ],
       verseRef: '创世记 1章1节', verseZh: '起初，上帝创造天地。'
     },
     {
-      id: 'q2', qClip: 'g8_q2', vClip: 'v_gen7_9', tab: '2.洪水方舟', icon: 'rainbow',
+      id: 'q2', qClip: 'g8_q2', vClip: 'v_gen7_9', tab: '2.洪水方舟', tabEn: "2. Noah's Ark", icon: 'rainbow',
       bg: 'puzzles/puzzle_01_noahs_ark.jpg',
       zh: '第2关：哗啦啦下大雨涨大水啦！上帝吩咐挪亚造了什么，保护一家人和动物呢？',
       en: 'Level 2: Big floodwaters came! What did God tell Noah to build to keep everyone safe?',
-      right: { ico: () => `<span class="svg-wrap">${SVG.noahsArk}</span>`, label: '挪亚大方舟' },
+      right: { ico: () => `<span class="svg-wrap">${SVG.noahsArk}</span>`, label: '挪亚大方舟', labelEn: "Noah's Ark" },
       decoys: [
-        { ico: () => icon3d('apple'),     label: '红彤彤苹果' },
-        { ico: () => icon3d('crown'),     label: '闪亮金皇冠' },
-        { ico: () => icon3d('tulip'),     label: '小小郁金香' },
-        { ico: () => icon3d('butterfly'), label: '彩色花蝴蝶' }
+        { ico: () => icon3d('apple'),     label: '红彤彤苹果', labelEn: 'Red Apple' },
+        { ico: () => icon3d('crown'),     label: '闪亮金皇冠', labelEn: 'Gold Crown' },
+        { ico: () => icon3d('tulip'),     label: '小小郁金香', labelEn: 'Pink Tulip' },
+        { ico: () => icon3d('butterfly'), label: '彩色花蝴蝶', labelEn: 'Butterfly' }
       ],
       verseRef: '创世记 7章9节', verseZh: '都是一对一对地，到挪亚那里进入方舟，正如上帝所吩咐挪亚的。'
     },
     {
-      id: 'q3', qClip: 'g8_q3', vClip: 'v_luk2_11', tab: '3.寻找耶稣', icon: 'glowstar',
+      id: 'q3', qClip: 'g8_q3', vClip: 'v_luk2_11', tab: '3.寻找耶稣', tabEn: '3. Bright Star', icon: 'glowstar',
       bg: 'puzzles/puzzle_02_nativity.jpg',
       zh: '第3关：安静的伯利恒夜晚，天上亮起了什么，带领大家找到马槽里的小耶稣呢？',
       en: 'Level 3: On Christmas night, what shone brightly in the sky to lead people to Baby Jesus?',
-      right: { ico: () => icon3d('glowstar'), label: '伯利恒大金星' },
+      right: { ico: () => icon3d('glowstar'), label: '伯利恒大金星', labelEn: 'Bethlehem Star' },
       decoys: [
-        { ico: () => icon3d('fish'),     label: '河里小鱼儿' },
-        { ico: () => icon3d('tree'),     label: '绿油油大树' },
-        { ico: () => icon3d('bread'),    label: '香喷喷面包' },
-        { ico: () => icon3d('elephant'), label: '长鼻子大象' }
+        { ico: () => icon3d('fish'),     label: '河里小鱼儿', labelEn: 'Little Fish' },
+        { ico: () => icon3d('tree'),     label: '绿油油大树', labelEn: 'Green Tree' },
+        { ico: () => icon3d('bread'),    label: '香喷喷面包', labelEn: 'Bread Loaf' },
+        { ico: () => icon3d('elephant'), label: '长鼻子大象', labelEn: 'Elephant' }
       ],
       verseRef: '路加福音 2章11节', verseZh: '因今天在大卫的城里，为你们生了救主，就是主基督。'
     },
     {
-      id: 'q4', qClip: 'g8_q4', vClip: 'v_ps136_1', tab: '4.平静风浪', icon: 'sailboat',
+      id: 'q4', qClip: 'g8_q4', vClip: 'v_ps136_1', tab: '4.平静风浪', tabEn: '4. Calm Storm', icon: 'sailboat',
       bg: 'stories/story_d2s2_calm_storm.jpg',
       zh: '第4关：海上刮起大风大浪，小船摇晃快翻了！谁能一句话就叫风浪安静下来呢？',
       en: 'Level 4: Huge storm waves shook the boat! Who calmed the storm with just His word?',
-      right: { ico: () => `<span class="svg-wrap">${SVG.jesus}</span>`, label: '救主耶稣' },
+      right: { ico: () => `<span class="svg-wrap">${SVG.jesus}</span>`, label: '救主耶稣', labelEn: 'Lord Jesus' },
       decoys: [
-        { ico: () => icon3d('lion'),    label: '大吼小狮子' },
-        { ico: () => icon3d('giraffe'), label: '高高长颈鹿' },
-        { ico: () => icon3d('palette'), label: '彩色调色盘' },
-        { ico: () => icon3d('rabbit'),  label: '蹦跳小白兔' }
+        { ico: () => icon3d('lion'),    label: '大吼小狮子', labelEn: 'Little Lion' },
+        { ico: () => icon3d('giraffe'), label: '高高长颈鹿', labelEn: 'Tall Giraffe' },
+        { ico: () => icon3d('palette'), label: '彩色调色盘', labelEn: 'Paint Palette' },
+        { ico: () => icon3d('rabbit'),  label: '蹦跳小白兔', labelEn: 'White Bunny' }
       ],
       verseRef: '诗篇 136篇1节', verseZh: '你们要称谢耶和华，因他本为善，他的慈爱永远长存！'
     },
     {
-      id: 'q5', qClip: 'g8_q5', vClip: 'v_jhn14_6', tab: '5.救恩天桥', icon: 'sparkheart',
+      id: 'q5', qClip: 'g8_q5', vClip: 'v_jhn14_6', tab: '5.救恩天桥', tabEn: '5. The Cross', icon: 'sparkheart',
       bg: 'proposal_images/02_day2_cross_bridge.jpg',
       zh: '第5关：不听话的罪像大峡谷跳不过去，什么能变成救恩天桥，带我们回到天父身边呢？',
       en: 'Level 5: What bridges the big canyon of sin to bring us safely back to God the Father?',
-      right: { ico: () => `<span class="svg-wrap">${SVG.goldenCross}</span>`, label: '耶稣十字架' },
+      right: { ico: () => `<span class="svg-wrap">${SVG.goldenCross}</span>`, label: '耶稣十字架', labelEn: "Jesus' Cross" },
       decoys: [
-        { ico: () => icon3d('apple'),     label: '树上红果子' },
-        { ico: () => icon3d('cloud'),     label: '软绵绵白云' },
-        { ico: () => icon3d('sunflower'), label: '黄色向日葵' },
-        { ico: () => icon3d('bell'),      label: '叮当小铃铛' }
+        { ico: () => icon3d('apple'),     label: '树上红果子', labelEn: 'Red Fruit' },
+        { ico: () => icon3d('cloud'),     label: '软绵绵白云', labelEn: 'White Cloud' },
+        { ico: () => icon3d('sunflower'), label: '黄色向日葵', labelEn: 'Sunflower' },
+        { ico: () => icon3d('bell'),      label: '叮当小铃铛', labelEn: 'Jingle Bell' }
       ],
       verseRef: '约翰福音 14章6节', verseZh: '耶稣说：我就是道路、真理、生命；若不借着我，没有人能到父那里去。'
     },
     {
-      id: 'q6', qClip: 'g8_q6', vClip: 'v_ps119_11', tab: '6.喜乐宝贝', icon: 'bible',
+      id: 'q6', qClip: 'g8_q6', vClip: 'v_ps119_11', tab: '6.喜乐宝贝', tabEn: '6. Good Habit', icon: 'bible',
       bg: 'stories/story_d3s1_lost_lamb.jpg',
       zh: '第6关：我们做天父喜乐的小宝贝，平时做什么事最讨天父和主耶稣喜悦呢？',
       en: 'Level 6: As God’s beloved children, what habit makes our Heavenly Father super happy?',
-      right: { ico: () => `${icon3d('bible')}${icon3d('pray')}`, label: '读圣经与祷告' },
+      right: { ico: () => `${icon3d('bible')}${icon3d('pray')}`, label: '读圣经与祷告', labelEn: 'Bible & Prayer' },
       decoys: [
-        { ico: () => icon3d('raincloud'), label: '发脾气哭闹' },
-        { ico: () => icon3d('candy'),     label: '只吃甜糖果' },
-        { ico: () => icon3d('moon'),      label: '赖床不起身' },
-        { ico: () => icon3d('turtle'),    label: '躲起来不理人' }
+        { ico: () => icon3d('raincloud'), label: '发脾气哭闹', labelEn: 'Angry Tantrum' },
+        { ico: () => icon3d('candy'),     label: '只吃甜糖果', labelEn: 'Only Candy' },
+        { ico: () => icon3d('moon'),      label: '赖床不起身', labelEn: 'Stay in Bed' },
+        { ico: () => icon3d('turtle'),    label: '躲起来不理人', labelEn: 'Hide Away' }
       ],
       verseRef: '诗篇 119篇11节', verseZh: '我将你的话藏在心里，免得我得罪你。'
     }
@@ -2474,14 +2452,14 @@
 
     document.getElementById('g8-prompt-banner').innerHTML = `
       <p class="g8-prompt-title">${langMode === 'en' ? q.en : q.zh}</p>
-      <p class="g8-prompt-sub">✨ 请点选正确的圣经答案！（点错会有提示哦）</p>`;
+      <p class="g8-prompt-sub">${langMode === 'en' ? '✨ Tap the right Bible treasure!' : '✨ 请点选正确的圣经答案！（点错会有提示哦）'}</p>`;
 
     const tabs = document.getElementById('g8-quest-tabs');
     tabs.innerHTML = '';
     ADVENTURE_QUESTS.forEach((item, idx) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'c-thumb-btn' + (idx === g8QuestIdx ? ' active' : '');
-      b.innerHTML = `${icon3d(item.icon)} <span>${item.tab}</span>`;
+      b.innerHTML = `${icon3d(item.icon)} <span>${langMode === 'en' ? item.tabEn : item.tab}</span>`;
       b.addEventListener('click', () => { g8QuestIdx = idx; AudioFX.sfx.bubble(idx); initG8(); });
       tabs.appendChild(b);
     });
@@ -2499,10 +2477,11 @@
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'g8-choice-card';
+      const dispLabel = langMode === 'en' ? opt.labelEn : opt.label;
       card.innerHTML = `
-        <span class="g8-choice-feedback">💭 再想一想哦！</span>
+        <span class="g8-choice-feedback">${langMode === 'en' ? '💭 Try again!' : '💭 再想一想哦！'}</span>
         <span class="g8-choice-ico">${opt.ico()}</span>
-        <span class="g8-choice-lbl">${opt.label}</span>`;
+        <span class="g8-choice-lbl">${dispLabel}</span>`;
 
       card.addEventListener('pointerdown', e => {
         e.preventDefault(); e.stopPropagation();
@@ -2523,10 +2502,12 @@
             celebrate({
               icons: [q.icon, 'trophy', 'bible'],
               praiseZh: `答对啦！就是「${opt.label}」！真聪明！`,
+              praiseEn: `Correct! It is "${opt.labelEn}"! Great job!`,
               verseClip: q.vClip,
               verseRef: q.verseRef,
               verseZh: q.verseZh,
               againLabel: `挑战下一关 (${ADVENTURE_QUESTS[nextQ].tab}) ➔`,
+              againLabelEn: `Next Level (${ADVENTURE_QUESTS[nextQ].tabEn}) ➔`,
               onAgain: () => { g8QuestIdx = nextQ; initG8(); },
               backTo: 'screen-games'
             });

@@ -244,10 +244,74 @@ img { pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .sky-prop.p-dove      { top: 20%; left: 24%; font-size: clamp(2.1rem, 4.8vmin, 3.2rem); }
 .sky-prop.p-butterfly { top: 32%; left: 82%; font-size: clamp(2rem, 4.6vmin, 3rem); }
 
-.top-bar { position: relative; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-.star-pill { display: inline-flex; align-items: center; gap: 0.4vmin; background: rgba(255,255,255,0.9); border: 3px solid #fff; border-radius: 999px; padding: 0.3vmin 1.1vmin; }
-.star-slot { background: none; border: none; padding: 2px; cursor: pointer; font-size: clamp(1.35rem, 3.1vmin, 2rem); filter: grayscale(1) opacity(0.3); }
-.star-slot.lit { filter: none; transform: scale(1.1); }
+.top-bar { position: relative; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; }
+.star-pill.piano-star-bar {
+  display: inline-flex; align-items: center; gap: 3px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,248,225,0.92));
+  border: 3px solid #ffffff; border-radius: 999px;
+  padding: 3px 10px;
+  box-shadow: 0 5px 14px rgba(0,0,0,0.12);
+  touch-action: none;
+}
+.piano-star {
+  position: relative;
+  background: none; border: none; padding: 2px 3px;
+  cursor: pointer;
+  font-size: clamp(1.25rem, 2.7vmin, 1.85rem);
+  display: inline-flex; flex-direction: column; align-items: center;
+  line-height: 1;
+  transition: transform 120ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 150ms ease;
+}
+.piano-star small {
+  font-size: 0.62rem; font-weight: 800; color: #8c5319;
+  margin-top: 1px; font-family: "Fredoka", sans-serif;
+}
+.piano-star.playing-key {
+  transform: translateY(-7px) scale(1.26) !important;
+  filter: drop-shadow(0 0 10px var(--key-glow, #ffd43b));
+}
+.piano-note-pop {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  font-family: "Fredoka", "ZCOOL KuaiLe", sans-serif;
+  font-weight: 800; font-size: 1.05rem;
+  color: #ffffff;
+  padding: 3px 10px; border-radius: 999px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  pointer-events: none; z-index: 920;
+  animation: noteFloatUp 720ms ease-out forwards;
+}
+@keyframes noteFloatUp {
+  0%   { opacity: 1; transform: translate(-50%, -20%) scale(0.8); }
+  35%  { opacity: 1; transform: translate(-50%, -110%) scale(1.12); }
+  100% { opacity: 0; transform: translate(-50%, -190%) scale(0.95); }
+}
+
+/* Cross Bridge Child Tap-Me Callout */
+.s23-child-btn {
+  background: none; border: none; padding: 0;
+  cursor: pointer; outline: none;
+}
+.s23-child-btn.bridge-ready {
+  filter: drop-shadow(0 0 14px #ffe066);
+}
+.s23-tap-badge {
+  position: absolute;
+  top: -28px; left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #ff859d, #f04868);
+  color: #ffffff;
+  border: 2.5px solid #ffffff;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: clamp(0.76rem, 1.6vmin, 0.98rem);
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(240,72,104,0.4);
+  animation: gentleGlow 1.3s infinite ease-in-out;
+  pointer-events: none;
+}
 
 /* Cute Church Wooden Plaque Badge + Left-Right Floating Track! */
 .church-plaque-track {
@@ -677,43 +741,38 @@ img { pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .animal-pair-btn.picked { border-color: #ffb800; box-shadow: 0 0 0 5px rgba(255,184,0,0.45); transform: scale(1.05); }
 .animal-pair-btn.used { opacity: 0.16; pointer-events: none; }
 
-/* ==================== GAME 7: 8 AI BIBLE ILLUSTRATIONS COLORING STUDIO ==================== */
+/* ==================== GAME 7: 8 SIMPLE TAP-TO-FILL BIBLE COLORING PAGES ==================== */
 .g7-layout { width: 100%; height: 100%; display: flex; flex-direction: column; padding: 1vmin 2vmin; gap: 1vmin; background: linear-gradient(180deg, #fff9eb 0%, #f3e8ff 100%); }
 .coloring-thumbs-bar { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 3px 4px; flex-shrink: 0; touch-action: pan-x; }
 .c-thumb-btn { border: 3px solid #fff; background: rgba(255,255,255,0.92); border-radius: 14px; padding: 5px 12px; font-family: inherit; font-weight: 700; font-size: clamp(0.8rem, 1.65vmin, 1rem); cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; flex-shrink: 0; color: var(--ink-dark); box-shadow: 0 3px 8px rgba(0,0,0,0.09); white-space: nowrap; }
 .c-thumb-btn.active { background: #ff5c77; color: #fff; transform: scale(1.05); }
-.g7-work { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.38fr 0.88fr; align-items: center; gap: 2vmin; }
+.g7-work { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.32fr 0.88fr; align-items: center; gap: 2vmin; }
 .coloring-canvas-wrap {
   position: relative;
-  width: min(54vw, 580px);
-  aspect-ratio: 16 / 9;
-  background: #fffdf8;
+  width: min(53vw, 560px);
+  aspect-ratio: 520 / 360;
+  background: #ffffff;
   border: 6px solid #ffffff;
   border-radius: 22px;
-  box-shadow: 0 12px 28px rgba(0,0,0,0.16);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
   overflow: hidden;
   margin: 0 auto;
-  touch-action: none;
 }
-#g7-paint-canvas { width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+.coloring-svg { width: 100%; height: 100%; display: block; }
+.coloring-svg .colorable { cursor: pointer; transition: fill 150ms ease; }
+.coloring-svg .colorable:hover { opacity: 0.92; }
 .g7-progress-pill {
   position: absolute; top: 8px; right: 10px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border: 2.5px solid #ffd43b;
   border-radius: 999px;
   padding: 2px 12px;
   font-size: 0.82rem; font-weight: 700; color: #9c4200;
   pointer-events: none;
 }
-.palette-panel { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.g7-magic-btn {
-  width: 100%; max-width: 310px;
-  padding: 9px 16px; border-radius: 999px;
-  flex-direction: row; font-size: clamp(0.9rem, 1.9vmin, 1.12rem);
-}
-.g7-magic-btn.active { outline: 4px solid #ffd43b; transform: scale(1.04); }
-.color-swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-.swatch-btn { width: clamp(42px, 6.8vmin, 58px); height: clamp(42px, 6.8vmin, 58px); border-radius: 50%; border: 3.5px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.16); cursor: pointer; }
+.palette-panel { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.color-swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.swatch-btn { width: clamp(44px, 7.2vmin, 64px); height: clamp(44px, 7.2vmin, 64px); border-radius: 50%; border: 3.5px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.16); cursor: pointer; }
 .swatch-btn.active { transform: scale(1.16); box-shadow: 0 0 0 4px #2b2118; }
 .g7-action-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
@@ -900,13 +959,12 @@ img { pointer-events: none; user-select: none; -webkit-user-drag: none; }
   .animal-dock { grid-template-columns: repeat(2, 1fr); gap: 8px; max-width: 420px; }
   .animal-pair-btn { height: clamp(60px, 9.5dvh, 84px); border-radius: 18px; font-size: 1.75rem; }
 
-  /* Game 7 Mobile — Large 16:9 AI Coloring Canvas + Clean Swatches! */
+  /* Game 7 Mobile — Large Tap-to-Fill SVG Coloring Book + 6x2 Swatches! */
   .g7-layout { padding: 8px; gap: 8px; }
   .g7-work { grid-template-columns: 1fr; align-content: start; gap: 10px; }
-  .coloring-canvas-wrap { width: 96%; max-width: 520px; border-width: 4px; border-radius: 16px; }
-  .color-swatches { grid-template-columns: repeat(9, 1fr); gap: 5px; width: 98%; justify-items: center; }
-  .swatch-btn { width: clamp(30px, 8.6vw, 40px); height: clamp(30px, 8.6vw, 40px); border-width: 2.5px; }
-  .g7-magic-btn { padding: 7px 14px; font-size: 0.88rem; }
+  .coloring-canvas-wrap { width: 95%; max-width: 490px; border-width: 4px; border-radius: 18px; }
+  .color-swatches { grid-template-columns: repeat(6, 1fr); gap: 8px; width: 96%; max-width: 380px; justify-items: center; }
+  .swatch-btn { width: clamp(38px, 11vw, 48px); height: clamp(38px, 11vw, 48px); border-width: 3px; }
 
   /* Game 8 Mobile — Crisp Top Storyteller + Spacious Choice Arena! */
   .g8-adventure { padding: 8px; gap: 8px; overflow-y: auto; }
@@ -926,10 +984,17 @@ img { pointer-events: none; user-select: none; -webkit-user-drag: none; }
   .story-cta-btn { font-size: clamp(0.9rem, 3.7vw, 1.15rem); padding: 8px 16px; max-width: 92%; white-space: normal; text-align: center; }
 }
 
+@media (max-width: 680px) {
+  .top-bar { justify-content: center; }
+  .star-pill.piano-star-bar { padding: 2px 7px; gap: 2px; }
+  .piano-star { font-size: 1.18rem; padding: 2px; }
+  .piano-star small { font-size: 0.56rem; }
+}
+
 @media (max-width: 480px) {
-  .round-toy { width: 38px; height: 38px; font-size: 1.05rem; border-width: 2.5px; }
-  .round-toy.subtle { width: 34px; height: 34px; }
-  .star-slot { font-size: 1.18rem; }
+  .round-toy { width: 36px; height: 36px; font-size: 1rem; border-width: 2.5px; }
+  .round-toy.subtle { width: 32px; height: 32px; }
+  .piano-star { font-size: 1.08rem; }
   .lang-opt { font-size: 0.72rem; padding: 3px 7px; }
   .gospel-spot { font-size: 0.68rem; padding: 2px 7px; border-width: 2px; }
   .st-teacher-tip { display: none; }

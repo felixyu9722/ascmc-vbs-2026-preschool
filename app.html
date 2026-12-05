@@ -25,10 +25,15 @@
 
     <!-- Top Bar with Church Name Plaque! -->
     <div class="top-bar">
-      <div class="star-pill" aria-label="三天星星收集墙">
-        <button type="button" class="star-slot" id="star-0" data-star="0"><img src="icons/glowstar.png" class="icon-3d" alt="" /></button>
-        <button type="button" class="star-slot" id="star-1" data-star="1"><img src="icons/glowstar.png" class="icon-3d" alt="" /></button>
-        <button type="button" class="star-slot" id="star-2" data-star="2"><img src="icons/glowstar.png" class="icon-3d" alt="" /></button>
+      <div class="star-pill piano-star-bar" id="pianoStarBar" aria-label="8音阶钢琴小星星">
+        <button type="button" class="star-slot piano-star lit" id="star-0" data-star="0" data-note="Do"><img src="icons/glowstar.png" class="icon-3d" alt="" /><small>1</small></button>
+        <button type="button" class="star-slot piano-star lit" id="star-1" data-star="1" data-note="Re"><img src="icons/glowstar.png" class="icon-3d" alt="" /><small>2</small></button>
+        <button type="button" class="star-slot piano-star lit" id="star-2" data-star="2" data-note="Mi"><img src="icons/glowstar.png" class="icon-3d" alt="" /><small>3</small></button>
+        <button type="button" class="star-slot piano-star lit" id="star-3" data-star="3" data-note="Fa"><img src="icons/glowstar.png" class="icon-3d" alt="" /><small>4</small></button>
+        <button type="button" class="star-slot piano-star lit" id="star-4" data-star="4" data-note="Sol"><img src="icons/glowstar.png" class="icon-3d" alt="" /><small>5</small></button>
+        <button type="button" class="star-slot piano-star lit" id="star-5" data-star="5" data-note="La"><img src="icons/glowstar.png" class="icon-3d" alt="" /><small>6</small></button>
+        <button type="button" class="star-slot piano-star lit" id="star-6" data-star="6" data-note="Ti"><img src="icons/glowstar.png" class="icon-3d" alt="" /><small>7</small></button>
+        <button type="button" class="star-slot piano-star lit" id="star-7" data-star="7" data-note="Do+"><img src="icons/glowstar.png" class="icon-3d" alt="" /><small>i</small></button>
       </div>
 
       <div class="church-plaque-track" id="home-plaque-track">
@@ -241,11 +246,11 @@
     <div class="stage-box">
       <div class="g2-board">
         <div class="g2-zone shadow-zone">
-          <div class="g2-zone-tag">☁️ 影子配对区</div>
+          <div class="g2-zone-tag" id="g2-tag-shadow">☁️ 影子配对区</div>
           <div class="g2-strip" id="g2-slots" data-cnt="4"></div>
         </div>
         <div class="g2-zone token-zone">
-          <div class="g2-zone-tag">🎨 彩色图案区（点一下拿起）</div>
+          <div class="g2-zone-tag" id="g2-tag-token">🎨 彩色图案区（点一下拿起）</div>
           <div class="g2-strip" id="g2-tokens" data-cnt="4"></div>
         </div>
       </div>
@@ -381,15 +386,15 @@
     </div>
   </section>
 
-  <!-- ==================== GAME 7: 8 AI STORYBOOK ILLUSTRATIONS COLORING STUDIO ==================== -->
+  <!-- ==================== GAME 7: 8 SIMPLE TAP-TO-FILL BIBLE COLORING PAGES ==================== -->
   <section id="screen-g7" class="screen">
     <div class="scene-top">
       <button type="button" class="round-toy green" data-go="screen-games"><img src="icons/puzzle.png" class="icon-3d" alt="" /></button>
       <div class="storyteller-card game-narrator">
         <button type="button" class="speak-btn" data-read-clip="g7_intro" data-read-game="g7"><img src="icons/speaker.png" class="icon-3d" alt="" /></button>
         <div class="storyteller-copy" data-read-clip="g7_intro" data-read-game="g7">
-          <p class="st-main-zh" id="g7-zh">圣经绘本魔法涂色！选一幅圣经画作，用魔法水彩笔涂出美丽原画，或选彩色颜料球自由上色吧！</p>
-          <p class="st-main-en" id="g7-en">AI Bible Coloring Studio! Brush with Magic Watercolor or pick any crayon color!</p>
+          <p class="st-main-zh" id="g7-zh">圣经魔法填色本！先点选喜欢的彩色颜料球，再点图画里的空白区域，就能整块填上漂亮颜色啦！</p>
+          <p class="st-main-en" id="g7-en">Bible Tap-to-Fill Coloring Book! Pick a color ball, then tap any white shape on the drawing to fill it!</p>
         </div>
       </div>
       <button type="button" class="round-toy" id="g7-clear-top" title="清空重涂">🧹</button>
@@ -399,17 +404,13 @@
         <div class="coloring-thumbs-bar" id="g7-thumbs"></div>
         <div class="g7-work">
           <div class="coloring-canvas-wrap" id="g7-canvas-wrap">
-            <canvas id="g7-paint-canvas" width="960" height="540"></canvas>
-            <div class="g7-progress-pill" id="g7-progress">✨ 涂色进度 0%</div>
+            <div id="g7-svg-stage" style="width:100%;height:100%;"></div>
+            <div class="g7-progress-pill" id="g7-progress">✨ 已填色 0 / 8 块</div>
           </div>
           <div class="palette-panel">
-            <button type="button" class="toy-btn toy-rainbow g7-magic-btn active" id="g7-magic-brush">
-              <span>🌈 魔法水彩笔（涂出绘本原画）</span>
-            </button>
             <div class="color-swatches" id="g7-swatches"></div>
             <div class="g7-action-row">
-              <button type="button" class="toy-btn toy-gold song-pill-btn" id="g7-finish-btn">✨ 完成欣赏</button>
-              <button type="button" class="toy-btn toy-blue song-pill-btn" id="g7-clear-btn">🧹 重涂</button>
+              <button type="button" class="toy-btn toy-blue song-pill-btn" id="g7-clear-btn">🧹 清空重涂这张</button>
             </div>
           </div>
         </div>
@@ -458,9 +459,9 @@
         <p class="bv-en" id="cel-bv-en"></p>
       </div>
       <div class="cel-btns">
-        <button type="button" class="toy-btn toy-coral" id="cel-speak-btn"><img src="icons/bible.png" class="icon-3d" alt="" /> <span>朗读圣经金句</span></button>
+        <button type="button" class="toy-btn toy-coral" id="cel-speak-btn"><img src="icons/bible.png" class="icon-3d" alt="" /> <span id="cel-speak-label">朗读圣经金句</span></button>
         <button type="button" class="toy-btn toy-green" id="cel-again-btn"><img src="icons/clap.png" class="icon-3d" alt="" /> <span id="cel-again-label">下一位小朋友</span></button>
-        <button type="button" class="toy-btn toy-blue" id="cel-back-btn"><img src="icons/home.png" class="icon-3d" alt="" /> <span>返回</span></button>
+        <button type="button" class="toy-btn toy-blue" id="cel-back-btn"><img src="icons/home.png" class="icon-3d" alt="" /> <span id="cel-back-label">返回</span></button>
       </div>
     </div>
   </div>

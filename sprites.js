@@ -212,105 +212,146 @@ window.VBSSprites = (() => {
   };
 
   // ==========================================================================
-  // 8 RICH BIBLE MAGIC TAP-TO-FILL COLORING PAGES (With Thumbnail Selector!)
+  // 8 CUTE STORYBOOK TAP-TO-FILL BIBLE COLORING PAGES (Simple & Adorable!)
   // ==========================================================================
   const COLORING_PAGES = [
     {
-      id: 'cross_hill', zh: '十字架与爱', en: 'Cross of Love', icon: 'sparkheart',
-      svg: `<svg viewBox="0 0 500 360" class="coloring-svg">
-        <rect class="colorable" data-zone="0" x="0" y="0" width="500" height="360" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <circle class="colorable" data-zone="1" cx="85" cy="75" r="42" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <path class="colorable" data-zone="2" d="M350,65 C350,45 380,40 392,55 C408,42 438,52 434,72 C450,76 446,98 426,98 L354,98 C334,98 334,70 350,65 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-        <path class="colorable" data-zone="3" d="M175,95 C175,75 145,75 145,95 C145,115 175,132 175,132 C175,132 205,115 205,95 C205,75 175,75 175,95 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-        <path class="colorable" data-zone="4" d="M0,255 Q250,175 500,255 L500,360 L0,360 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <path class="colorable" data-zone="5" d="M232,68 L268,68 L268,118 L318,118 L318,152 L268,152 L268,238 L232,238 L232,152 L182,152 L182,118 L232,118 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-        <circle class="colorable" data-zone="6" cx="110" cy="295" r="28" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <circle class="colorable" data-zone="7" cx="390" cy="295" r="28" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+      id: 'creation_garden', zh: '创造花园', en: 'Creation Garden', icon: 'sun',
+      clip: 'v_gen1_31', ref: '创世记 1章31节', refEn: 'Genesis 1:31',
+      verse: '上帝看着一切所造的都甚好。', verseEn: 'God saw all that He had made, and it was very good.',
+      svg: `<svg viewBox="0 0 520 360" class="coloring-svg">
+        <rect class="colorable" data-zone="0" x="0" y="0" width="520" height="255" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <path class="colorable" data-zone="1" d="M0,235 Q130,185 260,225 T520,220 L520,360 L0,360 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <path class="colorable" data-zone="2" d="M340,68 C340,46 372,40 388,56 C406,42 440,52 436,74 C454,78 448,104 426,104 L348,104 C326,104 326,74 340,68 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <circle class="colorable" data-zone="3" cx="98" cy="82" r="46" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <path class="colorable" data-zone="4" d="M150,285 L164,285 L164,340 L150,340 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="5" d="M120,205 C120,255 194,255 194,205 L176,222 L157,196 L138,222 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <circle class="colorable" data-zone="6" cx="370" cy="255" r="34" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <circle class="colorable" data-zone="7" cx="370" cy="255" r="15" fill="#ffffff" stroke="#3b2f28" stroke-width="4.5"/>
+        <path class="colorable" data-zone="8" d="M245,126 C265,108 292,114 298,132 C285,150 258,150 245,126 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="4.5" stroke-linejoin="round"/>
+        <g pointer-events="none" fill="none" stroke="#3b2f28" stroke-width="4" stroke-linecap="round">
+          <circle cx="84" cy="78" r="3" fill="#3b2f28"/><circle cx="112" cy="78" r="3" fill="#3b2f28"/>
+          <path d="M88,92 Q98,102 108,92"/>
+        </g>
       </svg>`
     },
     {
       id: 'noah_ark_color', zh: '挪亚方舟', en: "Noah's Ark", icon: 'rainbow',
-      svg: `<svg viewBox="0 0 500 360" class="coloring-svg">
-        <rect class="colorable" data-zone="0" x="0" y="0" width="500" height="260" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <path class="colorable" data-zone="1" d="M80,190 A175,150 0 0,1 420,190 L385,190 A140,118 0 0,0 115,190 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <path class="colorable" data-zone="2" d="M115,190 A140,118 0 0,1 385,190 L350,190 A105,86 0 0,0 150,190 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <rect class="colorable" data-zone="3" x="175" y="145" width="150" height="65" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <polygon class="colorable" data-zone="4" points="155,148 250,96 345,148" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-        <path class="colorable" data-zone="5" d="M105,205 L395,205 C378,272 325,292 250,292 C175,292 122,272 105,205 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-        <path class="colorable" data-zone="6" d="M0,260 Q62,240 125,260 T250,260 T375,260 T500,260 L500,360 L0,360 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+      clip: 'v_gen9_13', ref: '创世记 9章13节', refEn: 'Genesis 9:13',
+      verse: '我把虹放在云彩中，这就可作我与地立约的记号了。', verseEn: 'I have set My rainbow in the clouds as the sign of My promise.',
+      svg: `<svg viewBox="0 0 520 360" class="coloring-svg">
+        <rect class="colorable" data-zone="0" x="0" y="0" width="520" height="265" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <path class="colorable" data-zone="1" d="M62,195 A198,168 0 0,1 458,195 L422,195 A162,134 0 0,0 98,195 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="2" d="M98,195 A162,134 0 0,1 422,195 L386,195 A126,100 0 0,0 134,195 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="3" d="M134,195 A126,100 0 0,1 386,195 L352,195 A92,68 0 0,0 168,195 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <rect class="colorable" data-zone="4" x="172" y="148" width="176" height="64" rx="8" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <polygon class="colorable" data-zone="5" points="148,152 260,94 372,152" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="6" d="M98,206 L422,206 C402,276 342,296 260,296 C178,296 118,276 98,206 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <circle class="colorable" data-zone="7" cx="215" cy="244" r="15" fill="#ffffff" stroke="#3b2f28" stroke-width="4.5"/>
+        <circle class="colorable" data-zone="8" cx="305" cy="244" r="15" fill="#ffffff" stroke="#3b2f28" stroke-width="4.5"/>
+        <path class="colorable" data-zone="9" d="M0,264 Q65,242 130,264 T260,264 T390,264 T520,264 L520,360 L0,360 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
       </svg>`
     },
     {
-      id: 'good_lamb', zh: '可爱小羊', en: 'Little Lamb', icon: 'sheep',
-      svg: `<svg viewBox="0 0 500 360" class="coloring-svg">
-        <rect class="colorable" data-zone="0" x="0" y="0" width="500" height="250" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <path class="colorable" data-zone="1" d="M0,235 Q250,185 500,235 L500,360 L0,360 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <circle class="colorable" data-zone="2" cx="415" cy="70" r="38" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <rect class="colorable" data-zone="3" x="185" y="235" width="22" height="60" rx="10" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <rect class="colorable" data-zone="4" x="275" y="235" width="22" height="60" rx="10" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <path class="colorable" data-zone="5" d="M165,140 C135,125 115,165 140,192 C122,220 155,255 190,245 C215,262 265,262 290,245 C325,255 352,218 332,190 C350,155 315,122 282,135 C258,110 195,110 165,140 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <circle class="colorable" data-zone="6" cx="315" cy="168" r="38" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <circle cx="304" cy="164" r="5" fill="#3b312b"/><circle cx="328" cy="164" r="5" fill="#3b312b"/>
-        <path d="M308,178 Q316,186 324,178" fill="none" stroke="#3b312b" stroke-width="4" stroke-linecap="round"/>
+      id: 'nativity_star', zh: '马槽圣婴', en: 'Baby Jesus', icon: 'glowstar',
+      clip: 'v_luk2_11', ref: '路加福音 2章11节', refEn: 'Luke 2:11',
+      verse: '因今天在大卫的城里，为你们生了救主，就是主基督。', verseEn: 'Today in the town of David a Savior has been born to you; He is Christ the Lord.',
+      svg: `<svg viewBox="0 0 520 360" class="coloring-svg">
+        <rect class="colorable" data-zone="0" x="0" y="0" width="520" height="278" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <rect class="colorable" data-zone="1" x="0" y="275" width="520" height="85" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <polygon class="colorable" data-zone="2" points="260,16 277,56 322,60 287,88 298,132 260,107 222,132 233,88 198,60 243,56" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <polygon class="colorable" data-zone="3" points="92,158 260,112 428,158 408,176 260,136 112,176" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <polygon class="colorable" data-zone="4" points="135,224 385,224 352,292 168,292" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="5" d="M126,226 Q172,186 214,214 Q260,180 306,214 Q348,186 394,226 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <ellipse class="colorable" data-zone="6" cx="268" cy="198" rx="58" ry="26" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <circle class="colorable" data-zone="7" cx="232" cy="192" r="22" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <g pointer-events="none" fill="none" stroke="#3b2f28" stroke-width="3.5" stroke-linecap="round">
+          <path d="M222,190 Q226,194 230,190 M235,190 Q239,194 243,190"/>
+          <path d="M228,199 Q233,204 238,199"/>
+        </g>
       </svg>`
     },
     {
-      id: 'nativity_star', zh: '耶稣马槽', en: 'Baby Manger', icon: 'glowstar',
-      svg: `<svg viewBox="0 0 500 360" class="coloring-svg">
-        <rect class="colorable" data-zone="0" x="0" y="0" width="500" height="280" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <rect class="colorable" data-zone="1" x="0" y="275" width="500" height="85" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <polygon class="colorable" data-zone="2" points="250,18 266,58 310,62 276,88 286,130 250,106 214,130 224,88 190,62 234,58" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-        <polygon class="colorable" data-zone="3" points="130,220 370,220 340,285 160,285" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-        <path class="colorable" data-zone="4" d="M122,222 Q165,185 205,212 Q250,180 295,212 Q335,185 378,222 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <ellipse class="colorable" data-zone="5" cx="250" cy="196" rx="56" ry="26" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <circle class="colorable" data-zone="6" cx="224" cy="190" r="22" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+      id: 'peace_boat', zh: '平静风浪', en: 'Peace Sailboat', icon: 'sailboat',
+      clip: 'v_ps136_1', ref: '诗篇 136篇1节', refEn: 'Psalm 136:1',
+      verse: '你们要称谢耶和华，因他本为善，他的慈爱永远长存！', verseEn: 'Give thanks to the Lord, for He is good! His faithful love endures forever!',
+      svg: `<svg viewBox="0 0 520 360" class="coloring-svg">
+        <rect class="colorable" data-zone="0" x="0" y="0" width="520" height="264" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <circle class="colorable" data-zone="1" cx="92" cy="72" r="40" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <path class="colorable" data-zone="2" d="M365,68 C365,48 395,42 408,58 C425,44 456,54 452,75 C468,78 464,102 444,102 L370,102 C350,102 350,74 365,68 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <polygon class="colorable" data-zone="3" points="252,44 252,68 298,56" fill="#ffffff" stroke="#3b2f28" stroke-width="4.5" stroke-linejoin="round"/>
+        <polygon class="colorable" data-zone="4" points="246,66 246,206 130,206" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <polygon class="colorable" data-zone="5" points="260,82 260,206 378,206" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="6" d="M112,212 L408,212 C388,274 334,290 260,290 C186,290 132,274 112,212 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="7" d="M0,264 Q65,242 130,264 T260,264 T390,264 T520,264 L520,360 L0,360 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
       </svg>`
     },
     {
-      id: 'peace_boat', zh: '平安小帆船', en: 'Peace Sailboat', icon: 'sailboat',
-      svg: `<svg viewBox="0 0 500 360" class="coloring-svg">
-        <rect class="colorable" data-zone="0" x="0" y="0" width="500" height="260" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <circle class="colorable" data-zone="1" cx="90" cy="70" r="38" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <polygon class="colorable" data-zone="2" points="245,52 245,205 135,205" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-        <polygon class="colorable" data-zone="3" points="258,72 258,205 365,205" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-        <path class="colorable" data-zone="4" d="M110,212 L390,212 C370,272 320,286 250,286 C180,286 130,272 110,212 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-        <path class="colorable" data-zone="5" d="M0,262 Q62,240 125,262 T250,262 T375,262 T500,262 L500,360 L0,360 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+      id: 'cross_hill', zh: '救恩十字架', en: 'Cross of Love', icon: 'sparkheart',
+      clip: 'v_jhn14_6', ref: '约翰福音 14章6节', refEn: 'John 14:6',
+      verse: '耶稣说：我就是道路、真理、生命。', verseEn: 'Jesus said, "I am the way, the truth, and the life."',
+      svg: `<svg viewBox="0 0 520 360" class="coloring-svg">
+        <rect class="colorable" data-zone="0" x="0" y="0" width="520" height="360" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <circle class="colorable" data-zone="1" cx="260" cy="142" r="88" fill="#ffffff" stroke="#3b2f28" stroke-width="4.5"/>
+        <path class="colorable" data-zone="2" d="M98,108 C98,84 62,84 62,108 C62,132 98,154 98,154 C98,154 134,132 134,108 C134,84 98,84 98,108 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="3" d="M422,108 C422,84 386,84 386,108 C386,132 422,154 422,154 C422,154 458,132 458,108 C458,84 422,84 422,108 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="4" d="M0,256 Q260,176 520,256 L520,360 L0,360 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <path class="colorable" data-zone="5" d="M240,54 L280,54 L280,108 L334,108 L334,144 L280,144 L280,236 L240,236 L240,144 L186,144 L186,108 L240,108 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5.5" stroke-linejoin="round"/>
+        <circle class="colorable" data-zone="6" cx="115" cy="296" r="30" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <circle class="colorable" data-zone="7" cx="405" cy="296" r="30" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+      </svg>`
+    },
+    {
+      id: 'good_lamb', zh: '好牧人小羊', en: 'Little Lamb', icon: 'sheep',
+      clip: 'v_ps23_1', ref: '诗篇 23篇1节', refEn: 'Psalm 23:1',
+      verse: '耶和华是我的牧者，我必不至缺乏。', verseEn: 'The Lord is my shepherd; I have everything I need.',
+      svg: `<svg viewBox="0 0 520 360" class="coloring-svg">
+        <rect class="colorable" data-zone="0" x="0" y="0" width="520" height="250" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <path class="colorable" data-zone="1" d="M0,236 Q260,188 520,236 L520,360 L0,360 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <circle class="colorable" data-zone="2" cx="430" cy="70" r="38" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <path class="colorable" data-zone="3" d="M98,84 C98,64 68,64 68,84 C68,104 98,122 98,122 C98,122 128,104 128,84 C128,64 98,64 98,84 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <rect class="colorable" data-zone="4" x="192" y="236" width="24" height="62" rx="11" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <rect class="colorable" data-zone="5" x="284" y="236" width="24" height="62" rx="11" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <path class="colorable" data-zone="6" d="M170,138 C138,122 118,164 144,194 C126,224 160,258 198,248 C224,266 276,266 302,248 C340,258 366,220 346,190 C364,154 328,120 294,134 C268,108 202,108 170,138 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5.5"/>
+        <circle class="colorable" data-zone="7" cx="326" cy="168" r="38" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <g pointer-events="none">
+          <circle cx="315" cy="164" r="5" fill="#3b2f28"/><circle cx="339" cy="164" r="5" fill="#3b2f28"/>
+          <path d="M319,178 Q327,186 335,178" fill="none" stroke="#3b2f28" stroke-width="4" stroke-linecap="round"/>
+        </g>
       </svg>`
     },
     {
       id: 'loaves_fish_color', zh: '五饼二鱼', en: 'Loaves & Fish', icon: 'fish',
-      svg: `<svg viewBox="0 0 500 360" class="coloring-svg">
-        <rect class="colorable" data-zone="0" x="0" y="0" width="500" height="360" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <circle class="colorable" data-zone="1" cx="180" cy="155" r="36" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <circle class="colorable" data-zone="2" cx="250" cy="142" r="38" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <circle class="colorable" data-zone="3" cx="320" cy="155" r="36" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <path class="colorable" data-zone="4" d="M120,78 C155,52 195,52 222,78 C195,104 155,104 120,78 L95,98 L95,58 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-        <path class="colorable" data-zone="5" d="M380,78 C345,52 305,52 278,78 C305,104 345,104 380,78 L405,98 L405,58 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-        <path class="colorable" data-zone="6" d="M110,182 L390,182 L352,312 L148,312 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+      clip: 'v_jhn6_11', ref: '约翰福音 6章11节', refEn: 'John 6:11',
+      verse: '耶稣拿起饼来，祝谢了，就分给那坐着的人。', verseEn: 'Jesus took the loaves, gave thanks, and shared them with everyone.',
+      svg: `<svg viewBox="0 0 520 360" class="coloring-svg">
+        <rect class="colorable" data-zone="0" x="0" y="0" width="520" height="360" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <path class="colorable" data-zone="1" d="M260,52 C260,34 234,34 234,52 C234,70 260,86 260,86 C260,86 286,70 286,52 C286,34 260,34 260,52 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="4.5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="2" d="M116,86 C152,58 194,58 222,86 C194,114 152,114 116,86 L88,108 L88,64 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="3" d="M404,86 C368,58 326,58 298,86 C326,114 368,114 404,86 L432,108 L432,64 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <circle class="colorable" data-zone="4" cx="186" cy="164" r="38" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <circle class="colorable" data-zone="5" cx="260" cy="150" r="40" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <circle class="colorable" data-zone="6" cx="334" cy="164" r="38" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <path class="colorable" data-zone="7" d="M112,190 L408,190 L368,318 L152,318 Z" fill="#ffffff" stroke="#3b2f28" stroke-width="5.5" stroke-linejoin="round"/>
+        <g pointer-events="none" fill="#3b2f28">
+          <circle cx="192" cy="82" r="4"/><circle cx="328" cy="82" r="4"/>
+        </g>
       </svg>`
     },
     {
-      id: 'love_crown', zh: '皇冠与爱心', en: 'Crown & Heart', icon: 'crown',
-      svg: `<svg viewBox="0 0 500 360" class="coloring-svg">
-        <rect class="colorable" data-zone="0" x="0" y="0" width="500" height="360" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <polygon class="colorable" data-zone="1" points="165,130 150,55 210,95 250,42 290,95 350,55 335,130" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-        <path class="colorable" data-zone="2" d="M250,185 C250,140 155,135 155,198 C155,255 250,315 250,315 C250,315 345,255 345,198 C345,135 250,140 250,185 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-        <polygon class="colorable" data-zone="3" points="82,155 94,182 124,185 101,204 108,233 82,217 56,233 63,204 40,185 70,182" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-        <polygon class="colorable" data-zone="4" points="418,155 430,182 460,185 437,204 444,233 418,217 392,233 399,204 376,185 406,182" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-      </svg>`
-    },
-    {
-      id: 'xmas_joy', zh: '圣诞树礼物', en: 'Christmas Tree', icon: 'xmas_tree',
-      svg: `<svg viewBox="0 0 500 360" class="coloring-svg">
-        <rect class="colorable" data-zone="0" x="0" y="0" width="500" height="300" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <rect class="colorable" data-zone="1" x="0" y="295" width="500" height="65" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <rect class="colorable" data-zone="2" x="228" y="268" width="44" height="52" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <polygon class="colorable" data-zone="3" points="250,165 135,275 365,275" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-        <polygon class="colorable" data-zone="4" points="250,105 158,205 342,205" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-        <polygon class="colorable" data-zone="5" points="250,55 180,138 320,138" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-        <polygon class="colorable" data-zone="6" points="250,14 260,38 286,40 266,56 272,82 250,68 228,82 234,56 214,40 240,38" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-        <rect class="colorable" data-zone="7" x="95" y="255" width="60" height="55" rx="6" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        <rect class="colorable" data-zone="8" x="345" y="255" width="60" height="55" rx="6" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+      id: 'xmas_joy', zh: '永爱圣诞树', en: 'Christmas Joy', icon: 'xmas_tree',
+      clip: 'v_jer31_3', ref: '耶利米书 31章3节', refEn: 'Jeremiah 31:3',
+      verse: '上帝说：我以永远的爱爱你，因此我以慈爱吸引你。', verseEn: 'God says, "I have loved you with an everlasting love!"',
+      svg: `<svg viewBox="0 0 520 360" class="coloring-svg">
+        <rect class="colorable" data-zone="0" x="0" y="0" width="520" height="298" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <rect class="colorable" data-zone="1" x="0" y="295" width="520" height="65" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <rect class="colorable" data-zone="2" x="236" y="266" width="48" height="54" rx="6" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <polygon class="colorable" data-zone="3" points="260,162 138,274 382,274" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <polygon class="colorable" data-zone="4" points="260,102 162,204 358,204" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <polygon class="colorable" data-zone="5" points="260,52 186,138 334,138" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <polygon class="colorable" data-zone="6" points="260,12 271,36 298,39 277,56 283,82 260,68 237,82 243,56 222,39 249,36" fill="#ffffff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/>
+        <rect class="colorable" data-zone="7" x="88" y="252" width="66" height="58" rx="8" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
+        <rect class="colorable" data-zone="8" x="366" y="252" width="66" height="58" rx="8" fill="#ffffff" stroke="#3b2f28" stroke-width="5"/>
       </svg>`
     }
   ];
