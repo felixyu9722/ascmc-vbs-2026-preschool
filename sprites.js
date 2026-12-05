@@ -1,7 +1,6 @@
 /* ==========================================================================
-   VBS 2026 Custom Storybook Illustrated SVG Clipart, Jigsaw & Coloring Library
-   NOTE: Zero `url(#id)` SVG gradient references so multiple instances in DOM
-   NEVER suffer from duplicate-ID transparency bugs!
+   VBS 2026 Custom Storybook Illustrated SVG Clipart, Jigsaw, Giant Rainbow &
+   8-Page Bible Magic Tap-to-Fill Coloring Book Library
    ========================================================================== */
 
 window.VBSSprites = (() => {
@@ -12,24 +11,17 @@ window.VBSSprites = (() => {
   }
 
   const SVG = {
-    // Smiling Chibi Jesus with Open Welcoming Arms (Solid multi-layer warm fills)
     jesus: `
       <svg viewBox="0 0 180 190" class="svg-sprite sprite-jesus" aria-hidden="true">
         <circle cx="90" cy="72" r="62" fill="#fff59d" opacity="0.48"/>
         <circle cx="90" cy="72" r="48" fill="#ffe066" opacity="0.35"/>
-        <!-- Back Wavy Hair -->
         <path d="M52,58 C42,78 44,106 56,116 L124,116 C136,106 138,78 128,58 C122,36 58,36 52,58 Z" fill="#6b3e26" stroke="#4a2816" stroke-width="3.5"/>
-        <!-- Open Welcoming Arms & White Robe -->
         <path d="M22,112 C34,98 56,102 68,108 L112,108 C124,102 146,98 158,112 C164,120 156,132 144,129 L122,124 L130,176 C130,181 125,184 118,184 L62,184 C55,184 50,181 50,176 L58,124 L36,129 C24,132 16,120 22,112 Z" fill="#fffdf9" stroke="#cfc6b8" stroke-width="3.5" stroke-linejoin="round"/>
-        <!-- Hands -->
         <circle cx="20" cy="120" r="10" fill="#ffdfc4" stroke="#d49e7a" stroke-width="2.5"/>
         <circle cx="160" cy="120" r="10" fill="#ffdfc4" stroke="#d49e7a" stroke-width="2.5"/>
-        <!-- Warm Red Sash -->
         <path d="M66,108 L84,108 L118,176 L98,178 Z" fill="#e6495c" stroke="#b82e3f" stroke-width="2.5" stroke-linejoin="round"/>
-        <!-- Head & Kind Face -->
         <circle cx="90" cy="70" r="33" fill="#ffdfc4" stroke="#d49e7a" stroke-width="3"/>
         <path d="M56,64 C62,42 82,36 90,44 C98,36 118,42 124,64 C114,54 100,52 90,57 C80,52 66,54 56,64 Z" fill="#7c482b" stroke="#4a2816" stroke-width="3" stroke-linejoin="round"/>
-        <!-- Gentle Beard & Smile -->
         <path d="M62,78 C64,96 76,105 90,105 C104,105 116,96 118,78 C111,86 102,88 90,88 C78,88 69,86 62,78 Z" fill="#7c482b" stroke="#4a2816" stroke-width="2.5" stroke-linejoin="round"/>
         <path d="M74,69 Q79,63 84,69" fill="none" stroke="#3b2314" stroke-width="3.4" stroke-linecap="round"/>
         <path d="M96,69 Q101,63 106,69" fill="none" stroke="#3b2314" stroke-width="3.4" stroke-linecap="round"/>
@@ -38,24 +30,18 @@ window.VBSSprites = (() => {
         <path d="M82,81 Q90,89 98,81" fill="#ffffff" stroke="#3b2314" stroke-width="2.5" stroke-linecap="round"/>
       </svg>`,
 
-    // Baby Jesus in Manger SVG (for Day 2 Nativity Story)
     babyManger: `
       <svg viewBox="0 0 180 155" class="svg-sprite" aria-hidden="true">
         <circle cx="90" cy="74" r="56" fill="#fff3a1" opacity="0.55"/>
-        <!-- Wooden Manger Legs -->
         <path d="M40,142 L68,94 M140,142 L112,94" stroke="#8b5a2b" stroke-width="11" stroke-linecap="round"/>
-        <!-- Manger Trough -->
         <polygon points="30,90 150,90 132,126 48,126" fill="#ba7a3c" stroke="#6e431d" stroke-width="4" stroke-linejoin="round"/>
-        <!-- Golden Hay -->
         <path d="M26,90 Q45,70 64,86 Q90,68 116,86 Q135,70 154,90 Z" fill="#ffd43b" stroke="#d99b00" stroke-width="3"/>
-        <!-- Swaddled Baby Jesus -->
         <ellipse cx="90" cy="80" rx="34" ry="18" fill="#ffffff" stroke="#dcd6c8" stroke-width="3"/>
         <circle cx="76" cy="76" r="15" fill="#ffe0c4" stroke="#d49e7a" stroke-width="2.5"/>
         <path d="M69,75 Q73,79 76,75 M79,75 Q83,79 86,75" fill="none" stroke="#4a2c18" stroke-width="2.2" stroke-linecap="round"/>
         <path d="M74,82 Q78,86 82,82" fill="none" stroke="#c94a4a" stroke-width="2.2" stroke-linecap="round"/>
       </svg>`,
 
-    // Happy Preschool Boy & Girl Pair
     kidsPair: `
       <svg viewBox="0 0 210 165" class="svg-sprite sprite-kids" aria-hidden="true">
         <g transform="translate(8,12)">
@@ -103,7 +89,6 @@ window.VBSSprites = (() => {
         <path d="M46,59 Q55,68 64,59" fill="none" stroke="#2b1d12" stroke-width="3" stroke-linecap="round"/>
       </svg>`,
 
-    // FIXED SOLID GOLDEN CROSS (No duplicate gradient ID bug! Crisp bright gold everywhere!)
     goldenCross: `
       <svg viewBox="0 0 120 140" class="svg-sprite" aria-hidden="true">
         <circle cx="60" cy="60" r="44" fill="#fff3a1" opacity="0.55"/>
@@ -159,100 +144,136 @@ window.VBSSprites = (() => {
         <ellipse cx="79" cy="58" rx="3.5" ry="2.2" fill="#ff8fa3" opacity="0.75"/>
         <ellipse cx="99" cy="58" rx="3.5" ry="2.2" fill="#ff8fa3" opacity="0.75"/>
         <path d="M86,59 Q89,63 92,59" fill="none" stroke="#2b1d12" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`,
+
+    // GIANT 7-COLOR LEFT-TO-RIGHT SWEEPING RAINBOW ARCH (Game 1 Finale!)
+    giantRainbowArch: `
+      <svg viewBox="0 0 1200 620" class="giant-rainbow-svg" aria-hidden="true">
+        <g fill="none" stroke-linecap="round">
+          <path class="rb-band" pathLength="100" d="M 80 560 A 520 460 0 0 1 1120 560" stroke="#ff4d6d" stroke-width="28"/>
+          <path class="rb-band" pathLength="100" d="M 108 560 A 492 432 0 0 1 1092 560" stroke="#ff922b" stroke-width="28"/>
+          <path class="rb-band" pathLength="100" d="M 136 560 A 464 404 0 0 1 1064 560" stroke="#ffd43b" stroke-width="28"/>
+          <path class="rb-band" pathLength="100" d="M 164 560 A 436 376 0 0 1 1036 560" stroke="#51cf66" stroke-width="28"/>
+          <path class="rb-band" pathLength="100" d="M 192 560 A 408 348 0 0 1 1008 560" stroke="#22b8cf" stroke-width="28"/>
+          <path class="rb-band" pathLength="100" d="M 220 560 A 380 320 0 0 1 980 560"  stroke="#339af0" stroke-width="28"/>
+          <path class="rb-band" pathLength="100" d="M 248 560 A 352 292 0 0 1 952 560"  stroke="#9775fa" stroke-width="28"/>
+        </g>
+        <!-- Fluffy End Clouds -->
+        <g class="rb-clouds" fill="#ffffff" opacity="0">
+          <circle cx="95" cy="545" r="46"/><circle cx="150" cy="540" r="56"/><circle cx="205" cy="552" r="42"/>
+          <circle cx="995" cy="552" r="42"/><circle cx="1050" cy="540" r="56"/><circle cx="1105" cy="545" r="46"/>
+        </g>
       </svg>`
   };
 
   // ==========================================================================
-  // 4 BIBLE MAGIC TAP-TO-FILL COLORING TEMPLATES (Game 7 — Zero Out-of-Bounds!)
-  // Every `.colorable` shape starts white `#ffffff` and fills on finger tap!
+  // 8 RICH BIBLE MAGIC TAP-TO-FILL COLORING PAGES (With Thumbnail Selector!)
   // ==========================================================================
   const COLORING_PAGES = [
     {
-      id: 'cross_hill',
-      zh: '山坡上的十字架与爱心',
-      en: 'The Cross of Love',
-      svg: `
-        <svg viewBox="0 0 500 360" class="coloring-svg">
-          <!-- Sky -->
-          <rect class="colorable" data-zone="0" x="0" y="0" width="500" height="360" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-          <!-- Sun -->
-          <circle class="colorable" data-zone="1" cx="85" cy="75" r="42" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-          <!-- Cloud -->
-          <path class="colorable" data-zone="2" d="M350,65 C350,45 380,40 392,55 C408,42 438,52 434,72 C450,76 446,98 426,98 L354,98 C334,98 334,70 350,65 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-          <!-- Floating Heart -->
-          <path class="colorable" data-zone="3" d="M180,95 C180,75 150,75 150,95 C150,115 180,132 180,132 C180,132 210,115 210,95 C210,75 180,75 180,95 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-          <!-- Green Hill -->
-          <path class="colorable" data-zone="4" d="M0,255 Q250,175 500,255 L500,360 L0,360 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-          <!-- Big Cross -->
-          <path class="colorable" data-zone="5" d="M232,68 L268,68 L268,118 L318,118 L318,152 L268,152 L268,238 L232,238 L232,152 L182,152 L182,118 L232,118 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-          <!-- Flower Left & Right -->
-          <circle class="colorable" data-zone="6" cx="110" cy="295" r="26" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-          <circle class="colorable" data-zone="7" cx="390" cy="295" r="26" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        </svg>`
+      id: 'cross_hill', zh: '十字架与爱', en: 'Cross of Love', icon: 'sparkheart',
+      svg: `<svg viewBox="0 0 500 360" class="coloring-svg">
+        <rect class="colorable" data-zone="0" x="0" y="0" width="500" height="360" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <circle class="colorable" data-zone="1" cx="85" cy="75" r="42" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <path class="colorable" data-zone="2" d="M350,65 C350,45 380,40 392,55 C408,42 438,52 434,72 C450,76 446,98 426,98 L354,98 C334,98 334,70 350,65 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="3" d="M175,95 C175,75 145,75 145,95 C145,115 175,132 175,132 C175,132 205,115 205,95 C205,75 175,75 175,95 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="4" d="M0,255 Q250,175 500,255 L500,360 L0,360 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <path class="colorable" data-zone="5" d="M232,68 L268,68 L268,118 L318,118 L318,152 L268,152 L268,238 L232,238 L232,152 L182,152 L182,118 L232,118 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+        <circle class="colorable" data-zone="6" cx="110" cy="295" r="28" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <circle class="colorable" data-zone="7" cx="390" cy="295" r="28" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+      </svg>`
     },
     {
-      id: 'noah_ark_color',
-      zh: '挪亚方舟与彩虹',
-      en: "Noah's Ark & Rainbow",
-      svg: `
-        <svg viewBox="0 0 500 360" class="coloring-svg">
-          <rect class="colorable" data-zone="0" x="0" y="0" width="500" height="260" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-          <!-- Rainbow Outer & Inner -->
-          <path class="colorable" data-zone="1" d="M80,190 A175,150 0 0,1 420,190 L385,190 A140,118 0 0,0 115,190 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-          <path class="colorable" data-zone="2" d="M115,190 A140,118 0 0,1 385,190 L350,190 A105,86 0 0,0 150,190 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-          <!-- Ark Cabin & Roof -->
-          <rect class="colorable" data-zone="3" x="175" y="145" width="150" height="65" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-          <polygon class="colorable" data-zone="4" points="155,148 250,96 345,148" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-          <!-- Ark Hull -->
-          <path class="colorable" data-zone="5" d="M105,205 L395,205 C378,272 325,292 250,292 C175,292 122,272 105,205 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-          <!-- Ocean Waves -->
-          <path class="colorable" data-zone="6" d="M0,260 Q62,240 125,260 T250,260 T375,260 T500,260 L500,360 L0,360 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        </svg>`
+      id: 'noah_ark_color', zh: '挪亚方舟', en: "Noah's Ark", icon: 'rainbow',
+      svg: `<svg viewBox="0 0 500 360" class="coloring-svg">
+        <rect class="colorable" data-zone="0" x="0" y="0" width="500" height="260" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <path class="colorable" data-zone="1" d="M80,190 A175,150 0 0,1 420,190 L385,190 A140,118 0 0,0 115,190 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <path class="colorable" data-zone="2" d="M115,190 A140,118 0 0,1 385,190 L350,190 A105,86 0 0,0 150,190 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <rect class="colorable" data-zone="3" x="175" y="145" width="150" height="65" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <polygon class="colorable" data-zone="4" points="155,148 250,96 345,148" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="5" d="M105,205 L395,205 C378,272 325,292 250,292 C175,292 122,272 105,205 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="6" d="M0,260 Q62,240 125,260 T250,260 T375,260 T500,260 L500,360 L0,360 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+      </svg>`
     },
     {
-      id: 'love_crown',
-      zh: '天父的皇冠与永不变的爱',
-      en: "God's Crown & Unchanging Heart",
-      svg: `
-        <svg viewBox="0 0 500 360" class="coloring-svg">
-          <rect class="colorable" data-zone="0" x="0" y="0" width="500" height="360" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-          <!-- Royal Crown -->
-          <polygon class="colorable" data-zone="1" points="165,130 150,55 210,95 250,42 290,95 350,55 335,130" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-          <!-- Giant Heart -->
-          <path class="colorable" data-zone="2" d="M250,185 C250,140 155,135 155,198 C155,255 250,315 250,315 C250,315 345,255 345,198 C345,135 250,140 250,185 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-          <!-- Left & Right Stars -->
-          <polygon class="colorable" data-zone="3" points="82,155 94,182 124,185 101,204 108,233 82,217 56,233 63,204 40,185 70,182" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-          <polygon class="colorable" data-zone="4" points="418,155 430,182 460,185 437,204 444,233 418,217 392,233 399,204 376,185 406,182" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-        </svg>`
+      id: 'good_lamb', zh: '可爱小羊', en: 'Little Lamb', icon: 'sheep',
+      svg: `<svg viewBox="0 0 500 360" class="coloring-svg">
+        <rect class="colorable" data-zone="0" x="0" y="0" width="500" height="250" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <path class="colorable" data-zone="1" d="M0,235 Q250,185 500,235 L500,360 L0,360 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <circle class="colorable" data-zone="2" cx="415" cy="70" r="38" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <rect class="colorable" data-zone="3" x="185" y="235" width="22" height="60" rx="10" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <rect class="colorable" data-zone="4" x="275" y="235" width="22" height="60" rx="10" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <path class="colorable" data-zone="5" d="M165,140 C135,125 115,165 140,192 C122,220 155,255 190,245 C215,262 265,262 290,245 C325,255 352,218 332,190 C350,155 315,122 282,135 C258,110 195,110 165,140 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <circle class="colorable" data-zone="6" cx="315" cy="168" r="38" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <circle cx="304" cy="164" r="5" fill="#3b312b"/><circle cx="328" cy="164" r="5" fill="#3b312b"/>
+        <path d="M308,178 Q316,186 324,178" fill="none" stroke="#3b312b" stroke-width="4" stroke-linecap="round"/>
+      </svg>`
     },
     {
-      id: 'xmas_joy',
-      zh: '欢庆圣诞树与礼物',
-      en: 'Joyful Christmas Tree',
-      svg: `
-        <svg viewBox="0 0 500 360" class="coloring-svg">
-          <rect class="colorable" data-zone="0" x="0" y="0" width="500" height="300" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-          <rect class="colorable" data-zone="1" x="0" y="295" width="500" height="65" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-          <rect class="colorable" data-zone="2" x="228" y="268" width="44" height="52" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-          <polygon class="colorable" data-zone="3" points="250,165 135,275 365,275" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-          <polygon class="colorable" data-zone="4" points="250,105 158,205 342,205" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-          <polygon class="colorable" data-zone="5" points="250,55 180,138 320,138" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-          <!-- Top Star -->
-          <polygon class="colorable" data-zone="6" points="250,14 260,38 286,40 266,56 272,82 250,68 228,82 234,56 214,40 240,38" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
-          <!-- Two Gift Boxes -->
-          <rect class="colorable" data-zone="7" x="95" y="255" width="60" height="55" rx="6" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-          <rect class="colorable" data-zone="8" x="345" y="255" width="60" height="55" rx="6" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
-        </svg>`
+      id: 'nativity_star', zh: '耶稣马槽', en: 'Baby Manger', icon: 'glowstar',
+      svg: `<svg viewBox="0 0 500 360" class="coloring-svg">
+        <rect class="colorable" data-zone="0" x="0" y="0" width="500" height="280" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <rect class="colorable" data-zone="1" x="0" y="275" width="500" height="85" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <polygon class="colorable" data-zone="2" points="250,18 266,58 310,62 276,88 286,130 250,106 214,130 224,88 190,62 234,58" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+        <polygon class="colorable" data-zone="3" points="130,220 370,220 340,285 160,285" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="4" d="M122,222 Q165,185 205,212 Q250,180 295,212 Q335,185 378,222 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <ellipse class="colorable" data-zone="5" cx="250" cy="196" rx="56" ry="26" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <circle class="colorable" data-zone="6" cx="224" cy="190" r="22" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+      </svg>`
+    },
+    {
+      id: 'peace_boat', zh: '平安小帆船', en: 'Peace Sailboat', icon: 'sailboat',
+      svg: `<svg viewBox="0 0 500 360" class="coloring-svg">
+        <rect class="colorable" data-zone="0" x="0" y="0" width="500" height="260" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <circle class="colorable" data-zone="1" cx="90" cy="70" r="38" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <polygon class="colorable" data-zone="2" points="245,52 245,205 135,205" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+        <polygon class="colorable" data-zone="3" points="258,72 258,205 365,205" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="4" d="M110,212 L390,212 C370,272 320,286 250,286 C180,286 130,272 110,212 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="5" d="M0,262 Q62,240 125,262 T250,262 T375,262 T500,262 L500,360 L0,360 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+      </svg>`
+    },
+    {
+      id: 'loaves_fish_color', zh: '五饼二鱼', en: 'Loaves & Fish', icon: 'fish',
+      svg: `<svg viewBox="0 0 500 360" class="coloring-svg">
+        <rect class="colorable" data-zone="0" x="0" y="0" width="500" height="360" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <circle class="colorable" data-zone="1" cx="180" cy="155" r="36" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <circle class="colorable" data-zone="2" cx="250" cy="142" r="38" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <circle class="colorable" data-zone="3" cx="320" cy="155" r="36" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <path class="colorable" data-zone="4" d="M120,78 C155,52 195,52 222,78 C195,104 155,104 120,78 L95,98 L95,58 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="5" d="M380,78 C345,52 305,52 278,78 C305,104 345,104 380,78 L405,98 L405,58 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="6" d="M110,182 L390,182 L352,312 L148,312 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+      </svg>`
+    },
+    {
+      id: 'love_crown', zh: '皇冠与爱心', en: 'Crown & Heart', icon: 'crown',
+      svg: `<svg viewBox="0 0 500 360" class="coloring-svg">
+        <rect class="colorable" data-zone="0" x="0" y="0" width="500" height="360" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <polygon class="colorable" data-zone="1" points="165,130 150,55 210,95 250,42 290,95 350,55 335,130" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+        <path class="colorable" data-zone="2" d="M250,185 C250,140 155,135 155,198 C155,255 250,315 250,315 C250,315 345,255 345,198 C345,135 250,140 250,185 Z" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+        <polygon class="colorable" data-zone="3" points="82,155 94,182 124,185 101,204 108,233 82,217 56,233 63,204 40,185 70,182" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+        <polygon class="colorable" data-zone="4" points="418,155 430,182 460,185 437,204 444,233 418,217 392,233 399,204 376,185 406,182" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+      </svg>`
+    },
+    {
+      id: 'xmas_joy', zh: '圣诞树礼物', en: 'Christmas Tree', icon: 'xmas_tree',
+      svg: `<svg viewBox="0 0 500 360" class="coloring-svg">
+        <rect class="colorable" data-zone="0" x="0" y="0" width="500" height="300" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <rect class="colorable" data-zone="1" x="0" y="295" width="500" height="65" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <rect class="colorable" data-zone="2" x="228" y="268" width="44" height="52" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <polygon class="colorable" data-zone="3" points="250,165 135,275 365,275" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+        <polygon class="colorable" data-zone="4" points="250,105 158,205 342,205" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+        <polygon class="colorable" data-zone="5" points="250,55 180,138 320,138" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+        <polygon class="colorable" data-zone="6" points="250,14 260,38 286,40 266,56 272,82 250,68 228,82 234,56 214,40 240,38" fill="#ffffff" stroke="#3b312b" stroke-width="5" stroke-linejoin="round"/>
+        <rect class="colorable" data-zone="7" x="95" y="255" width="60" height="55" rx="6" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+        <rect class="colorable" data-zone="8" x="345" y="255" width="60" height="55" rx="6" fill="#ffffff" stroke="#3b312b" stroke-width="5"/>
+      </svg>`
     }
   ];
 
-  // Exact pixel-space interlocking jigsaw piece path with symmetric round tabs
   function jigsawPiecePath(x, y, w, h, t, r, b, l) {
     const tab = Math.min(w, h) * 0.21;
     const neck = tab * 0.48;
-    const cx = x + w / 2;
-    const cy = y + h / 2;
-
+    const cx = x + w / 2, cy = y + h / 2;
     let d = `M ${x} ${y} `;
     if (t === 0) d += `L ${x + w} ${y} `;
     else {
