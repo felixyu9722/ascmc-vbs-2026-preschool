@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>上帝永不改变的救赎计划 · 幼儿触控圣经绘本乐园</title>
+  <title>亚罗士打卫理公会 · 主日学 — 上帝永不改变的救赎计划</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
@@ -13,27 +13,27 @@
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
   <div id="carry-floater" aria-hidden="true"></div>
 
-  <!-- ==================== HOME SCREEN ==================== -->
-  <section id="screen-home" class="screen active" aria-label="童话草地首页">
-    <div class="sky-world" id="home-sky-bg">
+  <!-- ==================== HOME SCREEN: GIANT RAINBOW BACKGROUND ==================== -->
+  <section id="screen-home" class="screen active" aria-label="童话彩虹草地首页">
+    <div class="sky-world">
       <button type="button" class="sky-prop p-sun" data-sky="sun" aria-label="太阳"><img src="icons/sun.png" class="icon-3d" alt="" /></button>
-      <button type="button" class="sky-prop p-rainbow" data-sky="rainbow" aria-label="彩虹"><img src="icons/rainbow.png" class="icon-3d" alt="" /></button>
       <button type="button" class="sky-prop p-cloud1" id="drift-cloud1" data-sky="cloud" aria-label="白云"><img src="icons/cloud.png" class="icon-3d" alt="" /></button>
       <button type="button" class="sky-prop p-cloud2" id="drift-cloud2" data-sky="cloud" aria-label="小云朵"><img src="icons/cloud.png" class="icon-3d" alt="" /></button>
       <button type="button" class="sky-prop p-dove" id="drift-dove" data-sky="dove" aria-label="和平鸽"><img src="icons/dove.png" class="icon-3d" alt="" /></button>
       <button type="button" class="sky-prop p-butterfly" id="drift-butterfly" data-sky="butterfly" aria-label="蝴蝶"><img src="icons/butterfly.png" class="icon-3d" alt="" /></button>
     </div>
 
-    <svg class="hills-svg" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
-      <path fill="#84e378" d="M0,150 C340,40 660,220 990,105 C1210,35 1350,85 1440,120 L1440,360 L0,360 Z"></path>
-      <path fill="#4dc753" d="M0,220 C360,130 740,290 1120,175 C1280,125 1380,165 1440,190 L1440,360 L0,360 Z"></path>
-    </svg>
-
+    <!-- Top Bar with Church Name Plaque! -->
     <div class="top-bar">
       <div class="star-pill" aria-label="三天星星收集墙">
         <button type="button" class="star-slot" id="star-0" data-star="0"><img src="icons/glowstar.png" class="icon-3d" alt="" /></button>
         <button type="button" class="star-slot" id="star-1" data-star="1"><img src="icons/glowstar.png" class="icon-3d" alt="" /></button>
         <button type="button" class="star-slot" id="star-2" data-star="2"><img src="icons/glowstar.png" class="icon-3d" alt="" /></button>
+      </div>
+
+      <div class="church-plaque">
+        <img src="icons/church.png" class="icon-3d" alt="" />
+        <span id="church-header-text">亚罗士打卫理公会 · 主日学</span>
       </div>
 
       <div class="top-controls">
@@ -49,7 +49,7 @@
       </div>
     </div>
 
-    <!-- ENLARGED HERO PICTURE + GOSPEL TOUCH SPOTS -->
+    <!-- Enlarged Hero Picture + Real Human Voice Gospel Hotspots -->
     <div class="home-stage-center">
       <h1 class="ribbon-title" id="home-main-title">上帝永不改变的救赎计划</h1>
 
@@ -62,16 +62,16 @@
           <span style="width:1.1em;height:1.1em;display:inline-block;" id="spot-cross-ico"></span> <span data-i18n="spotCross">十字架</span>
         </button>
         <button type="button" class="gospel-spot" style="left:13%; top:20%;" data-gospel="bible">
-          <img src="icons/bible.png" class="icon-3d" alt="" /> <span data-i18n="spotBible">认识圣经</span>
+          <img src="icons/bible.png" class="icon-3d" alt="" /> <span data-i18n="spotBible">读圣经</span>
         </button>
         <button type="button" class="gospel-spot" style="left:78%; top:84%;" data-gospel="kids">
           <img src="icons/glowstar.png" class="icon-3d" alt="" /> <span data-i18n="spotKids">天父宝贝</span>
         </button>
       </div>
 
-      <button type="button" class="gospel-toast" id="gospelToast" title="点击用中文朗读">
+      <button type="button" class="gospel-toast" id="gospelToast" title="点击真人女声朗读">
         <img src="icons/speaker.png" class="icon-3d" alt="" />
-        <span id="gospelToastText">点一点画里的「耶稣、圣经、十字架」，听听圣经温柔的话语！（点我中文朗读）</span>
+        <span id="gospelToastText">点一点画里的「耶稣、圣经、十字架」，听听圣经温柔的话语！（点我真人朗读）</span>
       </button>
     </div>
 
@@ -93,6 +93,11 @@
         <span class="island-text" id="nav-games">8款快乐游戏</span>
       </button>
     </div>
+
+    <!-- Cute Open-Sharing Blessing Footer -->
+    <div class="home-credit-footer">
+      💝 Felix Yu 爱心制作 · 2026年12月 ｜ 无版权限制，欢迎各教会主日学自由使用与分享，愿一切荣耀归于上帝！
+    </div>
   </section>
 
   <!-- ==================== MULTI-SCENE ILLUSTRATED BIBLE STORY VIEWER ==================== -->
@@ -111,7 +116,7 @@
     </div>
 
     <div class="storyteller-card" id="story-narrator-card">
-      <button type="button" class="speak-btn" id="story-speak-btn" title="点击中文朗读">
+      <button type="button" class="speak-btn" id="story-speak-btn" title="点击中文真人语音朗读">
         <img src="icons/speaker.png" class="icon-3d" alt="" />
       </button>
       <div class="storyteller-copy" id="story-copy-click">
@@ -128,18 +133,21 @@
   <section id="screen-games" class="screen" aria-label="8款快乐游戏屋">
     <div class="scene-top">
       <button type="button" class="round-toy green" data-go="screen-home"><img src="icons/home.png" class="icon-3d" alt="" /></button>
-      <div class="lang-pill" role="group">
-        <button type="button" class="lang-opt active" data-lang="zh">中文</button>
-        <button type="button" class="lang-opt" data-lang="bi">中+EN</button>
-        <button type="button" class="lang-opt" data-lang="en">EN</button>
+      <div class="church-plaque"><img src="icons/church.png" class="icon-3d" alt="" /> <span>亚罗士打卫理公会 · 主日学游戏屋</span></div>
+      <div class="top-controls">
+        <div class="lang-pill" role="group">
+          <button type="button" class="lang-opt active" data-lang="zh">中文</button>
+          <button type="button" class="lang-opt" data-lang="bi">中+EN</button>
+          <button type="button" class="lang-opt" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="round-toy coral" id="hub-jukebox-btn"><img src="icons/music.png" class="icon-3d" alt="" /></button>
       </div>
-      <button type="button" class="round-toy coral" id="hub-jukebox-btn"><img src="icons/music.png" class="icon-3d" alt="" /></button>
     </div>
 
     <div class="storyteller-card">
       <button type="button" class="speak-btn" id="hub-speak-btn"><img src="icons/speaker.png" class="icon-3d" alt="" /></button>
       <div class="storyteller-copy" id="hub-copy-btn">
-        <p class="st-main-zh">快乐游戏屋！8 款零按住拖拽、点一点就能玩的圣经触控游戏，选一个开始吧！</p>
+        <p class="st-main-zh">欢迎来到快乐游戏屋！8 款点一点就能玩的圣经触控游戏，选一个开始吧！</p>
         <p class="st-main-en">Bible Game Hub! Pick any of the 8 tap-friendly Bible touch games!</p>
       </div>
     </div>
@@ -162,7 +170,7 @@
         <span class="island-text" data-gtitle="g4">4. 圣经翻翻乐</span>
       </button>
       <button type="button" class="toy-btn toy-green hub-card" data-go="screen-g5">
-        <span class="island-icons"><img src="icons/sheep.png" class="icon-3d" alt="" /><img src="icons/tulip.png" class="icon-3d" alt="" /></span>
+        <span class="island-icons"><img src="icons/sheep.png" class="icon-3d" alt="" /><img src="icons/pray.png" class="icon-3d" alt="" /></span>
         <span class="island-text" data-gtitle="g5">5. 小羊找耶稣迷宫</span>
       </button>
       <button type="button" class="toy-btn toy-blue hub-card" data-go="screen-g6">
@@ -185,9 +193,9 @@
     <div class="scene-top">
       <button type="button" class="round-toy green" data-go="screen-games"><img src="icons/puzzle.png" class="icon-3d" alt="" /></button>
       <div class="storyteller-card" style="flex:1; padding:0.45vmin 1.2vmin;">
-        <button type="button" class="speak-btn" data-read-game="g1"><img src="icons/speaker.png" class="icon-3d" alt="" /></button>
-        <div class="storyteller-copy" data-read-game="g1">
-          <p class="st-main-zh" id="g1-zh">天父赐下满满恩典！点破 10 个泡泡，看天空升起大彩虹！</p>
+        <button type="button" class="speak-btn" data-read-clip="g1_intro" data-read-game="g1"><img src="icons/speaker.png" class="icon-3d" alt="" /></button>
+        <div class="storyteller-copy" data-read-clip="g1_intro" data-read-game="g1">
+          <p class="st-main-zh" id="g1-zh">天父赐下满满的恩典！快用小手点破恩典泡泡，看天空从左到右升起大彩虹！</p>
           <p class="st-main-en" id="g1-en">Pop the blessing bubbles to watch a giant rainbow sweep across the sky!</p>
         </div>
       </div>
@@ -205,14 +213,14 @@
     </div>
   </section>
 
-  <!-- ==================== GAME 2: SHADOW MATCH (3 / 4 / 6 / 8 Difficulty!) ==================== -->
+  <!-- ==================== GAME 2: SHADOW MATCH ==================== -->
   <section id="screen-g2" class="screen">
     <div class="scene-top">
       <button type="button" class="round-toy green" data-go="screen-games"><img src="icons/puzzle.png" class="icon-3d" alt="" /></button>
       <div class="storyteller-card" style="flex:1; padding:0.45vmin 1.2vmin;">
-        <button type="button" class="speak-btn" data-read-game="g2"><img src="icons/speaker.png" class="icon-3d" alt="" /></button>
-        <div class="storyteller-copy" data-read-game="g2">
-          <p class="st-main-zh" id="g2-zh">点一下彩色图案（它会跟着小手走），再点上面对应的黑影放进去吧！</p>
+        <button type="button" class="speak-btn" data-read-clip="g2_intro" data-read-game="g2"><img src="icons/speaker.png" class="icon-3d" alt="" /></button>
+        <div class="storyteller-copy" data-read-clip="g2_intro" data-read-game="g2">
+          <p class="st-main-zh" id="g2-zh">耶稣是世界的光！先点一下底下的彩色图案拿起，再点上面对应的黑影放进去吧！</p>
           <p class="st-main-en" id="g2-en">Tap a colorful picture to pick it up, then tap its matching shadow above!</p>
         </div>
       </div>
@@ -229,13 +237,13 @@
     <div class="stage-box"><div class="g2-board"><div class="g2-strip" id="g2-slots"></div><div class="g2-strip" id="g2-tokens"></div></div></div>
   </section>
 
-  <!-- ==================== GAME 3: 6 UNIQUE BIBLE PUZZLES (Tap-Follow-Place!) ==================== -->
+  <!-- ==================== GAME 3: 6 UNIQUE BIBLE PUZZLES ==================== -->
   <section id="screen-g3" class="screen">
     <div class="scene-top">
       <button type="button" class="round-toy green" data-go="screen-games"><img src="icons/puzzle.png" class="icon-3d" alt="" /></button>
       <div class="storyteller-card" style="flex:1; padding:0.45vmin 1.2vmin;">
-        <button type="button" class="speak-btn" data-read-game="g3"><img src="icons/speaker.png" class="icon-3d" alt="" /></button>
-        <div class="storyteller-copy" data-read-game="g3">
+        <button type="button" class="speak-btn" data-read-clip="g3_intro" data-read-game="g3"><img src="icons/speaker.png" class="icon-3d" alt="" /></button>
+        <div class="storyteller-copy" data-read-clip="g3_intro" data-read-game="g3">
           <p class="st-main-zh" id="g3-zh"></p>
           <p class="st-main-en" id="g3-en"></p>
         </div>
@@ -259,14 +267,14 @@
     </div>
   </section>
 
-  <!-- ==================== GAME 4: BIBLE MEMORY CARDS (6 / 8 / 12 / 16!) ==================== -->
+  <!-- ==================== GAME 4: BIBLE MEMORY CARDS ==================== -->
   <section id="screen-g4" class="screen">
     <div class="scene-top">
       <button type="button" class="round-toy green" data-go="screen-games"><img src="icons/puzzle.png" class="icon-3d" alt="" /></button>
       <div class="storyteller-card" style="flex:1; padding:0.45vmin 1.2vmin;">
-        <button type="button" class="speak-btn" data-read-game="g4"><img src="icons/speaker.png" class="icon-3d" alt="" /></button>
-        <div class="storyteller-copy" data-read-game="g4">
-          <p class="st-main-zh" id="g4-zh">翻开卡片，找出两张一模一样的圣经图案！可选 6、8、12、16 张难度！</p>
+        <button type="button" class="speak-btn" data-read-clip="g4_intro" data-read-game="g4"><img src="icons/speaker.png" class="icon-3d" alt="" /></button>
+        <div class="storyteller-copy" data-read-clip="g4_intro" data-read-game="g4">
+          <p class="st-main-zh" id="g4-zh">把圣经的话藏在心里！翻开卡片，找出两张一模一样的圣经图案吧！</p>
           <p class="st-main-en" id="g4-en">Flip two cards to find matching Bible pairs! Choose 6, 8, 12, or 16 cards!</p>
         </div>
       </div>
@@ -283,15 +291,15 @@
     <div class="stage-box"><div class="g4-board"><div class="mem-cards-grid cards-6" id="g4-grid"></div></div></div>
   </section>
 
-  <!-- ==================== GAME 5: MULTI-ROAD MAZE (Only 1 Path Reaches Jesus!) ==================== -->
+  <!-- ==================== GAME 5: RANDOMIZED FAITH PATH TO JESUS! ==================== -->
   <section id="screen-g5" class="screen">
     <div class="scene-top">
       <button type="button" class="round-toy green" data-go="screen-games"><img src="icons/puzzle.png" class="icon-3d" alt="" /></button>
       <div class="storyteller-card" style="flex:1; padding:0.45vmin 1.2vmin;">
-        <button type="button" class="speak-btn" data-read-game="g5"><img src="icons/speaker.png" class="icon-3d" alt="" /></button>
-        <div class="storyteller-copy" data-read-game="g5">
-          <p class="st-main-zh" id="g5-zh">仔细看一看！左边哪一条路没有被挡住、可以一直通到耶稣怀抱呢？点选起点试试看！</p>
-          <p class="st-main-en" id="g5-en">Look closely! Only ONE open road leads all the way into Jesus's arms! Tap the right road!</p>
+        <button type="button" class="speak-btn" data-read-clip="g5_intro" data-read-game="g5"><img src="icons/speaker.png" class="icon-3d" alt="" /></button>
+        <div class="storyteller-copy" data-read-clip="g5_intro" data-read-game="g5">
+          <p class="st-main-zh" id="g5-zh">仔细看一看！哪一条路经过「读圣经、常祷告、爱奉献」，可以走到耶稣怀抱里呢？</p>
+          <p class="st-main-en" id="g5-en">Which road passes through Bible, Prayer & Offering right into Jesus's arms? Tap it!</p>
         </div>
       </div>
       <div class="top-controls">
@@ -300,7 +308,7 @@
           <button type="button" class="mode-chip g5-mode active" data-roads="3">3条路</button>
           <button type="button" class="mode-chip g5-mode" data-roads="4">4条路</button>
         </div>
-        <button type="button" class="round-toy" id="g5-reset">🔄</button>
+        <button type="button" class="round-toy" id="g5-reset" title="随机新路线">🔄</button>
       </div>
     </div>
     <div class="stage-box">
@@ -312,14 +320,14 @@
     </div>
   </section>
 
-  <!-- ==================== GAME 6: NOAH'S ARK (Tap Animal -> Tap Ark!) ==================== -->
+  <!-- ==================== GAME 6: NOAH'S ARK ==================== -->
   <section id="screen-g6" class="screen">
     <div class="scene-top">
       <button type="button" class="round-toy green" data-go="screen-games"><img src="icons/puzzle.png" class="icon-3d" alt="" /></button>
       <div class="storyteller-card" style="flex:1; padding:0.45vmin 1.2vmin;">
-        <button type="button" class="speak-btn" data-read-game="g6"><img src="icons/speaker.png" class="icon-3d" alt="" /></button>
-        <div class="storyteller-copy" data-read-game="g6">
-          <p class="st-main-zh" id="g6-zh">点一下右边一对小动物拿起，再点左边的挪亚方舟，把它们送上船避雨吧！</p>
+        <button type="button" class="speak-btn" data-read-clip="g6_intro" data-read-game="g6"><img src="icons/speaker.png" class="icon-3d" alt="" /></button>
+        <div class="storyteller-copy" data-read-clip="g6_intro" data-read-game="g6">
+          <p class="st-main-zh" id="g6-zh">上帝保护挪亚和小动物！点一下右边一对小动物拿起，再点左边的挪亚方舟送上船吧！</p>
           <p class="st-main-en" id="g6-en">Tap a pair of animals to pick them up, then tap Noah's Ark to bring them aboard!</p>
         </div>
       </div>
@@ -341,9 +349,9 @@
     <div class="scene-top">
       <button type="button" class="round-toy green" data-go="screen-games"><img src="icons/puzzle.png" class="icon-3d" alt="" /></button>
       <div class="storyteller-card" style="flex:1; padding:0.45vmin 1.2vmin;">
-        <button type="button" class="speak-btn" data-read-game="g7"><img src="icons/speaker.png" class="icon-3d" alt="" /></button>
-        <div class="storyteller-copy" data-read-game="g7">
-          <p class="st-main-zh" id="g7-zh">上方有 8 张不同的圣经图画可自由选择！先选颜色球，再点画布填色吧！</p>
+        <button type="button" class="speak-btn" data-read-clip="g7_intro" data-read-game="g7"><img src="icons/speaker.png" class="icon-3d" alt="" /></button>
+        <div class="storyteller-copy" data-read-clip="g7_intro" data-read-game="g7">
+          <p class="st-main-zh" id="g7-zh">圣经魔法涂色本！上方有 8 张圣经图画可以选，先选右边颜色球，再点图画上色吧！</p>
           <p class="st-main-en" id="g7-en">Choose from 8 Bible coloring pictures above! Pick a color and tap any area!</p>
         </div>
       </div>
@@ -368,8 +376,8 @@
     <div class="scene-top">
       <button type="button" class="round-toy green" data-go="screen-games"><img src="icons/puzzle.png" class="icon-3d" alt="" /></button>
       <div class="storyteller-card" style="flex:1; padding:0.45vmin 1.2vmin;">
-        <button type="button" class="speak-btn" data-read-game="g8"><img src="icons/speaker.png" class="icon-3d" alt="" /></button>
-        <div class="storyteller-copy" data-read-game="g8">
+        <button type="button" class="speak-btn" id="g8-speak-btn"><img src="icons/speaker.png" class="icon-3d" alt="" /></button>
+        <div class="storyteller-copy" id="g8-copy-btn">
           <p class="st-main-zh" id="g8-zh"></p>
           <p class="st-main-en" id="g8-en"></p>
         </div>
@@ -395,7 +403,7 @@
     <div class="dialog-box">
       <div class="cel-icons" id="cel-icons"></div>
       <h2 class="cel-headline" id="cel-headline"></h2>
-      <div class="bible-verse-card" id="cel-verse-box" title="点击朗读这段圣经经文">
+      <div class="bible-verse-card" id="cel-verse-box" title="点击真人女声朗读圣经">
         <p class="bv-ref" id="cel-bv-ref"></p>
         <p class="bv-zh" id="cel-bv-zh"></p>
         <p class="bv-en" id="cel-bv-en"></p>
@@ -411,7 +419,7 @@
   <!-- ==================== PRESCHOOL AUDIO BIBLE VERSE TREASURE BOX ==================== -->
   <div class="modal-backdrop" id="bible-box-modal" role="dialog" aria-modal="true">
     <div class="dialog-box" style="max-width:740px;">
-      <h2 class="cel-headline" style="color:#b45309;">📖 幼儿圣经金句百宝箱（点卡片即用中文朗读圣经）</h2>
+      <h2 class="cel-headline" style="color:#b45309;">📖 幼儿圣经金句百宝箱（点卡片即真人女声朗读圣经）</h2>
       <div id="bible-box-list" style="display:grid; grid-template-columns:repeat(2,1fr); gap:1.2vmin; margin:1.6vmin 0; text-align:left;"></div>
       <button type="button" class="toy-btn toy-blue" id="closeBibleBoxBtn" style="padding:0.9vmin 3vmin; font-size:1.1rem;">关闭百宝箱</button>
     </div>
@@ -447,7 +455,7 @@
         <button type="button" class="mode-chip active" data-open-day="3">第三天(3幕)</button>
         <button type="button" class="mode-chip active" data-go="screen-games">8款游戏屋</button>
         <button type="button" class="mode-chip active" id="t-fullscreen">切换全屏(F)</button>
-        <button type="button" class="mode-chip" id="t-auto-tts" style="border:1.5px solid #cbd5e1;">自动中文朗读：关</button>
+        <button type="button" class="mode-chip" id="t-auto-tts" style="border:1.5px solid #cbd5e1;">自动语音朗读：开</button>
         <button type="button" class="mode-chip" id="t-reset-stars" style="border:1.5px solid #cbd5e1;">重置星星</button>
         <a href="index.html" class="mode-chip" style="border:1.5px solid #cbd5e1; text-decoration:none;">查看计划书</a>
       </div>
