@@ -328,7 +328,7 @@
   window.addEventListener('pointerdown', e => {
     if (activeCarry) return;
     const hitInteractive = e.target.closest(
-      'button, a, input, select, textarea, [role="button"], .colorable, .slot-hit, .g5-jesus-goal, .storyteller-copy, .bible-verse-card, .basket-zone, .ark-drop-zone, .story-actor, .gospel-spot'
+      'button, a, input, select, textarea, canvas, [role="button"], .colorable, .slot-hit, .g5-jesus-goal, .storyteller-copy, .bible-verse-card, .ark-sailing-ship, .story-actor, .gospel-spot'
     );
     if (hitInteractive) return;
     AudioFX.ensureCtx();
@@ -434,12 +434,12 @@
     gTitles: {
       g1: { zh: '1. 点点接恩典', en: '1. Blessing Bubbles', bi: '1. 接恩典 Bubbles' },
       g2: { zh: '2. 影子找朋友', en: '2. Shadow Match', bi: '2. 找影子 Shadow' },
-      g3: { zh: '3. 6幅圣经拼图', en: '3. 6 Bible Puzzles', bi: '3. 圣经拼图 Puzzle' },
+      g3: { zh: '3. 12幅圣经拼图', en: '3. 12 Bible Puzzles', bi: '3. 圣经拼图 Puzzle' },
       g4: { zh: '4. 圣经翻翻乐', en: '4. Memory Cards', bi: '4. 翻翻乐 Memory' },
       g5: { zh: '5. 小羊找耶稣迷宫', en: '5. Find Jesus Maze', bi: '5. 找耶稣 Maze' },
-      g6: { zh: '6. 挪亚方舟上船', en: "6. Noah's Ark", bi: '6. 挪亚方舟 Ark' },
-      g7: { zh: '7. 8幅圣经涂色', en: '7. 8 Coloring Pages', bi: '7. 圣经涂色 Paint' },
-      g8: { zh: '8. 爱心数数野餐', en: '8. Counting Picnic', bi: '8. 数数野餐 Count' }
+      g6: { zh: '6. 挪亚方舟航行', en: "6. Sailing Noah's Ark", bi: '6. 挪亚方舟 Ark' },
+      g7: { zh: '7. 8幅绘本涂色', en: '7. 8 AI Coloring', bi: '7. 绘本涂色 Paint' },
+      g8: { zh: '8. 圣经奇遇闯关', en: '8. Bible Quest', bi: '8. 圣经闯关 Quest' }
     }
   };
 
@@ -577,6 +577,8 @@
     closeModal('cel-modal');
     closeModal('teacher-modal');
     stopG1();
+    stopG6();
+    stopG8();
     if (currentScreen === 'screen-story' && id !== 'screen-story') AudioFX.stopSong();
 
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -725,7 +727,7 @@
         setNarrator('s11_2',
           '白天有暖洋洋的大太阳！到了晚上，天父又挂上弯弯的月亮和亮晶晶的小星星陪我们睡觉！',
           'God made the warm sun for daytime, and the moon and twinkling stars for bedtime!',
-          '看左边闪烁的大太阳！接着再请下一位小朋友挂上右边的月亮和星星！'
+          '看闪烁的大太阳！接着再请下一位小朋友挂上月亮和星星！'
         );
         btn.innerHTML = `${icon3d('moon')} <span>2. 点一点：挂上月亮和星星！</span>`;
       } else if (step === 2) {
@@ -735,7 +737,7 @@
         setNarrator('s11_3',
           '天父还造了蓝蓝的天空和清清的水，又造了快乐唱歌的小鸟在天上飞！',
           'God also made the blue sky, sparkling water, and happy little birds singing in the air!',
-          '看右边闪烁的月亮星星！再请一位小朋友叫出唱歌的小鸟！'
+          '看闪烁的月亮星星！再请一位小朋友叫出唱歌的小鸟！'
         );
         btn.innerHTML = `${icon3d('bird')} <span>3. 点一点：让小鸟飞出来！</span>`;
       } else if (step === 3) {
@@ -964,9 +966,9 @@
       </div>`;
 
     setNarrator('s23_1',
-      '为了帮我们跨过第一天的大峡谷，主耶稣在十字架上张开双手，用爱搭起一座大桥！先点底下的木头拿起，再点中间虚线框放上去吧！',
-      'Jesus used the Cross to build a bridge of love over the big gap! Tap a wooden beam below, then tap the middle gap!',
-      '先点一下木头拿起，再点中间发光虚线框就能搭好！'
+      '为了帮我们跨过大峡谷，主耶稣在十字架上张开双手，用爱搭起一座救恩天桥！先点一下木头拿起，再点发光的虚线框搭好吧！',
+      'Jesus used the Cross to build a bridge of love over the big gap! Tap a wooden beam, then tap the glowing frame!',
+      '先点一下木头拿起，再点发光虚线框就能搭好！'
     );
 
     const zone = document.getElementById('s23-zone');
@@ -982,7 +984,7 @@
         AudioFX.sfx.fanfare();
         burstSprites(window.innerWidth * 0.5, window.innerHeight * 0.55, 45, ['glowstar', 'sparkheart']);
         setNarrator('s23_2',
-          '哇！变成闪闪发光的金色十字架大桥啦！快点上面的脚印按钮，一步一步走到耶稣温暖的怀抱里吧！',
+          '哇！变成闪闪发光的金色十字架天桥啦！快点发光的脚印按钮，一步一步走到耶稣温暖的怀抱里吧！',
           'Wow! A glowing golden Cross bridge! Tap the footprints button to walk right into Jesus’ loving arms!',
           '全班一起拍手数“一、二、三、四——耶稣抱抱！”'
         );
@@ -1042,9 +1044,9 @@
       </div>`;
 
     setNarrator('s31_1',
-      '耶稣是好牧人！有一只调皮的小白羊迷路躲在树后面发抖，快用小手点一点树丛，把小羊找出来吧！',
-      'Jesus is our Good Shepherd! One little lamb is hiding behind a bush. Tap the bushes to find it!',
-      '找到闪烁的小羊后，点一下小羊拿起，再点右边的耶稣送到怀里！'
+      '耶稣是好牧人！有一只调皮的小白羊迷路躲在树丛里发抖，快用小手点一点树丛，把小羊找出来吧！',
+      'Jesus is our Good Shepherd! One little lamb is hiding in a bush. Tap the bushes to find it!',
+      '找到闪烁的小羊后，点一下小羊拿起，再点耶稣送到怀里！'
     );
 
     const stg = document.getElementById('s31-stage');
@@ -1064,9 +1066,9 @@
           AudioFX.sfx.sheep();
           burstSprites(e.clientX, e.clientY, 28, ['glowstar', 'sparkheart']);
           setNarrator('s31_2',
-            '咩，找到小羊啦！现在请用小手点一下小白羊拿起它，再点右边的耶稣，把小羊送到耶稣温暖的怀里吧！',
+            '咩，找到小羊啦！现在请用小手点一下小白羊拿起它，再点张开双手的耶稣，把小羊送到耶稣温暖的怀里吧！',
             'Baa! You found the lamb! Now tap the little lamb, then tap Jesus to place it safely in His arms!',
-            '点一下发光闪烁的小白羊，再点右边发光的耶稣！'
+            '点一下发光闪烁的小白羊，再点发光的耶稣！'
           );
         } else {
           AudioFX.sfx.bubble(idx + 1);
@@ -1208,7 +1210,7 @@
       </div>`;
 
     setNarrator('s33_1',
-      '我们庆祝圣诞节，是因为主耶稣为我们降生！先点一下右边的装饰物拿起，再点圣诞树上的圆圈挂好，然后一起唱歌赞美主！',
+      '我们庆祝圣诞节，是因为主耶稣为我们降生！先点一下漂亮的装饰物拿起，再点圣诞树上的圆圈挂好，一起唱歌赞美主吧！',
       'We celebrate Christmas because Jesus was born for us! Tap an ornament, then tap any circle on the tree!',
       '挂满后点击《普世欢腾》或《耶稣爱我》，全班直接起立唱跳排练圣诞节目！'
     );
@@ -1315,7 +1317,9 @@
 
     function triggerGiantRainbowFinale() {
       stopG1();
-      document.getElementById('g1-rainbow-box').innerHTML = SVG.giantRainbowArch;
+      document.getElementById('g1-rainbow-box').innerHTML = `
+        ${SVG.giantRainbowArch}
+        <div class="g1-rainbow-banner">🌈 上帝的七彩彩虹之约永远不变！</div>`;
       AudioFX.sfx.sparkle();
       setTimeout(() => AudioFX.sfx.fanfare(), 650);
       const sr = stage.getBoundingClientRect();
@@ -1415,6 +1419,8 @@
 
     const slotsEl = document.getElementById('g2-slots');
     const tokensEl = document.getElementById('g2-tokens');
+    slotsEl.dataset.cnt = String(g2Count);
+    tokensEl.dataset.cnt = String(g2Count);
     slotsEl.innerHTML = ''; tokensEl.innerHTML = '';
     let done = 0;
 
@@ -1452,7 +1458,7 @@
                 verseRef: '约翰福音 8章12节',
                 verseZh: '耶稣说：我是世界的光。跟从我的，就不在黑暗里走，必要得着生命的光。',
                 verseEn: 'John 8:12 — Jesus said, "I am the light of the world."',
-                againLabel: '换下一位（新图案）',
+                againLabel: '换下一位（随机新图案）',
                 onAgain: initG2, backTo: 'screen-games'
               }), 480);
             }
@@ -1465,17 +1471,31 @@
   document.getElementById('g2-reset').addEventListener('click', initG2);
 
   // ==========================================================================
-  // GAME 3: 6 UNIQUE BIBLE PUZZLES
+  // GAME 3: 12 UNIQUE AI BIBLE PUZZLES + RANDOM PICKER (Zero Directional Words!)
   // ==========================================================================
   const PUZZLES = [
-    { id: 'ark',      zh: '挪亚方舟：点右边一块拼图拿起，再点左边画框发光处拼好！', en: "Noah's Ark: Tap a piece, then tap the glowing spot on the board!", clip: 'v_gen9_13', verseRef: '创世记 9章13节', verseZh: '我把虹放在云彩中，这就可作我与地立约的记号了。', src: 'puzzles/puzzle_01_noahs_ark.jpg' },
-    { id: 'nativity', zh: '小耶稣降生马槽：点拿右边拼图块，再放到左边马槽画框上吧！', en: 'Baby Jesus: Tap a puzzle piece, then tap the glowing spot!', clip: 'v_luk2_11', verseRef: '路加福音 2章11节', verseZh: '因今天在大卫的城里，为你们生了救主，就是主基督。', src: 'puzzles/puzzle_02_nativity.jpg' },
-    { id: 'shepherd', zh: '好牧人耶稣抱小羊：点拿拼图块，帮好牧人把图画拼完整吧！', en: 'Good Shepherd: Tap a piece, then tap the board!', clip: 'v_ps23_1', verseRef: '诗篇 23篇1节', verseZh: '耶和华是我的牧者，我必不至缺乏。', src: 'puzzles/puzzle_03_good_shepherd.jpg' },
-    { id: 'loaves',   zh: '五饼二鱼的分享：点拿拼图块，再点左边发光的位置拼好它！', en: '5 Loaves & 2 Fishes: Tap a piece, then tap the glowing spot!', clip: 'v_jhn6_11', verseRef: '约翰福音 6章11节', verseZh: '耶稣拿起饼来，祝谢了，就分给那坐着的人。', src: 'puzzles/puzzle_04_loaves_fishes.jpg' },
-    { id: 'creation', zh: '奇妙美丽的创造：一起拼出天父创造的阳光、草地和小羊！', en: 'Wonderful Creation: Piece together the sunny world God made!', clip: 'v_gen1_31', verseRef: '创世记 1章31节', verseZh: '上帝看着一切所造的都甚好。', src: 'proposal_images/01_day1_creation.jpg' },
-    { id: 'love',     zh: '永不变的爱与圣诞：一起拼出闪闪发光的爱心和圣诞树！', en: "God's Unchanging Love: Complete the glowing heart and Christmas tree!", clip: 'v_1jn4_19', verseRef: '约翰一书 4章19节', verseZh: '我们爱，因为上帝先爱我们。', src: 'proposal_images/03_day3_love_christmas.jpg' }
+    { id: 'ark',          zh: '挪亚方舟与彩虹：点一块拼图拿起，再点画框发光处拼好！', en: "Noah's Ark & Rainbow: Tap a piece, then tap the glowing spot!", clip: 'v_gen9_13', verseRef: '创世记 9章13节', verseZh: '我把虹放在云彩中，这就可作我与地立约的记号了。', src: 'puzzles/puzzle_01_noahs_ark.jpg' },
+    { id: 'nativity',     zh: '救主耶稣降生马槽：点拿拼图块，再放到马槽画框发光处吧！', en: 'Baby Jesus in Manger: Tap a piece, then tap the glowing spot!', clip: 'v_luk2_11', verseRef: '路加福音 2章11节', verseZh: '因今天在大卫的城里，为你们生了救主，就是主基督。', src: 'puzzles/puzzle_02_nativity.jpg' },
+    { id: 'shepherd',     zh: '好牧人耶稣抱小羊：点拿拼图块，把好牧人图画拼完整吧！', en: 'Good Shepherd Jesus: Tap a piece, then tap the board!', clip: 'v_ps23_1', verseRef: '诗篇 23篇1节', verseZh: '耶和华是我的牧者，我必不至缺乏。', src: 'puzzles/puzzle_03_good_shepherd.jpg' },
+    { id: 'loaves',       zh: '五饼二鱼爱的分享：点拿拼图块，再点画框发光处拼好它！', en: '5 Loaves & 2 Fishes: Tap a piece, then tap the glowing spot!', clip: 'v_jhn6_11', verseRef: '约翰福音 6章11节', verseZh: '耶稣拿起饼来，祝谢了，就分给那坐着的人。', src: 'puzzles/puzzle_04_loaves_fishes.jpg' },
+    { id: 'creation',     zh: '天父创造阳光花园：一起拼出天父造的太阳、草地和小羊！', en: 'Wonderful Creation: Complete the sunny world God made!', clip: 'v_gen1_31', verseRef: '创世记 1章31节', verseZh: '上帝看着一切所造的都甚好。', src: 'proposal_images/01_day1_creation.jpg' },
+    { id: 'light_sky',    zh: '创造日月星辰飞鸟：拼出天父造的白天太阳与夜晚月亮星星！', en: 'Sun, Moon & Birds: Complete Day & Night Creation!', clip: 'v_gen1_1', verseRef: '创世记 1章1节', verseZh: '起初，上帝创造天地。', src: 'stories/story_d1s1_light_sky.jpg' },
+    { id: 'calm_storm',   zh: '耶稣平静海上风浪：拼出主耶稣在船上保护门徒的图画！', en: 'Jesus Calms the Storm: Complete the peaceful rainbow sea!', clip: 'v_ps136_1', verseRef: '诗篇 136篇1节', verseZh: '你们要称谢耶和华，因他本为善，他的慈爱永远长存！', src: 'stories/story_d2s2_calm_storm.jpg' },
+    { id: 'cross_bridge', zh: '耶稣十字架救恩天桥：拼出带我们回到天父怀抱的十字架桥！', en: 'Cross Salvation Bridge: Complete the bridge to Jesus!', clip: 'v_jhn14_6', verseRef: '约翰福音 14章6节', verseZh: '耶稣说：我就是道路、真理、生命；若不借着我，没有人能到父那里去。', src: 'proposal_images/02_day2_cross_bridge.jpg' },
+    { id: 'lost_lamb',    zh: '好牧人寻回迷路小羊：拼出耶稣温柔找回小白羊的画面！', en: 'Finding the Lost Lamb: Complete Jesus rescuing His lamb!', clip: 'v_ps23_2', verseRef: '诗篇 23篇2节', verseZh: '他使我躺卧在青草地上，领我在可安歇的水边。', src: 'stories/story_d3s1_lost_lamb.jpg' },
+    { id: 'ever_love',    zh: '天父永不改变的大爱：拼出闪闪发光的大爱心和快乐小朋友！', en: "God's Unchanging Heart: Complete the shining heart of love!", clip: 'v_jer31_3', verseRef: '耶利米书 31章3节', verseZh: '上帝说：我以永远的爱爱你，因此我以慈爱吸引你。', src: 'stories/story_d3s2_clean_heart.jpg' },
+    { id: 'jesus_kids',   zh: '耶稣张开双臂爱小孩：拼出微笑的耶稣欢迎小朋友的画面！', en: 'Jesus Loves the Children: Complete Jesus welcoming kids!', clip: 'v_mrk10_14', verseRef: '马可福音 10章14节', verseZh: '耶稣说：让小孩子到我这里来，不要禁止他们。', src: 'proposal_images/00_home_hero.jpg' },
+    { id: 'love',         zh: '欢喜庆祝救主圣诞节：一起拼出温暖的爱心与圣诞祝福！', en: 'Joyful Christmas Love: Complete the Christmas celebration!', clip: 'v_1jn4_19', verseRef: '约翰一书 4章19节', verseZh: '我们爱，因为上帝先爱我们。', src: 'proposal_images/03_day3_love_christmas.jpg' }
   ];
-  let g3Idx = 0, g3Pieces = 4, g3Solved = new Set();
+  let g3Idx = Math.floor(Math.random() * PUZZLES.length), g3Pieces = 4, g3Solved = new Set();
+
+  function pickRandomPuzzleIndex() {
+    const unsolved = PUZZLES.map((p, i) => ({ p, i })).filter(x => x.i !== g3Idx && !g3Solved.has(x.p.id));
+    if (unsolved.length) return unsolved[Math.floor(Math.random() * unsolved.length)].i;
+    let next = Math.floor(Math.random() * PUZZLES.length);
+    if (next === g3Idx) next = (next + 1) % PUZZLES.length;
+    return next;
+  }
 
   document.querySelectorAll('[data-pieces]').forEach(ch => {
     ch.addEventListener('click', () => {
@@ -1484,16 +1504,23 @@
     });
   });
 
+  document.getElementById('g3-random-btn').addEventListener('click', () => {
+    g3Idx = pickRandomPuzzleIndex();
+    AudioFX.sfx.sparkle();
+    initG3();
+  });
+
   function initG3() {
     clearCarry();
     const pz = PUZZLES[g3Idx];
-    document.getElementById('g3-zh').textContent = `第 ${g3Idx + 1}/6 幅 · ${pz.zh}`;
-    document.getElementById('g3-en').textContent = `Puzzle ${g3Idx + 1}/6 · ${pz.en}`;
+    document.getElementById('g3-zh').textContent = `第 ${g3Idx + 1}/${PUZZLES.length} 幅 · ${pz.zh}`;
+    document.getElementById('g3-en').textContent = `Puzzle ${g3Idx + 1}/${PUZZLES.length} · ${pz.en}`;
     applyLangUI();
     playVoiceClip('g3_intro', '', false);
 
     const bar = document.getElementById('g3-thumbs');
     bar.innerHTML = '';
+    let activeThumbEl = null;
     PUZZLES.forEach((item, i) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -1501,7 +1528,9 @@
       b.innerHTML = `<img src="${item.src}" alt="" />`;
       b.addEventListener('click', () => { g3Idx = i; AudioFX.sfx.bubble(i); initG3(); });
       bar.appendChild(b);
+      if (i === g3Idx) activeThumbEl = b;
     });
+    setTimeout(() => activeThumbEl?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }), 60);
 
     const cols = g3Pieces === 6 ? 3 : 2, rows = 2;
     const W = 1600, H = 900, cellW = W / cols, cellH = H / rows;
@@ -1597,13 +1626,12 @@
             if (placed >= g3Pieces) {
               g3Solved.add(pz.id);
               setTimeout(() => {
-                const nextI = (g3Idx + 1) % PUZZLES.length;
                 celebrate({
                   icons: ['puzzle', 'trophy', 'bible'],
                   praiseZh: `太棒啦！完成第 ${g3Idx + 1} 幅圣经拼图！`,
                   verseClip: pz.clip, verseRef: pz.verseRef, verseZh: pz.verseZh,
-                  againLabel: '挑战下一幅新拼图 ➔',
-                  onAgain: () => { g3Idx = nextI; initG3(); }, backTo: 'screen-games'
+                  againLabel: '🎲 随机挑战下一幅拼图 ➔',
+                  onAgain: () => { g3Idx = pickRandomPuzzleIndex(); initG3(); }, backTo: 'screen-games'
                 });
               }, 550);
             }
@@ -1644,6 +1672,9 @@
   function initG4() {
     playVoiceClip('g4_intro', '', false);
     const need = g4Count / 2;
+    const progEl = document.getElementById('g4-progress');
+    progEl.textContent = `⭐ 已配对 0 / ${need} 对`;
+
     const fresh = memPool.filter(m => !g4Last.includes(m.id)).sort(() => Math.random() - 0.5);
     const rest = memPool.filter(m => g4Last.includes(m.id)).sort(() => Math.random() - 0.5);
     const chosen = [...fresh, ...rest].slice(0, need);
@@ -1669,7 +1700,9 @@
           const [a, b] = open;
           if (a.dataset.id === b.dataset.id) {
             a.classList.add('done'); b.classList.add('done');
-            open = []; lock = false; pairs++; AudioFX.sfx.woodSnap(pairs + 1);
+            open = []; lock = false; pairs++;
+            progEl.textContent = `⭐ 已配对 ${pairs} / ${need} 对`;
+            AudioFX.sfx.woodSnap(pairs + 1);
             const r = b.getBoundingClientRect();
             burstSprites(r.left + r.width / 2, r.top + r.height / 2, 20, ['glowstar', 'sparkheart']);
             if (pairs >= need) {
@@ -1695,10 +1728,10 @@
   document.getElementById('g4-reset').addEventListener('click', initG4);
 
   // ==========================================================================
-  // GAME 5: RANDOMIZED SHEEP-TO-JESUS FAITH PATH (`Screenshot 5` Complete Upgrade!)
-  // - Random Sheep start spot!
-  // - Random Jesus spot (short, medium, diagonal, top-to-bottom, right-to-left)!
-  // - True path carries Faith Milestones: 📖读圣经 · 🙏常祷告 · 💝爱奉献 · 🎵唱诗歌 · ⛪爱教会!
+  // GAME 5: HIGH-CURVATURE OVERLAPPING S-PATHS + HIDDEN FAITH REVEAL!
+  // - Multi-bend winding ribbons that weave & cross OVER/UNDER each other!
+  // - Faith milestones (📖读圣经 · 🙏常祷告 · 💝爱奉献 · 🎵唱诗歌 · ⛪爱教会) stay HIDDEN
+  //   until AFTER the child visually traces and selects the true path!
   // ==========================================================================
   const FAITH_ITEMS = [
     { icon: 'bible',     label: '读圣经', clip: 'm_bible' },
@@ -1708,61 +1741,61 @@
     { icon: 'church',    label: '爱教会', clip: 'm_church' }
   ];
 
-  // Diverse spatial layouts (Left->Right, Right->Left, Top->Bottom, Bottom->Top, Short Diagonal, etc.)
+  // 5 Multi-Waypoint Tangled Crossing Maze Layouts (Each road has 5 waypoints in 0..100% space!)
   const MAZE_SCENARIOS = [
-    // 1. Short Diagonal Top-Left Sheep -> Center-Right Jesus
+    // 1. Upper-Left Sheep -> Lower-Right Jesus (Dramatic Rollercoaster Crossing!)
     {
-      sheep: { x: 14, y: 22 }, jesus: { x: 74, y: 44 },
-      winCtrl: { x: 44, y: 18 },
+      sheep: { x: 12, y: 24 }, jesus: { x: 86, y: 72 },
+      winPts: [{ x: 12, y: 24 }, { x: 27, y: 76 }, { x: 50, y: 16 }, { x: 70, y: 78 }, { x: 86, y: 72 }],
       decoys: [
-        { ctrl: { x: 18, y: 58 }, end: { x: 38, y: 80 } },
-        { ctrl: { x: 48, y: 65 }, end: { x: 68, y: 84 } },
-        { ctrl: { x: 52, y: 10 }, end: { x: 84, y: 16 } }
+        [{ x: 12, y: 24 }, { x: 30, y: 15 }, { x: 50, y: 80 }, { x: 68, y: 18 }, { x: 86, y: 22 }],
+        [{ x: 12, y: 24 }, { x: 22, y: 48 }, { x: 44, y: 48 }, { x: 60, y: 86 }, { x: 42, y: 86 }],
+        [{ x: 12, y: 24 }, { x: 16, y: 82 }, { x: 46, y: 78 }, { x: 66, y: 46 }, { x: 88, y: 44 }]
       ]
     },
-    // 2. Right-to-Left! Sheep on Bottom-Right -> Jesus on Upper-Left!
+    // 2. Right-to-Left! Lower-Right Sheep -> Upper-Left Jesus!
     {
-      sheep: { x: 86, y: 76 }, jesus: { x: 20, y: 28 },
-      winCtrl: { x: 52, y: 68 },
+      sheep: { x: 87, y: 76 }, jesus: { x: 15, y: 26 },
+      winPts: [{ x: 87, y: 76 }, { x: 70, y: 20 }, { x: 48, y: 80 }, { x: 30, y: 20 }, { x: 15, y: 26 }],
       decoys: [
-        { ctrl: { x: 82, y: 42 }, end: { x: 72, y: 18 } },
-        { ctrl: { x: 56, y: 86 }, end: { x: 28, y: 84 } },
-        { ctrl: { x: 55, y: 36 }, end: { x: 46, y: 15 } }
+        [{ x: 87, y: 76 }, { x: 68, y: 82 }, { x: 48, y: 20 }, { x: 30, y: 78 }, { x: 15, y: 76 }],
+        [{ x: 87, y: 76 }, { x: 78, y: 46 }, { x: 54, y: 50 }, { x: 38, y: 14 }, { x: 56, y: 14 }],
+        [{ x: 87, y: 76 }, { x: 82, y: 18 }, { x: 56, y: 28 }, { x: 34, y: 52 }, { x: 14, y: 52 }]
       ]
     },
-    // 3. Short Vertical Top-Center Sheep -> Bottom-Left Jesus!
+    // 3. Lower-Left Sheep -> Upper-Right Jesus (Figure-8 Braid!)
     {
-      sheep: { x: 52, y: 16 }, jesus: { x: 24, y: 78 },
-      winCtrl: { x: 30, y: 44 },
+      sheep: { x: 13, y: 76 }, jesus: { x: 86, y: 24 },
+      winPts: [{ x: 13, y: 76 }, { x: 30, y: 22 }, { x: 52, y: 82 }, { x: 70, y: 18 }, { x: 86, y: 24 }],
       decoys: [
-        { ctrl: { x: 72, y: 34 }, end: { x: 86, y: 56 } },
-        { ctrl: { x: 60, y: 56 }, end: { x: 74, y: 82 } },
-        { ctrl: { x: 26, y: 18 }, end: { x: 12, y: 42 } }
+        [{ x: 13, y: 76 }, { x: 32, y: 82 }, { x: 52, y: 18 }, { x: 70, y: 80 }, { x: 86, y: 76 }],
+        [{ x: 13, y: 76 }, { x: 24, y: 50 }, { x: 50, y: 50 }, { x: 68, y: 52 }, { x: 88, y: 50 }],
+        [{ x: 13, y: 76 }, { x: 16, y: 22 }, { x: 42, y: 20 }, { x: 58, y: 86 }, { x: 38, y: 86 }]
       ]
     },
-    // 4. Bottom-Left Sheep -> Upper-Center Jesus (Short Cozy Curve!)
+    // 4. Top-Center Sheep -> Bottom-Left Jesus (Winding Loops!)
     {
-      sheep: { x: 16, y: 78 }, jesus: { x: 58, y: 20 },
-      winCtrl: { x: 28, y: 36 },
+      sheep: { x: 50, y: 16 }, jesus: { x: 18, y: 78 },
+      winPts: [{ x: 50, y: 16 }, { x: 78, y: 34 }, { x: 24, y: 48 }, { x: 62, y: 76 }, { x: 18, y: 78 }],
       decoys: [
-        { ctrl: { x: 46, y: 82 }, end: { x: 78, y: 76 } },
-        { ctrl: { x: 50, y: 56 }, end: { x: 84, y: 46 } },
-        { ctrl: { x: 14, y: 46 }, end: { x: 20, y: 18 } }
+        [{ x: 50, y: 16 }, { x: 22, y: 32 }, { x: 76, y: 50 }, { x: 38, y: 76 }, { x: 82, y: 80 }],
+        [{ x: 50, y: 16 }, { x: 50, y: 44 }, { x: 84, y: 26 }, { x: 86, y: 58 }, { x: 72, y: 84 }],
+        [{ x: 50, y: 16 }, { x: 18, y: 18 }, { x: 14, y: 52 }, { x: 46, y: 62 }, { x: 52, y: 86 }]
       ]
     },
-    // 5. Center-Left Sheep -> Bottom-Right Jesus
+    // 5. Upper-Right Sheep -> Lower-Left Jesus!
     {
-      sheep: { x: 14, y: 48 }, jesus: { x: 84, y: 74 },
-      winCtrl: { x: 50, y: 76 },
+      sheep: { x: 86, y: 22 }, jesus: { x: 16, y: 76 },
+      winPts: [{ x: 86, y: 22 }, { x: 68, y: 78 }, { x: 48, y: 18 }, { x: 30, y: 80 }, { x: 16, y: 76 }],
       decoys: [
-        { ctrl: { x: 38, y: 22 }, end: { x: 68, y: 18 } },
-        { ctrl: { x: 52, y: 42 }, end: { x: 84, y: 32 } },
-        { ctrl: { x: 24, y: 76 }, end: { x: 42, y: 86 } }
+        [{ x: 86, y: 22 }, { x: 66, y: 18 }, { x: 48, y: 82 }, { x: 30, y: 20 }, { x: 15, y: 24 }],
+        [{ x: 86, y: 22 }, { x: 76, y: 50 }, { x: 50, y: 50 }, { x: 34, y: 52 }, { x: 14, y: 48 }],
+        [{ x: 86, y: 22 }, { x: 84, y: 78 }, { x: 58, y: 84 }, { x: 42, y: 42 }, { x: 62, y: 86 }]
       ]
     }
   ];
 
-  let g5RoadCount = 3, g5Walking = false, g5LastScenario = -1;
+  let g5RoadCount = 3, g5Walking = false, g5LastScenario = -1, g5WalkRaf = null;
 
   document.querySelectorAll('.g5-mode').forEach(ch => {
     ch.addEventListener('click', () => {
@@ -1771,23 +1804,51 @@
     });
   });
 
-  // Quadratic Bezier point at t in [0..1]
-  function qBez(p0, p1, p2, t) {
-    const u = 1 - t;
+  // Convert 5 waypoints (0..100%) into smooth Catmull-Rom Cubic Bezier SVG path (viewBox 1000x600)
+  function buildTangledSVGPath(pts) {
+    const scaled = pts.map(p => ({ x: p.x * 10, y: p.y * 6 }));
+    let d = `M ${scaled[0].x.toFixed(1)} ${scaled[0].y.toFixed(1)}`;
+    for (let i = 0; i < scaled.length - 1; i++) {
+      const p0 = scaled[Math.max(0, i - 1)];
+      const p1 = scaled[i];
+      const p2 = scaled[i + 1];
+      const p3 = scaled[Math.min(scaled.length - 1, i + 2)];
+      const c1x = p1.x + (p2.x - p0.x) / 5.2;
+      const c1y = p1.y + (p2.y - p0.y) / 5.2;
+      const c2x = p2.x - (p3.x - p1.x) / 5.2;
+      const c2y = p2.y - (p3.y - p1.y) / 5.2;
+      d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+    }
+    return d;
+  }
+
+  // Evaluate smooth Catmull-Rom point at t in [0..1] returning {x, y} in 0..100%
+  function sampleTangledPath(pts, t) {
+    const segs = pts.length - 1;
+    const st = Math.max(0, Math.min(segs - 0.0001, t * segs));
+    const i = Math.floor(st);
+    const u = st - i;
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const c1x = p1.x + (p2.x - p0.x) / 5.2, c1y = p1.y + (p2.y - p0.y) / 5.2;
+    const c2x = p2.x - (p3.x - p1.x) / 5.2, c2y = p2.y - (p3.y - p1.y) / 5.2;
+    const inv = 1 - u;
     return {
-      x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x,
-      y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y
+      x: inv * inv * inv * p1.x + 3 * inv * inv * u * c1x + 3 * inv * u * u * c2x + u * u * u * p2.x,
+      y: inv * inv * inv * p1.y + 3 * inv * inv * u * c1y + 3 * inv * u * u * c2y + u * u * u * p2.y
     };
   }
 
   function initG5() {
+    if (g5WalkRaf) { cancelAnimationFrame(g5WalkRaf); g5WalkRaf = null; }
     g5Walking = false;
     playVoiceClip('g5_intro', '', false);
     const meadow = document.getElementById('g5-meadow');
     const svg = document.getElementById('g5-svg');
     meadow.querySelectorAll('.g5-road-entry, .g5-faith-badge, .g5-blocker').forEach(n => n.remove());
 
-    // Pick a fresh random scenario different from last time!
     let sIdx = Math.floor(Math.random() * MAZE_SCENARIOS.length);
     if (sIdx === g5LastScenario) sIdx = (sIdx + 1) % MAZE_SCENARIOS.length;
     g5LastScenario = sIdx;
@@ -1798,103 +1859,121 @@
     lamb.style.left = `${sc.sheep.x}%`; lamb.style.top = `${sc.sheep.y}%`;
     jesus.style.left = `${sc.jesus.x}%`; jesus.style.top = `${sc.jesus.y}%`;
 
-    const roadColors = ['#ff5c77', '#ffb800', '#29a8f5', '#9775fa'];
-    // Build roads array (1 winner + N-1 decoys) and shuffle order
+    const roadColors = ['#ff4d6d', '#f59f00', '#1e96eb', '#845ef7'];
     const roads = [
-      { win: true, ctrl: sc.winCtrl, end: sc.jesus },
-      ...sc.decoys.slice(0, g5RoadCount - 1).map(d => ({ win: false, ctrl: d.ctrl, end: d.end }))
+      { win: true, pts: sc.winPts },
+      ...sc.decoys.slice(0, g5RoadCount - 1).map(pts => ({ win: false, pts }))
     ].sort(() => Math.random() - 0.5);
 
     let svgHTML = '';
-    const faithPicks = [...FAITH_ITEMS].sort(() => Math.random() - 0.5).slice(0, 2);
+    const faithPicks = [...FAITH_ITEMS].sort(() => Math.random() - 0.5).slice(0, 3);
 
     roads.forEach((rd, idx) => {
       const color = roadColors[idx % roadColors.length];
-      const sx = sc.sheep.x * 10, sy = sc.sheep.y * 6;
-      const cx = rd.ctrl.x * 10, cy = rd.ctrl.y * 6;
-      const ex = rd.end.x * 10, ey = rd.end.y * 6;
-      const d = `M ${sx} ${sy} Q ${cx} ${cy} ${ex} ${ey}`;
+      const d = buildTangledSVGPath(rd.pts);
 
-      svgHTML += `<path d="${d}" fill="none" stroke="#fff6d6" stroke-width="44" stroke-linecap="round"/>`;
-      svgHTML += `<path d="${d}" fill="none" stroke="${color}" stroke-width="8" stroke-dasharray="16 14" stroke-linecap="round"/>`;
+      // Bridge-style layered casing so overlapping roads show crystal-clear OVER/UNDER crossings!
+      svgHTML += `
+        <g class="g5-road-group" id="g5-rgrp-${idx}">
+          <path d="${d}" fill="none" stroke="rgba(45,75,35,0.34)" stroke-width="36" stroke-linecap="round"/>
+          <path d="${d}" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round"/>
+          <path d="${d}" fill="none" stroke="#fff6d9" stroke-width="22" stroke-linecap="round"/>
+          <path d="${d}" fill="none" stroke="${color}" stroke-width="6.5" stroke-dasharray="15 13" stroke-linecap="round"/>
+        </g>`;
 
-      // Entry click badge at t = 0.26 along this branch
-      const entryPt = qBez(sc.sheep, rd.ctrl, rd.end, 0.27);
+      // Entry button placed near first bend (t = 0.21) where lanes separate clearly
+      const entryPt = sampleTangledPath(rd.pts, 0.21);
       const entryBtn = document.createElement('button');
       entryBtn.type = 'button';
       entryBtn.className = 'g5-road-entry';
       entryBtn.style.left = `${entryPt.x}%`;
       entryBtn.style.top = `${entryPt.y}%`;
       entryBtn.style.background = color;
-      entryBtn.textContent = `走这条`;
+      entryBtn.textContent = `${idx + 1}号路`;
 
       if (rd.win) {
-        // Place 2 Christian Faith Milestones (e.g. 📖读圣经, 🙏常祷告, 💝爱奉献) at t=0.52 and t=0.76!
-        const badgeEls = [];
-        [0.52, 0.76].forEach((tVal, fIdx) => {
-          const fp = qBez(sc.sheep, rd.ctrl, rd.end, tVal);
+        // Create 3 HIDDEN Faith Milestone badges (invisible until road is chosen!)
+        const milestoneTs = [0.34, 0.58, 0.80];
+        const badgeObjs = milestoneTs.map((tVal, fIdx) => {
+          const fp = sampleTangledPath(rd.pts, tVal);
           const fi = faithPicks[fIdx];
-          const badge = document.createElement('button');
-          badge.type = 'button';
+          const badge = document.createElement('div');
           badge.className = 'g5-faith-badge';
           badge.style.left = `${fp.x}%`;
           badge.style.top = `${fp.y}%`;
           badge.innerHTML = `${icon3d(fi.icon)} <span>${fi.label}</span>`;
-          badge.addEventListener('pointerdown', e => { e.preventDefault(); walkWinningRoad(); });
           meadow.appendChild(badge);
-          badgeEls.push({ el: badge, pt: fp, fi });
+          return { el: badge, t: tVal, fi, shown: false };
         });
 
         function walkWinningRoad() {
           if (g5Walking) return;
           g5Walking = true;
           AudioFX.ensureCtx();
-          // Hop 1: Faith Milestone 1
-          lamb.style.left = `${badgeEls[0].pt.x}%`; lamb.style.top = `${badgeEls[0].pt.y}%`;
-          badgeEls[0].el.classList.add('visited');
-          AudioFX.sfx.woodSnap(2);
-          playVoiceClip(badgeEls[0].fi.clip, '', true);
 
-          // Hop 2: Faith Milestone 2
-          setTimeout(() => {
-            lamb.style.left = `${badgeEls[1].pt.x}%`; lamb.style.top = `${badgeEls[1].pt.y}%`;
-            badgeEls[1].el.classList.add('visited');
-            AudioFX.sfx.woodSnap(4);
-            playVoiceClip(badgeEls[1].fi.clip, '', true);
-          }, 1200);
+          // Highlight winning road & dim decoys!
+          roads.forEach((_, rI) => {
+            const grp = document.getElementById(`g5-rgrp-${rI}`);
+            if (grp) grp.classList.add(rI === idx ? 'win-lit' : 'dimmed');
+          });
+          meadow.querySelectorAll('.g5-road-entry').forEach(b => { b.style.opacity = '0.25'; b.style.pointerEvents = 'none'; });
 
-          // Hop 3: Arrive in Jesus's open arms!
-          setTimeout(() => {
-            lamb.style.left = `${sc.jesus.x}%`; lamb.style.top = `${sc.jesus.y}%`;
-            popAnim(jesus);
-            AudioFX.sfx.sheep();
-            playVoiceClip('g5_win', '', true);
-            const jr = jesus.getBoundingClientRect();
-            burstSprites(jr.left + jr.width / 2, jr.top + jr.height / 2, 52, ['sparkheart', 'glowstar']);
-          }, 2400);
+          const startT = performance.now();
+          const duration = 3400;
 
-          setTimeout(() => {
-            g5Walking = false;
-            celebrate({
-              icons: ['bible', 'pray', 'sparkheart'],
-              praiseZh: `走对啦！经过「${faithPicks[0].label}、${faithPicks[1].label}」来到耶稣怀抱里！`,
-              verseClip: 'v_jhn14_6',
-              verseRef: '约翰福音 14章6节',
-              verseZh: '耶稣说：我就是道路、真理、生命；若不借着我，没有人能到父那里去。',
-              verseEn: 'John 14:6 — Jesus said, "I am the way, the truth, and the life."',
-              againLabel: '随机新路线给下一位 ➔',
-              onAgain: initG5, backTo: 'screen-games'
+          function stepLamb(now) {
+            const prog = Math.min(1, (now - startT) / duration);
+            const pt = sampleTangledPath(rd.pts, prog);
+            lamb.style.left = `${pt.x}%`;
+            lamb.style.top = `${pt.y}%`;
+
+            // Pop-reveal each Faith Milestone ONLY as the Lamb reaches it!
+            badgeObjs.forEach((bo, bIdx) => {
+              if (!bo.shown && prog >= bo.t) {
+                bo.shown = true;
+                bo.el.classList.add('pop-reveal');
+                AudioFX.sfx.woodSnap(bIdx + 2);
+                playVoiceClip(bo.fi.clip, '', true);
+                const br = bo.el.getBoundingClientRect();
+                burstSprites(br.left + br.width / 2, br.top + br.height / 2, 18, ['glowstar', 'sparkles']);
+              }
             });
-          }, 3700);
+
+            if (prog < 1) {
+              g5WalkRaf = requestAnimationFrame(stepLamb);
+            } else {
+              g5WalkRaf = null;
+              popAnim(jesus);
+              AudioFX.sfx.sheep();
+              playVoiceClip('g5_win', '', true);
+              const jr = jesus.getBoundingClientRect();
+              burstSprites(jr.left + jr.width / 2, jr.top + jr.height / 2, 52, ['sparkheart', 'glowstar']);
+              setTimeout(() => {
+                g5Walking = false;
+                celebrate({
+                  icons: ['bible', 'pray', 'sparkheart'],
+                  praiseZh: `找对啦！一路「${faithPicks[0].label}、${faithPicks[1].label}、${faithPicks[2].label}」来到耶稣怀抱！`,
+                  verseClip: 'v_jhn14_6',
+                  verseRef: '约翰福音 14章6节',
+                  verseZh: '耶稣说：我就是道路、真理、生命；若不借着我，没有人能到父那里去。',
+                  verseEn: 'John 14:6 — Jesus said, "I am the way, the truth, and the life."',
+                  againLabel: '🎲 随机新迷宫给下一位 ➔',
+                  onAgain: initG5, backTo: 'screen-games'
+                });
+              }, 1150);
+            }
+          }
+          g5WalkRaf = requestAnimationFrame(stepLamb);
         }
 
         entryBtn.addEventListener('pointerdown', e => { e.preventDefault(); walkWinningRoad(); });
-        jesus.onclick = walkWinningRoad;
+        jesus.onclick = null;
       } else {
-        // Blocked decoy road!
+        // Blocked decoy road end!
+        const endPt = rd.pts[rd.pts.length - 1];
         const blk = document.createElement('div');
         blk.className = 'g5-blocker';
-        blk.style.left = `${rd.end.x}%`; blk.style.top = `${rd.end.y}%`;
+        blk.style.left = `${endPt.x}%`; blk.style.top = `${endPt.y}%`;
         blk.innerHTML = idx % 2 === 0 ? icon3d('tree') : icon3d('raincloud');
         meadow.appendChild(blk);
 
@@ -1902,14 +1981,23 @@
           e.preventDefault();
           if (g5Walking) return;
           g5Walking = true;
-          const mid = qBez(sc.sheep, rd.ctrl, rd.end, 0.72);
-          lamb.style.left = `${mid.x}%`; lamb.style.top = `${mid.y}%`;
-          AudioFX.sfx.boing();
-          playVoiceClip('g5_blocked', 'Oops, blocked! Try the road with Bible and Prayer!', true);
-          setTimeout(() => {
-            lamb.style.left = `${sc.sheep.x}%`; lamb.style.top = `${sc.sheep.y}%`;
-            g5Walking = false;
-          }, 950);
+          const startT = performance.now();
+          function stepWrong(now) {
+            const prog = Math.min(0.86, (now - startT) / 950);
+            const pt = sampleTangledPath(rd.pts, prog);
+            lamb.style.left = `${pt.x}%`; lamb.style.top = `${pt.y}%`;
+            if (prog < 0.86) {
+              g5WalkRaf = requestAnimationFrame(stepWrong);
+            } else {
+              AudioFX.sfx.boing();
+              playVoiceClip('g5_blocked', 'Oops, blocked! Trace another winding road to Jesus!', true);
+              setTimeout(() => {
+                lamb.style.left = `${sc.sheep.x}%`; lamb.style.top = `${sc.sheep.y}%`;
+                g5Walking = false;
+              }, 700);
+            }
+          }
+          g5WalkRaf = requestAnimationFrame(stepWrong);
         });
       }
       meadow.appendChild(entryBtn);
@@ -1920,19 +2008,64 @@
   document.getElementById('g5-reset').addEventListener('click', initG5);
 
   // ==========================================================================
-  // GAME 6: NOAH'S ARK
+  // GAME 6: MOVING & BOBBING REALISTIC NOAH'S ARK ON OCEAN WAVES!
   // ==========================================================================
   const arkAnimalPool = ['giraffe', 'elephant', 'lion', 'sheep', 'rabbit', 'turtle', 'dove'];
+  let g6Raf = null, g6Phase = 0, g6SpeedMult = 1, g6ToastTimer = null;
+
+  document.querySelectorAll('.g6-spd').forEach(ch => {
+    ch.addEventListener('click', () => {
+      document.querySelectorAll('.g6-spd').forEach(c => c.classList.remove('active'));
+      ch.classList.add('active');
+      g6SpeedMult = Number(ch.dataset.spd);
+      AudioFX.sfx.bubble(3);
+    });
+  });
+
+  function stopG6() {
+    if (g6Raf) { cancelAnimationFrame(g6Raf); g6Raf = null; }
+  }
+
+  // Friendly water splash if child taps ocean outside the moving Ark while holding animals!
+  document.getElementById('g6-ocean-arena').addEventListener('pointerdown', e => {
+    if (!activeCarry || e.target.closest('#g6-ark-zone')) return;
+    AudioFX.sfx.boing();
+    playVoiceClip('g6_miss', 'Splash! Aim for the moving Ark!', true);
+    burstSprites(e.clientX, e.clientY, 12, ['sparkles']);
+    const toast = document.getElementById('g6-splash-toast');
+    toast.classList.add('show');
+    clearTimeout(g6ToastTimer);
+    g6ToastTimer = setTimeout(() => toast.classList.remove('show'), 1400);
+  });
+
   function initG6() {
     clearCarry();
+    stopG6();
     playVoiceClip('g6_intro', '', false);
+
     const chosen = [...arkAnimalPool].sort(() => Math.random() - 0.5).slice(0, 4);
     const dock = document.getElementById('g6-animals');
     const boardedEl = document.getElementById('g6-boarded');
     const arkZone = document.getElementById('g6-ark-zone');
+    const deckAnimals = document.getElementById('g6-deck-animals');
     dock.innerHTML = '';
+    deckAnimals.innerHTML = '';
     let count = 0;
-    boardedEl.textContent = `0 / 4 对动物已上船`;
+    boardedEl.textContent = `🚢 0 / 4 对动物已平安上船`;
+
+    // Continuous left-right sailing + up-down wave bobbing + gentle hull rocking!
+    function sailLoop() {
+      if (currentScreen !== 'screen-g6') return;
+      g6Phase += 0.011 * g6SpeedMult;
+      const xPct = 50 + Math.sin(g6Phase) * 27;
+      const yPct = 56 + Math.sin(g6Phase * 2.35) * 6.5;
+      const tilt = Math.cos(g6Phase * 2.35) * 3.4;
+      arkZone.style.left = `${xPct.toFixed(2)}%`;
+      arkZone.style.top = `${yPct.toFixed(2)}%`;
+      arkZone.style.transform = `translate(-50%, -50%) rotate(${tilt.toFixed(2)}deg)`;
+      g6Raf = requestAnimationFrame(sailLoop);
+    }
+    g6Raf = requestAnimationFrame(sailLoop);
 
     chosen.forEach(anim => {
       const btn = document.createElement('button');
@@ -1943,26 +2076,30 @@
         e.preventDefault(); e.stopPropagation();
         const rect = btn.getBoundingClientRect();
         startCarry({
-          sourceEl: btn, html: `<div style="font-size:2.8rem;display:flex;gap:4px;">${icon3d(anim)}${icon3d(anim)}</div>`,
+          sourceEl: btn, html: `<div style="font-size:2.6rem;display:flex;gap:4px;">${icon3d(anim)}${icon3d(anim)}</div>`,
           width: rect.width, height: rect.height, clientX: e.clientX, clientY: e.clientY,
           targets: [{ el: arkZone }],
           onPlace: () => {
             if (btn.classList.contains('used')) return;
-            btn.classList.add('used'); count++; popAnim(arkZone); AudioFX.sfx.woodSnap(count + 1);
-            boardedEl.textContent = `${count} / 4 对动物已平安上船！`;
+            btn.classList.add('used'); count++;
+            AudioFX.sfx.woodSnap(count + 1);
+            boardedEl.textContent = `🚢 ${count} / 4 对动物已平安上船！`;
+            const rider = document.createElement('span');
+            rider.innerHTML = icon3d(anim);
+            deckAnimals.appendChild(rider);
             const r = arkZone.getBoundingClientRect();
-            burstSprites(r.left + r.width / 2, r.top + r.height / 2, 22, ['glowstar', 'sparkles']);
+            burstSprites(r.left + r.width / 2, r.top + r.height / 2, 24, ['glowstar', 'sparkles']);
             if (count >= 4) {
               setTimeout(() => celebrate({
                 icons: ['rainbow', 'giraffe', 'bible'],
-                praiseZh: '太棒啦！所有小动物都成双成对平安进入方舟！',
+                praiseZh: '太棒啦！瞄准海浪上的方舟，小动物全部平安上船！',
                 verseClip: 'v_gen7_9',
                 verseRef: '创世记 7章9节',
                 verseZh: '都是一对一对地，到挪亚那里进入方舟，正如上帝所吩咐挪亚的。',
                 verseEn: 'Genesis 7:9 — They came to Noah and entered the ark two by two.',
-                againLabel: '换下一位送动物上船',
+                againLabel: '换下一位送动物上船 ➔',
                 onAgain: initG6, backTo: 'screen-games'
-              }), 520);
+              }), 550);
             }
           }
         });
@@ -1973,98 +2110,351 @@
   document.getElementById('g6-reset').addEventListener('click', initG6);
 
   // ==========================================================================
-  // GAME 7: 8-PICTURE MAGIC TAP COLORING BOOK
+  // GAME 7: 8 AI STORYBOOK ILLUSTRATIONS COLORING STUDIO
+  // - Uses 8 genuine AI-generated watercolor Bible paintings tied to VBS theme!
+  // - Extracts crisp hand-drawn coloring-book ink sketch onto warm drawing paper!
+  // - Supports BOTH 🌈 Magic AI Watercolor Reveal Brush & 🖍️ 9 Custom Crayons!
   // ==========================================================================
-  const PALETTE = ['#ff595e', '#ff922b', '#ffca3a', '#51cf66', '#22b8cf', '#339af0', '#9775fa', '#ff85a1', '#a16207', '#94a3b8', '#ffffff', '#2b2118'];
-  let g7PageIdx = 0, g7Color = PALETTE[0];
+  const AI_COLORING_PAGES = [
+    { id: 'c1', zh: '创造花园', en: 'Creation',    icon: 'sun',        src: 'proposal_images/01_day1_creation.jpg',      clip: 'v_gen1_31', ref: '创世记 1章31节',   verse: '上帝看着一切所造的都甚好。' },
+    { id: 'c2', zh: '日月飞鸟', en: 'Day & Night', icon: 'bird',       src: 'stories/story_d1s1_light_sky.jpg',          clip: 'v_gen1_1',  ref: '创世记 1章1节',    verse: '起初，上帝创造天地。' },
+    { id: 'c3', zh: '挪亚方舟', en: "Noah's Ark",  icon: 'rainbow',    src: 'puzzles/puzzle_01_noahs_ark.jpg',           clip: 'v_gen9_13', ref: '创世记 9章13节',   verse: '我把虹放在云彩中，这就可作我与地立约的记号了。' },
+    { id: 'c4', zh: '马槽圣婴', en: 'Baby Jesus',  icon: 'glowstar',   src: 'puzzles/puzzle_02_nativity.jpg',            clip: 'v_luk2_11', ref: '路加福音 2章11节', verse: '因今天在大卫的城里，为你们生了救主，就是主基督。' },
+    { id: 'c5', zh: '平静风浪', en: 'Calm Storm',  icon: 'sailboat',   src: 'stories/story_d2s2_calm_storm.jpg',         clip: 'v_ps136_1', ref: '诗篇 136篇1节',    verse: '你们要称谢耶和华，因他本为善，他的慈爱永远长存！' },
+    { id: 'c6', zh: '救恩天桥', en: 'Cross Bridge',icon: 'crown',      src: 'proposal_images/02_day2_cross_bridge.jpg',  clip: 'v_jhn14_6', ref: '约翰福音 14章6节', verse: '耶稣说：我就是道路、真理、生命。' },
+    { id: 'c7', zh: '寻回小羊', en: 'Good Shepherd',icon: 'sheep',     src: 'stories/story_d3s1_lost_lamb.jpg',          clip: 'v_ps23_1',  ref: '诗篇 23篇1节',     verse: '耶和华是我的牧者，我必不至缺乏。' },
+    { id: 'c8', zh: '永恒大爱', en: "God's Love",  icon: 'sparkheart', src: 'stories/story_d3s2_clean_heart.jpg',        clip: 'v_jer31_3', ref: '耶利米书 31章3节', verse: '上帝说：我以永远的爱爱你，因此我以慈爱吸引你。' }
+  ];
+
+  const PALETTE = ['#ff595e', '#ff922b', '#ffd43b', '#51cf66', '#22b8cf', '#339af0', '#9775fa', '#ff85a1', '#b07d4f'];
+  const CW = 960, CH = 540;
+  let g7PageIdx = 0, g7Mode = 'magic', g7Color = PALETTE[0], g7Painting = false, g7Celebrated = false;
+
+  const g7DispCanvas = document.getElementById('g7-paint-canvas');
+  const g7DispCtx = g7DispCanvas.getContext('2d');
+  const g7OrigCanvas = document.createElement('canvas'); g7OrigCanvas.width = CW; g7OrigCanvas.height = CH;
+  const g7OrigCtx = g7OrigCanvas.getContext('2d');
+  const g7SketchCanvas = document.createElement('canvas'); g7SketchCanvas.width = CW; g7SketchCanvas.height = CH;
+  const g7SketchCtx = g7SketchCanvas.getContext('2d');
+  const g7InkOverlay = document.createElement('canvas'); g7InkOverlay.width = CW; g7InkOverlay.height = CH;
+  const g7InkCtx = g7InkOverlay.getContext('2d');
+  const g7Cells = new Uint8Array(16 * 9);
+  const g7ImgCache = {};
+
+  function updateG7BrushUI() {
+    document.getElementById('g7-magic-brush').classList.toggle('active', g7Mode === 'magic');
+    document.querySelectorAll('#g7-swatches .swatch-btn').forEach(b => {
+      b.classList.toggle('active', g7Mode === 'crayon' && b.dataset.hex === g7Color);
+    });
+  }
 
   function initG7Swatches() {
     const sw = document.getElementById('g7-swatches');
     sw.innerHTML = '';
     PALETTE.forEach((hex, idx) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'swatch-btn' + (idx === 0 ? ' active' : '');
+      b.type = 'button'; b.className = 'swatch-btn'; b.dataset.hex = hex;
       b.style.background = hex;
       b.addEventListener('pointerdown', e => {
-        e.preventDefault(); g7Color = hex;
-        sw.querySelectorAll('.swatch-btn').forEach(x => x.classList.remove('active'));
-        b.classList.add('active'); AudioFX.sfx.bubble(idx % 8);
+        e.preventDefault();
+        g7Mode = 'crayon'; g7Color = hex;
+        updateG7BrushUI();
+        AudioFX.sfx.bubble(idx % 8);
       });
       sw.appendChild(b);
     });
+    document.getElementById('g7-magic-brush').addEventListener('click', () => {
+      g7Mode = 'magic';
+      updateG7BrushUI();
+      AudioFX.sfx.sparkle();
+    });
+    updateG7BrushUI();
   }
   initG7Swatches();
 
+  // Extract authentic coloring-book black-and-white sketch + transparent ink overlay from AI illustration!
+  let g7HasPixelInk = false;
+  function buildAISketchLayers(img) {
+    g7OrigCtx.clearRect(0, 0, CW, CH);
+    g7OrigCtx.drawImage(img, 0, 0, CW, CH);
+
+    try {
+      const src = g7OrigCtx.getImageData(0, 0, CW, CH).data;
+      const skImg = g7SketchCtx.createImageData(CW, CH);
+      const sk = skImg.data;
+      const inkImg = g7InkCtx.createImageData(CW, CH);
+      const ink = inkImg.data;
+
+      const luma = new Float32Array(CW * CH);
+      for (let i = 0, p = 0; i < src.length; i += 4, p++) {
+        luma[p] = 0.299 * src[i] + 0.587 * src[i + 1] + 0.114 * src[i + 2];
+      }
+
+      for (let y = 0; y < CH; y++) {
+        for (let x = 0; x < CW; x++) {
+          const p = y * CW + x;
+          let edge = 0;
+          if (x > 0 && x < CW - 1 && y > 0 && y < CH - 1) {
+            const gx = -luma[p - CW - 1] + luma[p - CW + 1] - 2 * luma[p - 1] + 2 * luma[p + 1] - luma[p + CW - 1] + luma[p + CW + 1];
+            const gy = -luma[p - CW - 1] - 2 * luma[p - CW] - luma[p - CW + 1] + luma[p + CW - 1] + 2 * luma[p + CW] + luma[p + CW + 1];
+            edge = Math.min(255, Math.hypot(gx, gy) * 0.65);
+          }
+          const darkStroke = luma[p] < 135 ? (135 - luma[p]) * 1.65 : 0;
+          const inkStrength = Math.min(235, Math.max(edge > 34 ? edge : 0, darkStroke));
+          const paperVal = Math.max(38, Math.round(253 - inkStrength * 0.88));
+
+          const idx = p * 4;
+          sk[idx] = paperVal;
+          sk[idx + 1] = Math.max(34, paperVal - 2);
+          sk[idx + 2] = Math.max(30, paperVal - 6);
+          sk[idx + 3] = 255;
+
+          ink[idx] = 42; ink[idx + 1] = 32; ink[idx + 2] = 24;
+          ink[idx + 3] = inkStrength > 45 ? Math.min(210, Math.round(inkStrength * 0.85)) : 0;
+        }
+      }
+      g7SketchCtx.putImageData(skImg, 0, 0);
+      g7InkCtx.putImageData(inkImg, 0, 0);
+      g7HasPixelInk = true;
+    } catch (_) {
+      // Safe fallback when opened via local `file://` protocol!
+      g7HasPixelInk = false;
+      g7SketchCtx.save();
+      g7SketchCtx.fillStyle = '#fffdf8';
+      g7SketchCtx.fillRect(0, 0, CW, CH);
+      g7SketchCtx.filter = 'grayscale(1) contrast(2.1) brightness(1.36)';
+      g7SketchCtx.drawImage(img, 0, 0, CW, CH);
+      g7SketchCtx.restore();
+    }
+  }
+
+  function paintG7At(clientX, clientY, isTap = false) {
+    const rect = g7DispCanvas.getBoundingClientRect();
+    const cx = (clientX - rect.left) * (CW / rect.width);
+    const cy = (clientY - rect.top) * (CH / rect.height);
+    const rad = isTap ? 72 : 54;
+
+    g7DispCtx.save();
+    g7DispCtx.beginPath();
+    g7DispCtx.arc(cx, cy, rad, 0, Math.PI * 2);
+    g7DispCtx.clip();
+
+    if (g7Mode === 'magic') {
+      g7DispCtx.drawImage(g7OrigCanvas, 0, 0, CW, CH);
+    } else if (g7HasPixelInk) {
+      g7DispCtx.globalAlpha = 0.55;
+      g7DispCtx.fillStyle = g7Color;
+      g7DispCtx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+      g7DispCtx.globalAlpha = 1;
+      g7DispCtx.drawImage(g7InkOverlay, cx - rad, cy - rad, rad * 2, rad * 2, cx - rad, cy - rad, rad * 2, rad * 2);
+    } else {
+      g7DispCtx.globalCompositeOperation = 'multiply';
+      g7DispCtx.globalAlpha = 0.35;
+      g7DispCtx.fillStyle = g7Color;
+      g7DispCtx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+    }
+    g7DispCtx.restore();
+
+    // Update 16x9 coverage grid
+    for (let gy = 0; gy < 9; gy++) {
+      for (let gx = 0; gx < 16; gx++) {
+        const px = (gx + 0.5) * (CW / 16), py = (gy + 0.5) * (CH / 9);
+        if (Math.hypot(px - cx, py - cy) <= rad * 1.05) g7Cells[gy * 16 + gx] = 1;
+      }
+    }
+    let lit = 0;
+    for (let i = 0; i < g7Cells.length; i++) lit += g7Cells[i];
+    const pct = Math.min(100, Math.round((lit / g7Cells.length) * 100));
+    document.getElementById('g7-progress').textContent = `✨ 涂色进度 ${pct}%`;
+
+    if (pct >= 82 && !g7Celebrated) finishG7Masterpiece();
+  }
+
+  function finishG7Masterpiece() {
+    if (g7Celebrated) return;
+    g7Celebrated = true;
+    if (g7Mode === 'magic') {
+      g7DispCtx.drawImage(g7OrigCanvas, 0, 0, CW, CH);
+    }
+    document.getElementById('g7-progress').textContent = `✨ 涂色完成 100%！`;
+    const page = AI_COLORING_PAGES[g7PageIdx];
+    AudioFX.sfx.sparkle();
+    setTimeout(() => celebrate({
+      icons: ['palette', 'glowstar', 'bible'],
+      praiseZh: `哇！《${page.zh}》绘本涂得太美啦！`,
+      verseClip: page.clip,
+      verseRef: page.ref,
+      verseZh: page.verse,
+      againLabel: '涂下一幅圣经绘本 ➔',
+      onAgain: () => { g7PageIdx = (g7PageIdx + 1) % AI_COLORING_PAGES.length; initG7(); },
+      backTo: 'screen-games'
+    }), 420);
+  }
+
+  let g7StrokeTick = 0;
+  g7DispCanvas.addEventListener('pointerdown', e => {
+    e.preventDefault(); e.stopPropagation();
+    AudioFX.ensureCtx();
+    g7Painting = true;
+    g7DispCanvas.setPointerCapture(e.pointerId);
+    paintG7At(e.clientX, e.clientY, true);
+    AudioFX.sfx.bubble((g7StrokeTick++) % 8);
+    burstSprites(e.clientX, e.clientY, 8, ['sparkles']);
+  });
+  g7DispCanvas.addEventListener('pointermove', e => {
+    if (!g7Painting) return;
+    paintG7At(e.clientX, e.clientY, false);
+    if ((++g7StrokeTick) % 9 === 0) AudioFX.sfx.bubble(g7StrokeTick % 8);
+  });
+  ['pointerup', 'pointercancel'].forEach(ev => g7DispCanvas.addEventListener(ev, () => { g7Painting = false; }));
+
   function initG7() {
+    g7Celebrated = false;
+    g7Cells.fill(0);
+    document.getElementById('g7-progress').textContent = `✨ 涂色进度 0%`;
     playVoiceClip('g7_intro', '', false);
+
     const thumbs = document.getElementById('g7-thumbs');
     thumbs.innerHTML = '';
-    COLORING_PAGES.forEach((p, idx) => {
+    AI_COLORING_PAGES.forEach((p, idx) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'c-thumb-btn' + (idx === g7PageIdx ? ' active' : '');
-      b.innerHTML = `${icon3d(p.icon)} <span>${idx + 1}. ${langMode === 'en' ? p.en : p.zh}</span>`;
+      b.innerHTML = `${icon3d(p.icon)} <span>${idx + 1}.${langMode === 'en' ? p.en : p.zh}</span>`;
       b.addEventListener('click', () => { g7PageIdx = idx; AudioFX.sfx.bubble(idx); initG7(); });
       thumbs.appendChild(b);
     });
 
-    const page = COLORING_PAGES[g7PageIdx];
-    const wrap = document.getElementById('g7-canvas-wrap');
-    wrap.innerHTML = page.svg;
-    const zones = Array.from(wrap.querySelectorAll('.colorable'));
-    let paintedSet = new Set();
+    const page = AI_COLORING_PAGES[g7PageIdx];
+    const renderReady = img => {
+      buildAISketchLayers(img);
+      g7DispCtx.clearRect(0, 0, CW, CH);
+      g7DispCtx.drawImage(g7SketchCanvas, 0, 0, CW, CH);
+    };
 
-    zones.forEach(z => {
-      z.addEventListener('pointerdown', e => {
-        e.preventDefault(); AudioFX.ensureCtx();
-        z.setAttribute('fill', g7Color); paintedSet.add(z.dataset.zone);
-        AudioFX.sfx.bubble(paintedSet.size);
-        burstSprites(e.clientX, e.clientY, 10, ['sparkles']);
-        if (paintedSet.size >= zones.length) {
-          setTimeout(() => celebrate({
-            icons: ['palette', 'glowstar', 'bible'],
-            praiseZh: `哇！《${page.zh}》涂得太美啦！`,
-            verseClip: 'v_ecc3_11',
-            verseRef: '传道书 3章11节',
-            verseZh: '上帝造万物，各按其时成为美好。',
-            verseEn: 'Ecclesiastes 3:11 — God has made everything beautiful in its time.',
-            againLabel: '涂下一幅新图画 ➔',
-            onAgain: () => { g7PageIdx = (g7PageIdx + 1) % COLORING_PAGES.length; initG7(); },
-            backTo: 'screen-games'
-          }), 450);
-        }
-      });
-    });
+    if (g7ImgCache[page.src] && g7ImgCache[page.src].complete) {
+      renderReady(g7ImgCache[page.src]);
+    } else {
+      const img = new Image();
+      img.onload = () => { g7ImgCache[page.src] = img; if (AI_COLORING_PAGES[g7PageIdx].src === page.src) renderReady(img); };
+      img.src = page.src;
+    }
   }
   document.getElementById('g7-clear-top').addEventListener('click', initG7);
   document.getElementById('g7-clear-btn').addEventListener('click', initG7);
+  document.getElementById('g7-finish-btn').addEventListener('click', () => {
+    g7DispCtx.drawImage(g7OrigCanvas, 0, 0, CW, CH);
+    finishG7Masterpiece();
+  });
 
   // ==========================================================================
-  // GAME 8: 6 VARIED COUNTING PICNIC QUESTS (With Bundled Counting Voice MP3s!)
+  // GAME 8: BIBLE ADVENTURE CHOICE CHALLENGE (NON-MATH + AI BACKGROUNDS!)
+  // - 6 Bible Story Crisis Levels with AI Watercolor Backgrounds!
+  // - 2 Modes: 🌟 3选1 闯关 & 🔥 5选1 移动挑战 (weaving cards + rich wrong/right FX)!
   // ==========================================================================
-  const COUNT_QUESTS = [
-    { id: 'q1', qClip: 'g8_q1', vClip: 'v_jhn6_9', tab: '1.五饼二鱼', iconA: 'bread', nameA: '个面包', needA: 5, iconB: 'fish', nameB: '条小鱼', needB: 2,
-      zh: '小男孩的午餐：先点拿右边食物，再点野餐篮装满 5 个面包和 2 条小鱼！', en: "Boy's Lunch: Pack 5 loaves of bread and 2 fishes!",
-      verseRef: '约翰福音 6章9节', verseZh: '在这里有一个孩童，带着五个大麦饼、两条鱼。' },
-    { id: 'q2', qClip: 'g8_q2', vClip: 'v_gen1_29', tab: '2.伊甸甜果', iconA: 'apple', nameA: '个红苹果', needA: 4, iconB: 'sunflower', nameB: '朵向日葵', needB: 3,
-      zh: '天父花园丰收：一起边数边装进篮子：4 个甜苹果和 3 朵向日葵！', en: "Garden Harvest: Count 4 sweet apples and 3 sunflowers!",
-      verseRef: '创世记 1章29节', verseZh: '上帝说：看哪，我将遍地上各样结种子的菜蔬和果子赐给你们作食物。' },
-    { id: 'q3', qClip: 'g8_q3', vClip: 'v_ps136_1', tab: '3.方舟平安', iconA: 'dove', nameA: '只和平鸽', needA: 3, iconB: 'rainbow', nameB: '道小彩虹', needB: 3,
-      zh: '挪亚感恩篮：一起数一数装进篮子：3 只和平鸽和 3 道美丽彩虹！', en: "Noah's Joy: Count 3 white doves and 3 bright rainbows!",
-      verseRef: '诗篇 136篇1节', verseZh: '你们要称谢耶和华，因他本为善，他的慈爱永远长存！' },
-    { id: 'q4', qClip: 'g8_q4', vClip: 'v_ps23_2', tab: '4.好牧人草场', iconA: 'sheep', nameA: '只小白羊', needA: 4, iconB: 'tulip', nameB: '朵郁金香', needB: 2,
-      zh: '好牧人的草场：一起数一数：4 只小白羊和 2 朵香香的郁金香！', en: "Good Shepherd: Count 4 little lambs and 2 pretty tulips!",
-      verseRef: '诗篇 23篇2节', verseZh: '他使我躺卧在青草地上，领我在可安歇的水边。' },
-    { id: 'q5', qClip: 'g8_q5', vClip: 'v_mat2_11', tab: '5.博士献礼', iconA: 'crown', nameA: '顶金皇冠', needA: 3, iconB: 'glowstar', nameB: '颗大金星', needB: 4,
-      zh: '东方博士献礼给小耶稣：一起数 3 顶金皇冠和 4 颗闪亮星星！', en: "Wise Men's Gifts: Count 3 golden crowns and 4 shining stars!",
-      verseRef: '马太福音 2章11节', verseZh: '看见小孩子和他母亲马利亚，就俯伏拜那小孩子，揭开宝盒拿礼物献给他。' },
-    { id: 'q6', qClip: 'g8_q6', vClip: 'v_act20_35', tab: '6.圣诞分享', iconA: 'gift', nameA: '份圣诞礼物', needA: 4, iconB: 'candy', nameB: '根甜棒糖', needB: 3,
-      zh: '圣诞喜乐分享篮：一起数 4 份圣诞礼物和 3 根甜甜棒棒糖分给好朋友！', en: "Christmas Sharing: Count 4 gifts and 3 sweet candies!",
-      verseRef: '使徒行传 20章35节', verseZh: '当记念主耶稣的话，说：施比受更为有福。' }
+  const ADVENTURE_QUESTS = [
+    {
+      id: 'q1', qClip: 'g8_q1', vClip: 'v_gen1_1', tab: '1.创造真光', icon: 'sun',
+      bg: 'stories/story_d1s1_light_sky.jpg',
+      zh: '第1关：最开始世界一片黑漆漆，天父上帝先造了什么，照亮温暖的白天呢？',
+      en: 'Level 1: In the dark beginning, what did God create to shine warm light in the daytime?',
+      right: { ico: () => icon3d('sun'), label: '温暖大太阳' },
+      decoys: [
+        { ico: () => icon3d('raincloud'), label: '黑黑大雨云' },
+        { ico: () => icon3d('candy'),     label: '甜甜棒棒糖' },
+        { ico: () => icon3d('turtle'),    label: '慢吞吞乌龟' },
+        { ico: () => icon3d('gift'),      label: '蝴蝶结礼盒' }
+      ],
+      verseRef: '创世记 1章1节', verseZh: '起初，上帝创造天地。'
+    },
+    {
+      id: 'q2', qClip: 'g8_q2', vClip: 'v_gen7_9', tab: '2.洪水方舟', icon: 'rainbow',
+      bg: 'puzzles/puzzle_01_noahs_ark.jpg',
+      zh: '第2关：哗啦啦下大雨涨大水啦！上帝吩咐挪亚造了什么，保护一家人和动物呢？',
+      en: 'Level 2: Big floodwaters came! What did God tell Noah to build to keep everyone safe?',
+      right: { ico: () => `<span class="svg-wrap">${SVG.noahsArk}</span>`, label: '挪亚大方舟' },
+      decoys: [
+        { ico: () => icon3d('apple'),     label: '红彤彤苹果' },
+        { ico: () => icon3d('crown'),     label: '闪亮金皇冠' },
+        { ico: () => icon3d('tulip'),     label: '小小郁金香' },
+        { ico: () => icon3d('butterfly'), label: '彩色花蝴蝶' }
+      ],
+      verseRef: '创世记 7章9节', verseZh: '都是一对一对地，到挪亚那里进入方舟，正如上帝所吩咐挪亚的。'
+    },
+    {
+      id: 'q3', qClip: 'g8_q3', vClip: 'v_luk2_11', tab: '3.寻找耶稣', icon: 'glowstar',
+      bg: 'puzzles/puzzle_02_nativity.jpg',
+      zh: '第3关：安静的伯利恒夜晚，天上亮起了什么，带领大家找到马槽里的小耶稣呢？',
+      en: 'Level 3: On Christmas night, what shone brightly in the sky to lead people to Baby Jesus?',
+      right: { ico: () => icon3d('glowstar'), label: '伯利恒大金星' },
+      decoys: [
+        { ico: () => icon3d('fish'),     label: '河里小鱼儿' },
+        { ico: () => icon3d('tree'),     label: '绿油油大树' },
+        { ico: () => icon3d('bread'),    label: '香喷喷面包' },
+        { ico: () => icon3d('elephant'), label: '长鼻子大象' }
+      ],
+      verseRef: '路加福音 2章11节', verseZh: '因今天在大卫的城里，为你们生了救主，就是主基督。'
+    },
+    {
+      id: 'q4', qClip: 'g8_q4', vClip: 'v_ps136_1', tab: '4.平静风浪', icon: 'sailboat',
+      bg: 'stories/story_d2s2_calm_storm.jpg',
+      zh: '第4关：海上刮起大风大浪，小船摇晃快翻了！谁能一句话就叫风浪安静下来呢？',
+      en: 'Level 4: Huge storm waves shook the boat! Who calmed the storm with just His word?',
+      right: { ico: () => `<span class="svg-wrap">${SVG.jesus}</span>`, label: '救主耶稣' },
+      decoys: [
+        { ico: () => icon3d('lion'),    label: '大吼小狮子' },
+        { ico: () => icon3d('giraffe'), label: '高高长颈鹿' },
+        { ico: () => icon3d('palette'), label: '彩色调色盘' },
+        { ico: () => icon3d('rabbit'),  label: '蹦跳小白兔' }
+      ],
+      verseRef: '诗篇 136篇1节', verseZh: '你们要称谢耶和华，因他本为善，他的慈爱永远长存！'
+    },
+    {
+      id: 'q5', qClip: 'g8_q5', vClip: 'v_jhn14_6', tab: '5.救恩天桥', icon: 'sparkheart',
+      bg: 'proposal_images/02_day2_cross_bridge.jpg',
+      zh: '第5关：不听话的罪像大峡谷跳不过去，什么能变成救恩天桥，带我们回到天父身边呢？',
+      en: 'Level 5: What bridges the big canyon of sin to bring us safely back to God the Father?',
+      right: { ico: () => `<span class="svg-wrap">${SVG.goldenCross}</span>`, label: '耶稣十字架' },
+      decoys: [
+        { ico: () => icon3d('apple'),     label: '树上红果子' },
+        { ico: () => icon3d('cloud'),     label: '软绵绵白云' },
+        { ico: () => icon3d('sunflower'), label: '黄色向日葵' },
+        { ico: () => icon3d('bell'),      label: '叮当小铃铛' }
+      ],
+      verseRef: '约翰福音 14章6节', verseZh: '耶稣说：我就是道路、真理、生命；若不借着我，没有人能到父那里去。'
+    },
+    {
+      id: 'q6', qClip: 'g8_q6', vClip: 'v_ps119_11', tab: '6.喜乐宝贝', icon: 'bible',
+      bg: 'stories/story_d3s1_lost_lamb.jpg',
+      zh: '第6关：我们做天父喜乐的小宝贝，平时做什么事最讨天父和主耶稣喜悦呢？',
+      en: 'Level 6: As God’s beloved children, what habit makes our Heavenly Father super happy?',
+      right: { ico: () => `${icon3d('bible')}${icon3d('pray')}`, label: '读圣经与祷告' },
+      decoys: [
+        { ico: () => icon3d('raincloud'), label: '发脾气哭闹' },
+        { ico: () => icon3d('candy'),     label: '只吃甜糖果' },
+        { ico: () => icon3d('moon'),      label: '赖床不起身' },
+        { ico: () => icon3d('turtle'),    label: '躲起来不理人' }
+      ],
+      verseRef: '诗篇 119篇11节', verseZh: '我将你的话藏在心里，免得我得罪你。'
+    }
   ];
-  let g8QuestIdx = 0;
+
+  let g8QuestIdx = 0, g8DiffCount = 3, g8Raf = null, g8Locked = false;
+
+  function stopG8() {
+    if (g8Raf) { cancelAnimationFrame(g8Raf); g8Raf = null; }
+  }
+
+  document.querySelectorAll('.g8-diff').forEach(ch => {
+    ch.addEventListener('click', () => {
+      document.querySelectorAll('.g8-diff').forEach(c => c.classList.remove('active'));
+      ch.classList.add('active');
+      g8DiffCount = Number(ch.dataset.diff);
+      initG8();
+    });
+  });
 
   const readG8Intro = () => {
-    const q = COUNT_QUESTS[g8QuestIdx];
+    const q = ADVENTURE_QUESTS[g8QuestIdx];
     playVoiceClip(q.qClip, q.en, true);
   };
   document.getElementById('g8-speak-btn').addEventListener('click', readG8Intro);
@@ -2072,76 +2462,104 @@
 
   function initG8() {
     clearCarry();
-    const q = COUNT_QUESTS[g8QuestIdx];
+    stopG8();
+    g8Locked = false;
+    const q = ADVENTURE_QUESTS[g8QuestIdx];
     playVoiceClip(q.qClip, q.en, false);
 
-    const tabs = document.getElementById('g8-quest-tabs');
-    tabs.innerHTML = '';
-    COUNT_QUESTS.forEach((item, idx) => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'c-thumb-btn' + (idx === g8QuestIdx ? ' active' : '');
-      b.innerHTML = `${icon3d(item.iconA)} <span>${item.tab}</span>`;
-      b.addEventListener('click', () => { g8QuestIdx = idx; AudioFX.sfx.bubble(idx); initG8(); });
-      tabs.appendChild(b);
-    });
-
+    document.getElementById('g8-bg-img').src = q.bg;
     document.getElementById('g8-zh').textContent = q.zh;
     document.getElementById('g8-en').textContent = q.en;
     applyLangUI();
 
-    let cntA = 0, cntB = 0;
-    const tray = document.getElementById('g8-tray');
-    const inside = document.getElementById('g8-inside');
-    const counter = document.getElementById('g8-counter');
-    const basketZone = document.getElementById('g8-basket-zone');
-    tray.innerHTML = ''; inside.innerHTML = '';
-    counter.innerHTML = `${icon3d(q.iconA)} 0 / ${q.needA} &nbsp;&nbsp; ${icon3d(q.iconB)} 0 / ${q.needB}`;
+    document.getElementById('g8-prompt-banner').innerHTML = `
+      <p class="g8-prompt-title">${langMode === 'en' ? q.en : q.zh}</p>
+      <p class="g8-prompt-sub">✨ 请点选正确的圣经答案！（点错会有提示哦）</p>`;
 
-    const items = [...Array(q.needA).fill('A'), ...Array(q.needB).fill('B')].sort(() => Math.random() - 0.5);
-    items.forEach(type => {
-      const ico = type === 'A' ? q.iconA : q.iconB;
-      const btn = document.createElement('button');
-      btn.type = 'button'; btn.className = 'food-item-btn'; btn.innerHTML = icon3d(ico);
-
-      btn.addEventListener('pointerdown', e => {
-        if (btn.classList.contains('used')) return;
-        e.preventDefault(); e.stopPropagation();
-        const rect = btn.getBoundingClientRect();
-        startCarry({
-          sourceEl: btn, html: `<div style="font-size:3rem;">${icon3d(ico)}</div>`,
-          width: rect.width, height: rect.height, clientX: e.clientX, clientY: e.clientY,
-          targets: [{ el: basketZone }],
-          onPlace: () => {
-            if (btn.classList.contains('used')) return;
-            btn.classList.add('used');
-            if (type === 'A') { cntA++; playVoiceClip(`num_${cntA}`, `${cntA}`, true); }
-            else { cntB++; playVoiceClip(`num_${cntB}`, `${cntB}`, true); }
-            AudioFX.sfx.woodSnap(cntA + cntB);
-            popAnim(basketZone);
-            const sp = document.createElement('span'); sp.innerHTML = icon3d(ico); inside.appendChild(sp);
-            counter.innerHTML = `${icon3d(q.iconA)} ${cntA} / ${q.needA} &nbsp;&nbsp; ${icon3d(q.iconB)} ${cntB} / ${q.needB}`;
-            const r = basketZone.getBoundingClientRect();
-            burstSprites(r.left + r.width / 2, r.top + r.height / 2, 16, ['sparkles', 'glowstar']);
-
-            if (cntA >= q.needA && cntB >= q.needB) {
-              setTimeout(() => {
-                const nextQ = (g8QuestIdx + 1) % COUNT_QUESTS.length;
-                celebrate({
-                  icons: [q.iconA, q.iconB, 'bible'],
-                  praiseZh: `数得真棒！${q.needA}${q.nameA}和 ${q.needB}${q.nameB}都装满啦！`,
-                  verseClip: q.vClip, verseRef: q.verseRef, verseZh: q.verseZh,
-                  againLabel: `换新任务给下一位 (${COUNT_QUESTS[nextQ].tab}) ➔`,
-                  onAgain: () => { g8QuestIdx = nextQ; initG8(); }, backTo: 'screen-games'
-                });
-              }, 700);
-            }
-          }
-        });
-      });
-      tray.appendChild(btn);
+    const tabs = document.getElementById('g8-quest-tabs');
+    tabs.innerHTML = '';
+    ADVENTURE_QUESTS.forEach((item, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'c-thumb-btn' + (idx === g8QuestIdx ? ' active' : '');
+      b.innerHTML = `${icon3d(item.icon)} <span>${item.tab}</span>`;
+      b.addEventListener('click', () => { g8QuestIdx = idx; AudioFX.sfx.bubble(idx); initG8(); });
+      tabs.appendChild(b);
     });
+
+    const pool = [
+      { win: true, ...q.right },
+      ...[...q.decoys].sort(() => Math.random() - 0.5).slice(0, g8DiffCount - 1).map(d => ({ win: false, ...d }))
+    ].sort(() => Math.random() - 0.5);
+
+    const arena = document.getElementById('g8-choices-arena');
+    arena.innerHTML = '';
+    const cardAnimData = [];
+
+    pool.forEach((opt, i) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'g8-choice-card';
+      card.innerHTML = `
+        <span class="g8-choice-feedback">💭 再想一想哦！</span>
+        <span class="g8-choice-ico">${opt.ico()}</span>
+        <span class="g8-choice-lbl">${opt.label}</span>`;
+
+      card.addEventListener('pointerdown', e => {
+        e.preventDefault(); e.stopPropagation();
+        if (g8Locked || card.classList.contains('wrong-shake')) return;
+        AudioFX.ensureCtx();
+
+        if (opt.win) {
+          g8Locked = true;
+          stopG8();
+          card.style.transform = '';
+          card.classList.add('win-glow');
+          AudioFX.sfx.sparkle();
+          const r = card.getBoundingClientRect();
+          burstSprites(r.left + r.width / 2, r.top + r.height / 2, 46, ['glowstar', 'sparkheart', 'sparkles']);
+
+          setTimeout(() => {
+            const nextQ = (g8QuestIdx + 1) % ADVENTURE_QUESTS.length;
+            celebrate({
+              icons: [q.icon, 'trophy', 'bible'],
+              praiseZh: `答对啦！就是「${opt.label}」！真聪明！`,
+              verseClip: q.vClip,
+              verseRef: q.verseRef,
+              verseZh: q.verseZh,
+              againLabel: `挑战下一关 (${ADVENTURE_QUESTS[nextQ].tab}) ➔`,
+              onAgain: () => { g8QuestIdx = nextQ; initG8(); },
+              backTo: 'screen-games'
+            });
+          }, 680);
+        } else {
+          card.style.transform = '';
+          card.classList.add('wrong-shake');
+          AudioFX.sfx.boing();
+          playVoiceClip('g8_wrong', 'Not that one! Think about the Bible story and try another!', true);
+        }
+      });
+
+      arena.appendChild(card);
+      cardAnimData.push({ el: card, phase: i * 1.35, spd: 0.024 + (i % 3) * 0.006 });
+    });
+
+    // Dynamic weaving motion in 5-choice challenge mode (and gentle float in 3-choice mode!)
+    function floatChoices() {
+      if (currentScreen !== 'screen-g8' || g8Locked) return;
+      const ampX = g8DiffCount >= 5 ? 16 : 4;
+      const ampY = g8DiffCount >= 5 ? 12 : 5;
+      for (const c of cardAnimData) {
+        if (c.el.classList.contains('wrong-shake')) continue;
+        c.phase += c.spd * (g8DiffCount >= 5 ? 1.45 : 0.8);
+        const dx = Math.sin(c.phase) * ampX;
+        const dy = Math.cos(c.phase * 1.3) * ampY;
+        c.el.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+      }
+      g8Raf = requestAnimationFrame(floatChoices);
+    }
+    g8Raf = requestAnimationFrame(floatChoices);
   }
-  document.getElementById('g8-reset').addEventListener('click', () => { g8QuestIdx = (g8QuestIdx + 1) % COUNT_QUESTS.length; initG8(); });
+  document.getElementById('g8-reset').addEventListener('click', () => { g8QuestIdx = (g8QuestIdx + 1) % ADVENTURE_QUESTS.length; initG8(); });
 
   // ==========================================================================
   // JUKEBOX, SOUND & TEACHER CONTROLS

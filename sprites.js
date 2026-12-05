@@ -108,14 +108,59 @@ window.VBSSprites = (() => {
       </svg>`,
 
     noahsArk: `
-      <svg viewBox="0 0 150 135" class="svg-sprite" aria-hidden="true">
-        <path d="M22,44 Q75,6 128,44" fill="none" stroke="#ff6b8b" stroke-width="7" stroke-linecap="round"/>
-        <path d="M29,50 Q75,17 121,50" fill="none" stroke="#ffd43b" stroke-width="7" stroke-linecap="round"/>
-        <path d="M36,56 Q75,28 114,56" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
-        <rect x="40" y="50" width="70" height="34" rx="8" fill="#deb887" stroke="#8b5a2b" stroke-width="3.5"/>
-        <polygon points="32,54 75,28 118,54" fill="#e6495c" stroke="#9e2631" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M16,78 L134,78 C125,108 102,116 75,116 C48,116 25,108 16,78 Z" fill="#a86b36" stroke="#6e431d" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M10,116 Q38,106 66,116 T122,116 T140,116" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+      <svg viewBox="0 0 380 265" class="svg-sprite realistic-ark-svg" aria-hidden="true">
+        <!-- Soft Shadow on Ocean -->
+        <ellipse cx="190" cy="236" rx="148" ry="18" fill="#04436e" opacity="0.42"/>
+        <!-- Upper Cabin Timber House -->
+        <path d="M98,136 L98,74 L282,74 L282,136 Z" fill="#c98a4b" stroke="#5c3412" stroke-width="4" stroke-linejoin="round"/>
+        <!-- Vertical Cabin Wood Planks -->
+        <g stroke="#8c531f" stroke-width="2" opacity="0.65">
+          <line x1="124" y1="76" x2="124" y2="134"/><line x1="150" y1="76" x2="150" y2="134"/>
+          <line x1="176" y1="76" x2="176" y2="134"/><line x1="204" y1="76" x2="204" y2="134"/>
+          <line x1="230" y1="76" x2="230" y2="134"/><line x1="256" y1="76" x2="256" y2="134"/>
+        </g>
+        <!-- Warm Lit Cabin Windows + Smiling Noah! -->
+        <rect x="114" y="88" width="32" height="30" rx="6" fill="#fff3b0" stroke="#5c3412" stroke-width="3.5"/>
+        <line x1="130" y1="88" x2="130" y2="118" stroke="#5c3412" stroke-width="2.5"/>
+        <rect x="234" y="88" width="32" height="30" rx="6" fill="#fff3b0" stroke="#5c3412" stroke-width="3.5"/>
+        <line x1="250" y1="88" x2="250" y2="118" stroke="#5c3412" stroke-width="2.5"/>
+        <!-- Center Arch Doorway with Noah waving -->
+        <path d="M168,134 L168,94 A22,20 0 0,1 212,94 L212,134 Z" fill="#4a2810" stroke="#5c3412" stroke-width="3.5"/>
+        <circle cx="190" cy="104" r="11" fill="#ffe0c4"/>
+        <path d="M180,108 C182,120 198,120 200,108" fill="#e2e8f0"/>
+        <path d="M185,103 Q190,107 195,103" fill="none" stroke="#3b2314" stroke-width="2" stroke-linecap="round"/>
+        <!-- Shingled Timber Pitched Roof -->
+        <polygon points="78,78 190,26 302,78" fill="#e09f3e" stroke="#5c3412" stroke-width="4.5" stroke-linejoin="round"/>
+        <polygon points="88,76 190,32 292,76" fill="#f3b749"/>
+        <path d="M112,66 L268,66 M136,54 L244,54 M162,42 L218,42" stroke="#9e6216" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="190" y1="26" x2="190" y2="76" stroke="#9e6216" stroke-width="3"/>
+        <!-- Peace Dove with Olive Leaf on Roof -->
+        <g transform="translate(262,18)">
+          <ellipse cx="16" cy="16" rx="12" ry="8" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+          <path d="M10,12 Q4,2 18,6 Q24,2 22,12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+          <circle cx="24" cy="13" r="2" fill="#1e293b"/>
+          <path d="M28,14 L34,12" stroke="#f59f00" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="33" cy="10" rx="4" ry="2" fill="#40c057" transform="rotate(-25 33 10)"/>
+        </g>
+        <!-- Curved Realistic Multi-Plank Wooden Hull -->
+        <path d="M24,126 Q42,138 92,138 L288,138 Q338,138 356,126 C346,188 298,230 190,230 C82,230 34,188 24,126 Z" fill="#a4632b" stroke="#4a2608" stroke-width="4.5" stroke-linejoin="round"/>
+        <!-- Lighter Upper Hull Strake -->
+        <path d="M28,130 Q46,141 92,141 L288,141 Q334,141 352,130 L345,156 Q275,164 190,164 Q105,164 35,156 Z" fill="#bd783c"/>
+        <!-- Deeper Lower Keel Shading -->
+        <path d="M52,192 Q190,204 328,192 C304,218 258,230 190,230 C122,230 76,218 52,192 Z" fill="#7f4618"/>
+        <!-- Curved Hull Plank Seam Lines & Wood Grain -->
+        <path d="M36,156 Q190,168 344,156" fill="none" stroke="#5c3210" stroke-width="3"/>
+        <path d="M44,176 Q190,188 336,176" fill="none" stroke="#5c3210" stroke-width="3"/>
+        <path d="M56,196 Q190,208 324,196" fill="none" stroke="#4a2608" stroke-width="3"/>
+        <!-- Top Carved Gunwale Rail & Bow/Stern Posts -->
+        <path d="M18,118 Q38,134 92,134 L288,134 Q342,134 362,118 L356,130 Q336,142 288,142 L92,142 Q44,142 24,130 Z" fill="#deb068" stroke="#4a2608" stroke-width="3.5" stroke-linejoin="round"/>
+        <!-- 3 Brass Porthole Windows -->
+        <circle cx="112" cy="172" r="14" fill="#3b2314" stroke="#f3b749" stroke-width="4"/>
+        <circle cx="190" cy="176" r="14" fill="#3b2314" stroke="#f3b749" stroke-width="4"/>
+        <circle cx="268" cy="172" r="14" fill="#3b2314" stroke="#f3b749" stroke-width="4"/>
+        <!-- Frothy White Ocean Waterline Splash -->
+        <path d="M42,218 Q68,206 94,220 T146,222 T198,222 T250,222 T302,220 Q324,208 340,218" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+        <path d="M32,226 Q64,216 96,228 T160,228 T224,228 T288,228 T348,226" fill="none" stroke="#bef0ff" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
       </svg>`,
 
     footprints: `
