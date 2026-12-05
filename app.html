@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>上帝永不改变的救赎计划 · 幼儿触控乐园</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== HOME SCREEN: MAGICAL MEADOW WORLD ==================== -->
+  <section id="screen-home" class="screen active" aria-label="童话草地首页">
+    <!-- Living Sky Easter Eggs (Tap-to-Surprise for 4-5yo!) -->
+    <div class="sky-layer">
+      <button type="button" class="easter-egg egg-sun" data-egg="sun" aria-label="点一点太阳">🌞</button>
+      <button type="button" class="easter-egg egg-cloud-1" data-egg="cloud" aria-label="点一点云朵">☁️</button>
+      <button type="button" class="easter-egg egg-cloud-2" data-egg="cloud" aria-label="点一点小云朵">☁️</button>
+      <button type="button" class="easter-egg egg-butterfly" data-egg="butterfly" aria-label="点一点蝴蝶">🦋</button>
+    </div>
+
+    <!-- Rolling Green Hills SVG -->
+    <svg class="hills-bg" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#7ee072" d="M0,160 C320,40 640,220 980,110 C1200,40 1350,90 1440,120 L1440,360 L0,360 Z"></path>
+      <path fill="#4cc752" d="M0,220 C360,130 740,290 1120,175 C1280,125 1380,165 1440,190 L1440,360 L0,360 Z"></path>
+    </svg>
+
+    <!-- Floating Corner Stickers (No Formal Navbar) -->
+    <div class="home-hud">
+      <div class="star-tray" aria-label="三天星星收集墙">
+        <button type="button" class="star-badge" id="star-1" data-star="1" aria-label="第一天星星">⭐</button>
+        <button type="button" class="star-badge" id="star-2" data-star="2" aria-label="第二天星星">⭐</button>
+        <button type="button" class="star-badge" id="star-3" data-star="3" aria-label="第三天星星">⭐</button>
+      </div>
+      <div class="hud-right">
+        <button type="button" class="round-toy blue-btn" id="soundToggleBtn" aria-label="音效开关">🔊</button>
+        <button type="button" class="round-toy teacher-btn" id="teacherHoldBtn" aria-label="老师控制台（长按2秒打开）" title="长按 2 秒或按键盘 T 打开老师控制台">⚙️</button>
+      </div>
+    </div>
+
+    <!-- Center Storybook Title + Hero World Window -->
+    <div class="home-center">
+      <h1 class="cloud-title">上帝永不改变的救赎计划</h1>
+      <div class="hero-window" id="heroEgg" role="button" tabindex="0" aria-label="点一点耶稣和小朋友放爱心">
+        <img src="proposal_images/00_home_hero.jpg" alt="微笑的耶稣张开双臂在草地上欢迎小朋友" />
+        <span class="tap-sparkle-cue">👆 点我放爱心！</span>
+      </div>
+    </div>
+
+    <!-- 4 Squishy 3D Jelly Toy Island Buttons -->
+    <div class="island-dock">
+      <button type="button" class="toy-btn toy-green island-btn" data-go="screen-day1">
+        <span class="island-icon">🌞🐑</span>
+        <span class="island-label">第一天</span>
+      </button>
+      <button type="button" class="toy-btn toy-gold island-btn" data-go="screen-day2">
+        <span class="island-icon">✝️🌈</span>
+        <span class="island-label">第二天</span>
+      </button>
+      <button type="button" class="toy-btn toy-coral island-btn" data-go="screen-day3">
+        <span class="island-icon">❤️🎄</span>
+        <span class="island-label">第三天</span>
+      </button>
+      <button type="button" class="toy-btn toy-rainbow island-btn" data-go="screen-games">
+        <span class="island-icon">🧩🎮</span>
+        <span class="island-label">玩游戏！</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== DAY 1: CREATION & SEPARATION ==================== -->
+  <section id="screen-day1" class="screen" aria-label="第一天：美好的创造与失落">
+    <div class="scene-hud">
+      <button type="button" class="round-toy home-btn" data-go="screen-home" aria-label="回首页">🏠</button>
+      <div class="scene-title-pill" id="day1-title">第一天 · 点亮美丽的世界</div>
+      <button type="button" class="round-toy" id="day1-reset" aria-label="重新开始">🔄</button>
+    </div>
+
+    <div class="scene-stage" id="day1-stage">
+      <div class="day1-sky-stars" id="day1-stars">✨ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ⭐ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ✨ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ⭐</div>
+
+      <button type="button" class="day1-entity d1-sun" id="d1-sun" data-egg="sun" aria-label="点太阳">🌞</button>
+      <button type="button" class="day1-entity d1-birds" id="d1-birds" data-egg="bird" aria-label="点小鸟">🐦🎶</button>
+      <button type="button" class="day1-entity d1-god-light" id="d1-light" data-egg="star" aria-label="上帝的光">✨👑✨</button>
+
+      <div class="day1-canyon-bg" aria-hidden="true">❓</div>
+
+      <div class="day1-meadow">
+        <div class="day1-hill"></div>
+        <div class="day1-hill"></div>
+      </div>
+
+      <button type="button" class="day1-entity d1-flowers" id="d1-flowers" data-egg="flower" aria-label="点花朵">🌷🌼🌸</button>
+      <button type="button" class="day1-entity d1-sheep" id="d1-sheep" data-egg="sheep" aria-label="点小羊">🐑🐑</button>
+      <button type="button" class="day1-entity d1-kids" id="d1-kids" data-egg="kids" aria-label="点小朋友">👧👦</button>
+
+      <!-- Big Pulsing Action Button -->
+      <button type="button" class="toy-btn toy-gold hotspot-btn" id="day1-action-btn">
+        <span id="day1-btn-icon">🌞</span>
+        <span class="hotspot-sub" id="day1-btn-text">点出太阳</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== DAY 2: JESUS IS THE BRIDGE ==================== -->
+  <section id="screen-day2" class="screen" aria-label="第二天：耶稣是唯一的桥梁">
+    <div class="scene-hud">
+      <button type="button" class="round-toy home-btn" data-go="screen-home" aria-label="回首页">🏠</button>
+      <div class="scene-title-pill" id="day2-title">第二天 · 搭起十字架桥梁</div>
+      <button type="button" class="round-toy" id="day2-reset" aria-label="重新开始">🔄</button>
+    </div>
+
+    <div class="scene-stage" id="day2-stage">
+      <div class="d2-world">
+        <div class="d2-canyon"></div>
+        <div class="d2-cliff-left"></div>
+        <div class="d2-cliff-right"></div>
+
+        <div class="d2-bridge-slot" id="d2-slot">
+          <div class="cross-beam-h" id="d2-beam-h"></div>
+          <div class="cross-beam-v" id="d2-beam-v"></div>
+        </div>
+
+        <div class="d2-kid" id="d2-kid">🧒</div>
+        <div class="d2-jesus" id="d2-jesus">🤍🤗</div>
+
+        <button type="button" class="toy-btn toy-coral d2-walk-btn" id="d2-walk-btn">
+          👣 点我走过十字架！
+        </button>
+
+        <div class="d2-tray" id="d2-tray">
+          <button type="button" class="toy-btn toy-gold beam-pick" id="pick-h">🪵 放横木</button>
+          <button type="button" class="toy-btn toy-gold beam-pick" id="pick-v">🪵 放竖木</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DAY 3: UNCHANGING LOVE & CHRISTMAS ==================== -->
+  <section id="screen-day3" class="screen" aria-label="第三天：永不改变的爱与圣诞欢庆">
+    <div class="scene-hud">
+      <button type="button" class="round-toy home-btn" data-go="screen-home" aria-label="回首页">🏠</button>
+      <div class="scene-title-pill" id="day3-title">第三天 · 擦亮永不变的爱心</div>
+      <button type="button" class="round-toy" id="day3-reset" aria-label="重新开始">🔄</button>
+    </div>
+
+    <div class="scene-stage" id="day3-stage">
+      <!-- Phase 1: Scratch to Reveal Heart -->
+      <div class="d3-phase active" id="d3-phase-scratch">
+        <div class="scratch-wrap">
+          <div class="scratch-heart-bg">❤️</div>
+          <canvas id="scratch-canvas" width="360" height="360"></canvas>
+        </div>
+        <button type="button" class="toy-btn toy-coral" id="d3-rub-help" style="padding:1.2vmin 3.2vmin; font-size:clamp(1.1rem,2.8vmin,1.6rem); flex-direction:row; gap:0.5rem;">
+          ✨ 用手指擦一擦（或点我吹走灰尘）
+        </button>
+      </div>
+
+      <!-- Phase 2: Decorate Christmas Tree + Joy to the World -->
+      <div class="d3-phase" id="d3-phase-tree">
+        <div class="tree-layout">
+          <div class="tree-area" id="tree-area">
+            <svg class="tree-svg" viewBox="0 0 300 360" aria-hidden="true">
+              <rect x="128" y="290" width="44" height="58" rx="8" fill="#8b5a2b" />
+              <polygon points="150,25 75,130 225,130" fill="#2ea83f" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+              <polygon points="150,90 55,215 245,215" fill="#259636" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+              <polygon points="150,165 35,300 265,300" fill="#1e802d" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="ornament-panel">
+            <div class="ornament-grid" id="ornament-grid">
+              <button type="button" class="toy-btn toy-gold ornament-btn" data-orn="⭐">⭐</button>
+              <button type="button" class="toy-btn toy-coral ornament-btn" data-orn="🔴">🔴</button>
+              <button type="button" class="toy-btn toy-blue ornament-btn" data-orn="✝️">✝️</button>
+              <button type="button" class="toy-btn toy-coral ornament-btn" data-orn="🍬">🍬</button>
+              <button type="button" class="toy-btn toy-green ornament-btn" data-orn="🎁">🎁</button>
+              <button type="button" class="toy-btn toy-gold ornament-btn" data-orn="🔔">🔔</button>
+            </div>
+            <button type="button" class="toy-btn toy-rainbow" id="d3-music-btn" style="padding:1.4vmin 3.4vmin; font-size:clamp(1.15rem,2.9vmin,1.7rem); flex-direction:row; gap:0.6rem;">
+              🎵 播放《普世欢腾》音乐盒
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GAME HUB ==================== -->
+  <section id="screen-games" class="screen" aria-label="快乐游戏屋">
+    <div class="scene-hud">
+      <button type="button" class="round-toy home-btn" data-go="screen-home" aria-label="回首页">🏠</button>
+      <div class="scene-title-pill">🎮 快乐游戏屋 · 选一个玩吧！</div>
+      <button type="button" class="round-toy blue-btn" id="hub-cheer" aria-label="全班欢呼">🎉</button>
+    </div>
+
+    <div class="game-hub-grid">
+      <button type="button" class="toy-btn toy-coral hub-game-btn" data-go="screen-g1">
+        <span class="island-icon">💖🌈</span>
+        <span class="island-label">点点接恩典</span>
+      </button>
+      <button type="button" class="toy-btn toy-gold hub-game-btn" data-go="screen-g2">
+        <span class="island-icon">🌟👤</span>
+        <span class="island-label">影子找朋友</span>
+      </button>
+      <button type="button" class="toy-btn toy-green hub-game-btn" data-go="screen-g3">
+        <span class="island-icon">🧩✝️</span>
+        <span class="island-label">巨块拼图乐</span>
+      </button>
+      <button type="button" class="toy-btn toy-blue hub-game-btn" data-go="screen-g4">
+        <span class="island-icon">🃏📖</span>
+        <span class="island-label">圣经翻翻乐</span>
+      </button>
+      <button type="button" class="toy-btn toy-rainbow hub-game-btn" data-go="screen-g5">
+        <span class="island-icon">🐑🌸</span>
+        <span class="island-label">小羊找耶稣</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== GAME 1: TAP FALLING BLESSINGS ==================== -->
+  <section id="screen-g1" class="screen" aria-label="点点接恩典">
+    <div class="scene-hud">
+      <button type="button" class="round-toy home-btn" data-go="screen-games" aria-label="返回游戏屋">🎮</button>
+      <div class="scene-title-pill">💖 点点接恩典（集满 10 颗点亮彩虹）</div>
+      <button type="button" class="round-toy" id="g1-reset" aria-label="再玩一次">🔄</button>
+    </div>
+    <div class="scene-stage" id="g1-stage">
+      <div class="g1-meter" id="g1-meter">💖 0 / 10</div>
+    </div>
+  </section>
+
+  <!-- ==================== GAME 2: SHADOW MATCHING ==================== -->
+  <section id="screen-g2" class="screen" aria-label="影子找朋友">
+    <div class="scene-hud">
+      <button type="button" class="round-toy home-btn" data-go="screen-games" aria-label="返回游戏屋">🎮</button>
+      <div class="scene-title-pill">🌟 影子找朋友（点彩色图标再点影子）</div>
+      <button type="button" class="round-toy" id="g2-reset" aria-label="再玩一次">🔄</button>
+    </div>
+    <div class="scene-stage">
+      <div class="g2-wrap">
+        <div class="g2-row" id="g2-shadows"></div>
+        <div class="g2-row" id="g2-choices"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GAME 3: 4-PIECE GIANT JIGSAW ==================== -->
+  <section id="screen-g3" class="screen" aria-label="巨块拼图乐">
+    <div class="scene-hud">
+      <button type="button" class="round-toy home-btn" data-go="screen-games" aria-label="返回游戏屋">🎮</button>
+      <div class="scene-title-pill">🧩 巨块拼图乐（点拼图块自动归位）</div>
+      <div class="hud-right">
+        <button type="button" class="round-toy blue-btn" id="g3-switch" aria-label="切换拼图图片" title="换一幅图">🖼️</button>
+        <button type="button" class="round-toy" id="g3-reset" aria-label="再玩一次">🔄</button>
+      </div>
+    </div>
+    <div class="scene-stage">
+      <div class="g3-wrap">
+        <div class="puzzle-board" id="g3-board"></div>
+        <div class="puzzle-tray" id="g3-tray"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GAME 4: 6-CARD GIANT MEMORY ==================== -->
+  <section id="screen-g4" class="screen" aria-label="圣经翻翻乐">
+    <div class="scene-hud">
+      <button type="button" class="round-toy home-btn" data-go="screen-games" aria-label="返回游戏屋">🎮</button>
+      <div class="scene-title-pill">🃏 圣经翻翻乐（找出一模一样的两张）</div>
+      <button type="button" class="round-toy" id="g4-reset" aria-label="再玩一次">🔄</button>
+    </div>
+    <div class="scene-stage">
+      <div class="g4-wrap">
+        <div class="memory-grid" id="g4-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GAME 5: LOST SHEEP FINDS JESUS ==================== -->
+  <section id="screen-g5" class="screen" aria-label="小羊找耶稣">
+    <div class="scene-hud">
+      <button type="button" class="round-toy home-btn" data-go="screen-games" aria-label="返回游戏屋">🎮</button>
+      <div class="scene-title-pill">🐑 小羊找耶稣（点亮小花带小羊回家）</div>
+      <button type="button" class="round-toy" id="g5-reset" aria-label="再玩一次">🔄</button>
+    </div>
+    <div class="scene-stage">
+      <div class="g5-wrap" id="g5-wrap">
+        <svg class="g5-path-svg" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 110 420 Q 280 180 460 360 T 860 220" fill="none" stroke="#fff3c4" stroke-width="76" stroke-linecap="round" />
+          <path d="M 110 420 Q 280 180 460 360 T 860 220" fill="none" stroke="#f5d78e" stroke-width="10" stroke-dasharray="18 18" stroke-linecap="round" />
+        </svg>
+        <div class="g5-sheep" id="g5-sheep">🐑</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CELEBRATION & MEMORY VERSE MODAL ==================== -->
+  <div class="overlay-modal" id="celebrate-modal" role="dialog" aria-modal="true">
+    <div class="celebrate-card">
+      <div class="celebrate-emoji" id="cel-emoji">🎉🌈💖</div>
+      <h2 class="celebrate-verse" id="cel-verse">太棒啦！</h2>
+      <p class="celebrate-sub" id="cel-sub">全班一起拍拍手！</p>
+      <div class="celebrate-actions">
+        <button type="button" class="toy-btn toy-green" id="cel-replay">👏 换下一位再玩</button>
+        <button type="button" class="toy-btn toy-blue" id="cel-back">🏠 回到地图</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TEACHER CONTROL PANEL ==================== -->
+  <div class="overlay-modal" id="teacher-modal" role="dialog" aria-modal="true">
+    <div class="teacher-card">
+      <h2>👩‍🏫 老师控制台</h2>
+      <div class="teacher-row">
+        <button type="button" class="t-btn" data-go="screen-home">🏠 首页</button>
+        <button type="button" class="t-btn" data-go="screen-day1">🌞 第一天</button>
+        <button type="button" class="t-btn" data-go="screen-day2">✝️ 第二天</button>
+        <button type="button" class="t-btn" data-go="screen-day3">❤️ 第三天</button>
+        <button type="button" class="t-btn" data-go="screen-games">🎮 游戏屋</button>
+      </div>
+      <div class="teacher-row">
+        <button type="button" class="t-btn" id="t-fullscreen">🖥️ 切换全屏</button>
+        <button type="button" class="t-btn" id="t-tts">🗣️ 语音朗读：关</button>
+        <button type="button" class="t-btn" id="t-clear-stars">⭐ 重置三颗星</button>
+        <a class="t-btn" href="index.html" style="text-decoration:none; color:#0f172a;">📄 返回计划书</a>
+      </div>
+      <div class="shortcut-help">
+        <strong>⌨️ 老师极速快捷键（无需点菜单）：</strong><br />
+        <code>H</code> 回首页 · <code>1/2/3</code> 切三天故事 · <code>G</code> 游戏屋 · <code>R</code> 重置当前关 · <code>Space</code> 全屏撒花欢呼 · <code>T</code> 开关本面板
+      </div>
+      <button type="button" class="toy-btn toy-blue" id="t-close" style="padding:10px 24px; font-size:1rem; width:100%;">关闭控制台</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
