@@ -1,29 +1,21 @@
 /* ==========================================================================
-   2026 主日学圣经学校（4-5岁幼儿组）童话触控互动乐园 — 精装绘本升级版
-   3D Clay Clipart + Custom Storybook SVGs + Interlocking Jigsaw + Music Box
+   2026 主日学圣经学校（4-5岁幼儿组）童话触控绘本乐园 — 完整中英双语版
+   - Cute Rounded Fonts: ZCOOL KuaiLe (ZH) + Fredoka (EN)
+   - Calm Peaceful Sky Roaming (Zero Shaking!)
+   - Bilingual Storyteller & Tap-to-Read Bar on Every Screen
+   - 9 Multi-Scene Bible Stories + 8 Touchscreen Games
    ========================================================================== */
 
 :root {
   --ink-dark: #2c241b;
-  --ink-soft: #5c5243;
+  --ink-soft: #594f42;
   --cream: #fffdf6;
-  --safe: clamp(14px, 2.2vmin, 28px);
+  --safe: clamp(10px, 1.8vmin, 22px);
 
-  --green-top: #5ce06b;
-  --green-bot: #279e38;
-  --green-rim: #196e25;
-
-  --gold-top: #ffda47;
-  --gold-bot: #f59f00;
-  --gold-rim: #b86e00;
-
-  --coral-top: #ff859d;
-  --coral-bot: #f04868;
-  --coral-rim: #ad2440;
-
-  --blue-top: #63ccff;
-  --blue-bot: #1e96eb;
-  --blue-rim: #1164a3;
+  --green-top: #5ce06b; --green-bot: #279e38; --green-rim: #196e25;
+  --gold-top: #ffda47;  --gold-bot: #f59f00;  --gold-rim: #b86e00;
+  --coral-top: #ff859d; --coral-bot: #f04868; --coral-rim: #ad2440;
+  --blue-top: #63ccff;  --blue-bot: #1e96eb;  --blue-rim: #1164a3;
 }
 
 *, *::before, *::after {
@@ -40,8 +32,8 @@ html, body {
   height: 100vh;
   overflow: hidden;
   touch-action: none;
-  font-family: "ZCOOL KuaiLe", "YouYuan", "PingFang SC", "Microsoft YaHei", sans-serif;
-  background: #7ad3ff;
+  font-family: "Fredoka", "ZCOOL KuaiLe", "YouYuan", "Comic Sans MS", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #72ccff;
   color: var(--ink-dark);
 }
 
@@ -57,17 +49,16 @@ img {
   object-fit: contain;
   display: inline-block;
   vertical-align: middle;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.16));
 }
 
 .svg-sprite {
   width: 100%;
   height: 100%;
   display: block;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.18));
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.16));
 }
 
-/* Global Particle Canvas */
 #fx-canvas {
   position: fixed;
   inset: 0;
@@ -77,7 +68,6 @@ img {
   z-index: 900;
 }
 
-/* Screen Container */
 .screen {
   position: fixed;
   inset: 0;
@@ -86,48 +76,52 @@ img {
   display: none;
   flex-direction: column;
   padding: var(--safe);
+  gap: 1vmin;
   overflow: hidden;
 }
 
 .screen.active {
   display: flex;
-  animation: screenIn 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeInScreen 220ms ease forwards;
 }
 
-@keyframes screenIn {
-  from { opacity: 0; transform: scale(0.985); }
-  to { opacity: 1; transform: scale(1); }
+@keyframes fadeInScreen {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-/* Gentle Living Idle Animations */
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-7px); }
+/* Gentle Peaceful Horizontal Sky Roaming (NO nervous shaking!) */
+@keyframes roamRight {
+  0% { transform: translateX(-4vw); }
+  100% { transform: translateX(6vw); }
 }
 
-@keyframes breathe {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.04); }
+@keyframes roamLeft {
+  0% { transform: translateX(4vw); }
+  100% { transform: translateX(-6vw); }
 }
 
-@keyframes pulseGlow {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 218, 71, 0.65), 0 9px 0 var(--gold-rim); }
-  50% { transform: scale(1.06); box-shadow: 0 0 0 14px rgba(255, 218, 71, 0), 0 9px 0 var(--gold-rim); }
+@keyframes boatRock {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-9deg) translateY(-4px); }
+  50% { transform: translate(-50%, -50%) rotate(9deg) translateY(6px); }
 }
 
-.squash-pop {
-  animation: squashSpring 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+@keyframes gentleGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 218, 71, 0.55), 0 7px 0 var(--gold-rim); }
+  50% { box-shadow: 0 0 0 12px rgba(255, 218, 71, 0), 0 7px 0 var(--gold-rim); }
 }
 
-@keyframes squashSpring {
-  0% { transform: scale(1, 1); }
-  30% { transform: scale(1.22, 0.82); }
-  65% { transform: scale(0.92, 1.12); }
-  100% { transform: scale(1, 1); }
+.tap-pop {
+  animation: popOnce 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes popOnce {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+  100% { transform: scale(1); }
 }
 
 /* ==========================================================================
-   3D Tactile Toy Buttons
+   3D Tactile Toy Buttons & Language Switcher
    ========================================================================== */
 .toy-btn {
   position: relative;
@@ -135,124 +129,166 @@ img {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.5vmin;
-  border: 5px solid #ffffff;
-  border-radius: 30px;
+  gap: 0.4vmin;
+  border: 4px solid #ffffff;
+  border-radius: 26px;
   cursor: pointer;
   font-family: inherit;
-  font-weight: 900;
+  font-weight: 700;
   color: #ffffff;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.24);
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms ease;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.22);
+  transition: transform 130ms ease, box-shadow 130ms ease;
   outline: none;
 }
 
 .toy-btn::before {
   content: "";
   position: absolute;
-  top: 6px;
-  left: 12%;
-  right: 12%;
-  height: 28%;
+  top: 5px; left: 12%; right: 12%; height: 26%;
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
   pointer-events: none;
 }
 
-.toy-btn:hover { transform: translateY(-3px) scale(1.02); }
-.toy-btn:active { transform: translateY(5px) scale(0.96); }
+.toy-btn:hover { transform: translateY(-2px); }
+.toy-btn:active { transform: translateY(4px) scale(0.97); }
 
-.toy-green {
-  background: linear-gradient(180deg, var(--green-top), var(--green-bot));
-  box-shadow: 0 8px 0 var(--green-rim), 0 14px 24px rgba(25, 110, 37, 0.28);
-}
-.toy-green:active { box-shadow: 0 3px 0 var(--green-rim); }
+.toy-green { background: linear-gradient(180deg, var(--green-top), var(--green-bot)); box-shadow: 0 7px 0 var(--green-rim), 0 10px 18px rgba(25,110,37,0.24); }
+.toy-gold  { background: linear-gradient(180deg, var(--gold-top), var(--gold-bot));   box-shadow: 0 7px 0 var(--gold-rim), 0 10px 18px rgba(184,110,0,0.24); }
+.toy-coral { background: linear-gradient(180deg, var(--coral-top), var(--coral-bot)); box-shadow: 0 7px 0 var(--coral-rim), 0 10px 18px rgba(173,36,64,0.24); }
+.toy-blue  { background: linear-gradient(180deg, var(--blue-top), var(--blue-bot));   box-shadow: 0 7px 0 var(--blue-rim), 0 10px 18px rgba(17,100,163,0.24); }
+.toy-rainbow { background: linear-gradient(135deg, #ff7096 0%, #ffb703 48%, #2ec4b6 100%); box-shadow: 0 7px 0 #14746f, 0 10px 20px rgba(20,116,111,0.28); }
 
-.toy-gold {
-  background: linear-gradient(180deg, var(--gold-top), var(--gold-bot));
-  box-shadow: 0 8px 0 var(--gold-rim), 0 14px 24px rgba(184, 110, 0, 0.28);
-}
-.toy-gold:active { box-shadow: 0 3px 0 var(--gold-rim); }
-
-.toy-coral {
-  background: linear-gradient(180deg, var(--coral-top), var(--coral-bot));
-  box-shadow: 0 8px 0 var(--coral-rim), 0 14px 24px rgba(173, 36, 64, 0.28);
-}
-.toy-coral:active { box-shadow: 0 3px 0 var(--coral-rim); }
-
-.toy-blue {
-  background: linear-gradient(180deg, var(--blue-top), var(--blue-bot));
-  box-shadow: 0 8px 0 var(--blue-rim), 0 14px 24px rgba(17, 100, 163, 0.28);
-}
-.toy-blue:active { box-shadow: 0 3px 0 var(--blue-rim); }
-
-.toy-rainbow {
-  background: linear-gradient(135deg, #ff7096 0%, #ffb703 48%, #2ec4b6 100%);
-  box-shadow: 0 8px 0 #14746f, 0 14px 26px rgba(20, 116, 111, 0.32);
-}
-.toy-rainbow:active { box-shadow: 0 3px 0 #14746f; }
-
-/* Round Corner Toy Buttons */
 .round-toy {
-  width: clamp(52px, 7.2vmin, 68px);
-  height: clamp(52px, 7.2vmin, 68px);
+  width: clamp(46px, 6.4vmin, 62px);
+  height: clamp(46px, 6.4vmin, 62px);
   border-radius: 50%;
   border: 4px solid #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: clamp(1.4rem, 3.2vmin, 2rem);
+  font-size: clamp(1.25rem, 2.8vmin, 1.8rem);
   background: linear-gradient(180deg, var(--gold-top), var(--gold-bot));
-  box-shadow: 0 6px 0 var(--gold-rim), 0 10px 18px rgba(0, 0, 0, 0.16);
-  transition: transform 140ms ease;
+  box-shadow: 0 5px 0 var(--gold-rim), 0 8px 14px rgba(0, 0, 0, 0.14);
   color: #ffffff;
   font-family: inherit;
-  font-weight: 900;
+  flex-shrink: 0;
 }
-
-.round-toy:active {
-  transform: translateY(4px) scale(0.94);
-  box-shadow: 0 2px 0 var(--gold-rim);
-}
-
-.round-toy.green {
-  background: linear-gradient(180deg, var(--green-top), var(--green-bot));
-  box-shadow: 0 6px 0 var(--green-rim), 0 10px 18px rgba(0, 0, 0, 0.16);
-}
-.round-toy.blue {
-  background: linear-gradient(180deg, var(--blue-top), var(--blue-bot));
-  box-shadow: 0 6px 0 var(--blue-rim), 0 10px 18px rgba(0, 0, 0, 0.16);
-}
-.round-toy.coral {
-  background: linear-gradient(180deg, var(--coral-top), var(--coral-bot));
-  box-shadow: 0 6px 0 var(--coral-rim), 0 10px 18px rgba(0, 0, 0, 0.16);
-}
+.round-toy:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--gold-rim); }
+.round-toy.green { background: linear-gradient(180deg, var(--green-top), var(--green-bot)); box-shadow: 0 5px 0 var(--green-rim); }
+.round-toy.blue  { background: linear-gradient(180deg, var(--blue-top), var(--blue-bot));   box-shadow: 0 5px 0 var(--blue-rim); }
+.round-toy.coral { background: linear-gradient(180deg, var(--coral-top), var(--coral-bot)); box-shadow: 0 5px 0 var(--coral-rim); }
 .round-toy.subtle {
-  width: clamp(42px, 5.4vmin, 50px);
-  height: clamp(42px, 5.4vmin, 50px);
-  background: rgba(255, 255, 255, 0.65);
-  border-color: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
-  color: #5c5243;
-  font-size: 1.15rem;
+  width: clamp(38px, 4.8vmin, 46px);
+  height: clamp(38px, 4.8vmin, 46px);
+  background: rgba(255, 255, 255, 0.72);
+  color: #594f42;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  font-size: 1.05rem;
 }
-.round-toy.muted {
-  filter: grayscale(0.85) opacity(0.75);
+.round-toy.muted { filter: grayscale(0.85) opacity(0.7); }
+
+/* Language Segmented Pill (中文 / EN / 双语) */
+.lang-pill {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.9);
+  border: 3px solid #ffffff;
+  border-radius: 999px;
+  padding: 3px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  gap: 2px;
+}
+
+.lang-opt {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: clamp(0.8rem, 1.7vmin, 1rem);
+  padding: 0.35vmin 1.1vmin;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+
+.lang-opt.active {
+  background: #1e96eb;
+  color: #ffffff;
 }
 
 /* ==========================================================================
-   HOME SCREEN — Living Storybook Meadow
+   UNIVERSAL STORYTELLER & TEACHER EXPLANATION BAR (Tap-to-Read!)
+   ========================================================================== */
+.storyteller-card {
+  position: relative;
+  z-index: 20;
+  background: rgba(255, 253, 246, 0.96);
+  border: 4px solid #ffffff;
+  border-radius: 24px;
+  padding: 0.8vmin 1.8vmin;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 1.4vmin;
+}
+
+.speak-btn {
+  width: clamp(50px, 7vmin, 66px);
+  height: clamp(50px, 7vmin, 66px);
+  border-radius: 20px;
+  border: 3px solid #ffffff;
+  background: linear-gradient(180deg, #ff859d, #f04868);
+  box-shadow: 0 5px 0 #ad2440;
+  font-size: clamp(1.4rem, 3.2vmin, 2rem);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.speak-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #ad2440; }
+
+.storyteller-copy {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.st-main-zh {
+  margin: 0;
+  font-size: clamp(1.08rem, 2.5vmin, 1.58rem);
+  line-height: 1.28;
+  color: #2b2118;
+  font-weight: 700;
+}
+
+.st-main-en {
+  margin: 2px 0 0;
+  font-size: clamp(0.9rem, 2vmin, 1.22rem);
+  line-height: 1.25;
+  color: #1b6ca8;
+  font-weight: 600;
+}
+
+.st-teacher-tip {
+  margin: 3px 0 0;
+  font-size: clamp(0.78rem, 1.6vmin, 0.96rem);
+  color: #7c6d58;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+
+/* ==========================================================================
+   HOME SCREEN — Peaceful Drifting Sky + Gospel Interactive Hero
    ========================================================================== */
 #screen-home {
-  background: linear-gradient(180deg, #5cc3ff 0%, #abe3ff 48%, #e9f9c9 72%, #5ec956 100%);
+  background: linear-gradient(180deg, #5cc3ff 0%, #aee4ff 48%, #e9f9c9 72%, #5ec956 100%);
   justify-content: space-between;
 }
 
 .sky-world {
   position: absolute;
   inset: 0;
-  pointer-events: auto;
   z-index: 1;
   overflow: hidden;
 }
@@ -262,106 +298,96 @@ img {
   background: none;
   border: none;
   cursor: pointer;
-  padding: 10px;
-  animation: floatSlow 4.2s infinite ease-in-out;
+  padding: 8px;
 }
 
-.sky-prop.p-sun { top: 5%; left: 9%; font-size: clamp(3.6rem, 9.5vmin, 6.4rem); }
-.sky-prop.p-rainbow { top: 4%; right: 20%; font-size: clamp(3.6rem, 9.5vmin, 6.2rem); animation-delay: -1.2s; }
-.sky-prop.p-cloud1 { top: 11%; right: 8%; font-size: clamp(3rem, 7.5vmin, 5rem); animation-delay: -2.1s; }
-.sky-prop.p-cloud2 { top: 20%; left: 3%; font-size: clamp(2.6rem, 6.5vmin, 4.2rem); animation-delay: -0.7s; }
-.sky-prop.p-butterfly { top: 31%; right: 11%; font-size: clamp(2.4rem, 5.8vmin, 3.8rem); animation-delay: -1.6s; }
-.sky-prop.p-dove { top: 27%; left: 16%; font-size: clamp(2.4rem, 5.8vmin, 3.8rem); animation-delay: -2.9s; }
+/* Calm positions & ultra-slow horizontal drifting (NO shaking!) */
+.sky-prop.p-sun     { top: 6%; left: 8%; font-size: clamp(3.4rem, 8.8vmin, 5.8rem); }
+.sky-prop.p-rainbow { top: 5%; right: 19%; font-size: clamp(3.4rem, 8.8vmin, 5.8rem); }
+.sky-prop.p-cloud1  { top: 11%; right: 9%; font-size: clamp(2.8rem, 7vmin, 4.6rem); animation: roamLeft 42s ease-in-out infinite alternate; }
+.sky-prop.p-cloud2  { top: 20%; left: 4%; font-size: clamp(2.4rem, 6vmin, 3.9rem); animation: roamRight 48s ease-in-out infinite alternate; }
+.sky-prop.p-dove    { top: 26%; left: 15%; font-size: clamp(2.3rem, 5.4vmin, 3.5rem); animation: roamRight 36s ease-in-out infinite alternate; }
+.sky-prop.p-butterfly { top: 29%; right: 11%; font-size: clamp(2.2rem, 5.2vmin, 3.4rem); animation: roamLeft 32s ease-in-out infinite alternate; }
 
 .hills-svg {
   position: absolute;
   left: 0; right: 0; bottom: 0;
-  height: 45vh;
+  height: 44vh;
   z-index: 1;
   pointer-events: none;
 }
 
 .top-bar {
   position: relative;
-  z-index: 15;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .star-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.8vmin;
-  background: rgba(255, 255, 255, 0.86);
-  border: 4px solid #ffffff;
+  gap: 0.6vmin;
+  background: rgba(255, 255, 255, 0.88);
+  border: 3px solid #ffffff;
   border-radius: 999px;
-  padding: 0.5vmin 1.6vmin;
-  box-shadow: 0 6px 16px rgba(20, 95, 150, 0.16);
+  padding: 0.4vmin 1.3vmin;
+  box-shadow: 0 5px 14px rgba(20, 95, 150, 0.14);
 }
 
 .star-slot {
-  background: none;
-  border: none;
-  padding: 2px;
-  cursor: pointer;
-  font-size: clamp(1.7rem, 4.2vmin, 2.7rem);
+  background: none; border: none; padding: 2px; cursor: pointer;
+  font-size: clamp(1.5rem, 3.6vmin, 2.3rem);
   filter: grayscale(1) opacity(0.3);
-  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 220ms ease;
+  transition: transform 200ms ease, filter 200ms ease;
 }
-
-.star-slot.lit {
-  filter: none;
-  transform: scale(1.12);
-}
+.star-slot.lit { filter: none; transform: scale(1.1); }
 
 .top-controls {
   display: flex;
   align-items: center;
-  gap: 1.1vmin;
+  gap: 0.9vmin;
 }
 
-/* Home Center Hero */
+/* Home Center: Steady Hero Frame + Church Gospel Touch Hotspots */
 .home-stage-center {
   position: relative;
-  z-index: 10;
+  z-index: 12;
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.2vmin;
-  pointer-events: none;
+  gap: 1vmin;
 }
 
 .ribbon-title {
-  pointer-events: auto;
   margin: 0;
-  font-size: clamp(1.75rem, 5vmin, 3.4rem);
+  font-size: clamp(1.6rem, 4.4vmin, 3rem);
   color: #ffffff;
-  padding: 0.7vmin 3.4vmin;
+  padding: 0.55vmin 3vmin;
   border-radius: 999px;
-  border: 5px solid #ffffff;
+  border: 4px solid #ffffff;
   background: linear-gradient(180deg, #ff785a 0%, #e83e48 100%);
-  box-shadow: 0 7px 0 #ab2029, 0 14px 26px rgba(171, 32, 41, 0.28);
-  text-shadow: 0 3px 0 rgba(120, 15, 20, 0.35);
-  letter-spacing: 0.03em;
+  box-shadow: 0 6px 0 #ab2029, 0 10px 20px rgba(171, 32, 41, 0.25);
+  text-shadow: 0 2px 0 rgba(120, 15, 20, 0.35);
+  text-align: center;
 }
 
+/* Steady Storybook Frame (NO shaking/breathing!) */
 .storybook-frame {
-  pointer-events: auto;
   position: relative;
-  height: clamp(150px, 37vh, 355px);
+  height: clamp(145px, 34vh, 320px);
   aspect-ratio: 16 / 9;
   max-width: 84vw;
-  border-radius: 34px;
-  border: 7px solid #ffffff;
-  box-shadow: 0 16px 34px rgba(24, 108, 42, 0.28);
+  border-radius: 30px;
+  border: 6px solid #ffffff;
+  box-shadow: 0 14px 28px rgba(24, 108, 42, 0.24);
   overflow: hidden;
-  cursor: pointer;
-  animation: breathe 5s infinite ease-in-out;
+  background: #e8f7e4;
 }
 
 .storybook-frame img.frame-bg {
@@ -371,20 +397,44 @@ img {
   display: block;
 }
 
-.frame-hint {
+/* Meaningful Gospel Hotspots on the Hero Illustration */
+.gospel-spot {
   position: absolute;
-  right: 12px;
-  bottom: 10px;
+  transform: translate(-50%, -50%);
   background: rgba(255, 255, 255, 0.92);
-  color: #1f7a2e;
-  font-size: clamp(0.85rem, 1.9vmin, 1.1rem);
-  font-weight: 900;
-  padding: 0.35vmin 1.3vmin;
+  border: 3px solid #ffd43b;
   border-radius: 999px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
-  display: flex;
+  padding: 0.35vmin 1.1vmin;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: clamp(0.78rem, 1.7vmin, 1.02rem);
+  color: #2b2118;
+  cursor: pointer;
+  display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  transition: transform 150ms ease, background 150ms ease;
+}
+.gospel-spot:hover { transform: translate(-50%, -50%) scale(1.08); background: #fff9db; }
+.gospel-spot:active { transform: translate(-50%, -50%) scale(0.95); }
+
+/* Gospel Blessing Toast inside Home */
+.gospel-toast {
+  background: rgba(255, 253, 244, 0.96);
+  border: 3px solid #ffd43b;
+  border-radius: 999px;
+  padding: 0.45vmin 2vmin;
+  font-size: clamp(0.92rem, 2.1vmin, 1.28rem);
+  font-weight: 700;
+  color: #9c4200;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  max-width: 92vw;
+  text-align: center;
 }
 
 /* Home 4 Toy Islands */
@@ -393,14 +443,14 @@ img {
   z-index: 15;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(10px, 2vmin, 24px);
+  gap: clamp(8px, 1.8vmin, 20px);
   width: min(1100px, 100%);
   margin: 0 auto;
 }
 
 .island-card {
-  min-height: clamp(98px, 17.5vh, 154px);
-  padding: 1.1vmin 1vmin;
+  min-height: clamp(86px, 15.5vh, 138px);
+  padding: 0.9vmin;
 }
 
 .island-icons {
@@ -408,23 +458,14 @@ img {
   align-items: center;
   justify-content: center;
   gap: 0.5vmin;
-  font-size: clamp(2.3rem, 6vmin, 3.8rem);
+  font-size: clamp(2rem, 5.2vmin, 3.3rem);
   height: 1.15em;
 }
-
-.island-icons .svg-wrap {
-  width: 1.1em;
-  height: 1.1em;
-  display: inline-block;
-}
-
-.island-text {
-  font-size: clamp(1.1rem, 2.6vmin, 1.7rem);
-  line-height: 1.15;
-}
+.island-icons .svg-wrap { width: 1.1em; height: 1.1em; display: inline-block; }
+.island-text { font-size: clamp(1rem, 2.3vmin, 1.5rem); line-height: 1.15; text-align: center; }
 
 /* ==========================================================================
-   SCENE SHELL (Stories & Games)
+   MULTI-SCENE INTERACTIVE STORY VIEWER (Day 1, Day 2, Day 3 -> 3 Scenes Each!)
    ========================================================================== */
 .scene-top {
   position: relative;
@@ -432,23 +473,38 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.8rem;
-  margin-bottom: 1.1vmin;
+  gap: 0.6rem;
 }
 
-.scene-badge {
-  background: rgba(255, 255, 255, 0.94);
-  border: 4px solid #ffffff;
+.scene-tabs {
+  display: inline-flex;
+  gap: 0.7vmin;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 4px;
   border-radius: 999px;
-  padding: 0.55vmin 2.4vmin;
-  font-size: clamp(1.1rem, 2.9vmin, 1.9rem);
-  font-weight: 900;
-  color: var(--ink-dark);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  border: 3px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.scene-tab-btn {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: clamp(0.85rem, 1.9vmin, 1.15rem);
+  padding: 0.45vmin 1.5vmin;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--ink-soft);
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  text-align: center;
+  gap: 0.35rem;
+}
+
+.scene-tab-btn.active {
+  background: linear-gradient(180deg, #ffda47, #f59f00);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .stage-box {
@@ -456,942 +512,479 @@ img {
   z-index: 10;
   flex: 1;
   min-height: 0;
-  border-radius: 34px;
-  border: 6px solid #ffffff;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.15);
-  overflow: hidden;
-  background: #e8f7ff;
-}
-
-/* ==========================================================================
-   DAY 1: WONDERFUL CREATION & THE CANYON
-   ========================================================================== */
-#d1-stage {
-  background: linear-gradient(180deg, #162352 0%, #283f85 62%, #1d3830 100%);
-  transition: background 750ms ease;
-}
-
-#d1-stage.lit-sky {
-  background: linear-gradient(180deg, #5cc3ff 0%, #bceaff 58%, #80e371 100%);
-}
-
-#d1-stage.rift-sky {
-  background: linear-gradient(180deg, #7496b8 0%, #bfd2e3 58%, #5aa154 100%);
-}
-
-.d1-night-stars {
-  position: absolute;
-  inset: 5% 8% 50% 8%;
-  display: flex;
-  justify-content: space-around;
-  align-items: flex-start;
-  font-size: clamp(2rem, 4.8vmin, 3.2rem);
-  transition: opacity 500ms ease;
-  pointer-events: none;
-}
-
-.d1-hills-wrap {
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 45%;
-  display: flex;
-  transition: gap 700ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.d1-hill-half {
-  flex: 1;
-  background: linear-gradient(180deg, #67db5a 0%, #319e39 100%);
-  border-top: 7px solid #aef5a4;
-  border-radius: 40px 40px 0 0;
-  opacity: 0.22;
-  transition: opacity 500ms ease;
-}
-
-#d1-stage.has-meadow .d1-hill-half { opacity: 1; }
-#d1-stage.rift-sky .d1-hills-wrap { gap: 25%; }
-
-.d1-rift-chasm {
-  position: absolute;
-  bottom: 0;
-  left: 36%;
-  right: 36%;
-  height: 45%;
-  background: linear-gradient(180deg, #374766 0%, #1b2436 100%);
-  opacity: 0;
-  transition: opacity 500ms ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffe066;
-  font-size: clamp(2.6rem, 7vmin, 4.6rem);
-  font-weight: 900;
-}
-
-#d1-stage.rift-sky .d1-rift-chasm { opacity: 1; }
-
-.d1-prop {
-  position: absolute;
-  background: none;
-  border: none;
-  padding: 6px;
-  cursor: pointer;
-  opacity: 0;
-  transform: scale(0.25);
-  pointer-events: none;
-  transition: transform 440ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 300ms ease;
-}
-
-.d1-prop.visible {
-  opacity: 1;
-  transform: scale(1);
-  pointer-events: auto;
-}
-
-.d1-sun { top: 6%; left: 8%; font-size: clamp(4.6rem, 13vmin, 8rem); }
-.d1-birds { top: 11%; left: 32%; font-size: clamp(2.8rem, 7.2vmin, 4.6rem); display: flex; gap: 1.2vmin; }
-.d1-crown { top: 7%; right: 9%; font-size: clamp(4rem, 11vmin, 6.8rem); filter: drop-shadow(0 0 26px #fff08a); }
-.d1-flowers { bottom: 8%; left: 6%; font-size: clamp(2.8rem, 7.5vmin, 4.6rem); display: flex; gap: 1vmin; }
-.d1-lambs { bottom: 16%; right: 9%; width: clamp(120px, 24vmin, 195px); height: clamp(105px, 21vmin, 175px); }
-.d1-kids { bottom: 15%; left: 14%; width: clamp(145px, 28vmin, 230px); height: clamp(115px, 22vmin, 185px); }
-
-.center-orb-btn {
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  transform: translate(-50%, -50%);
-  z-index: 20;
-  width: clamp(138px, 25vmin, 210px);
-  height: clamp(138px, 25vmin, 210px);
-  border-radius: 50%;
-  animation: pulseGlow 1.5s infinite ease-in-out;
-}
-
-.orb-icon { font-size: clamp(3.2rem, 8.5vmin, 5.2rem); }
-.orb-label { font-size: clamp(1.05rem, 2.4vmin, 1.5rem); }
-
-/* ==========================================================================
-   DAY 2: JESUS IS THE BRIDGE (Real Drag & Snap + Tap!)
-   ========================================================================== */
-#d2-stage {
-  background: linear-gradient(180deg, #6bcbff 0%, #c7eeff 56%, #fff5d6 100%);
-}
-
-.d2-cliff {
-  position: absolute;
-  bottom: 0;
-  width: 30%;
-  height: 46%;
-  background: linear-gradient(180deg, #64d656 0%, #2f9937 100%);
-  border-top: 7px solid #adf5a2;
-}
-.d2-cliff.left { left: 0; border-radius: 0 38px 0 0; }
-.d2-cliff.right { right: 0; border-radius: 38px 0 0 0; }
-
-.d2-chasm {
-  position: absolute;
-  bottom: 0; left: 30%; right: 30%; height: 35%;
-  background: linear-gradient(180deg, #526e94 0%, #273852 100%);
-}
-
-.d2-bridge-zone {
-  position: absolute;
-  bottom: 32%;
-  left: 25%;
-  right: 25%;
-  height: 25%;
-  border: 4px dashed rgba(255, 255, 255, 0.9);
   border-radius: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 320ms ease, border-color 320ms ease;
+  border: 5px solid #ffffff;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  background: #e6f6ff;
 }
 
-.d2-bridge-zone.glow {
-  border-style: solid;
-  border-color: #fff3a1;
-  background: radial-gradient(circle, rgba(255, 232, 117, 0.65) 0%, rgba(255, 232, 117, 0) 76%);
-}
-
-.placed-beam-h, .placed-beam-v {
-  position: absolute;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #ffe066 0%, #e08700 100%);
-  border: 4px solid #ffffff;
-  box-shadow: 0 8px 22px rgba(224, 135, 0, 0.5);
-  opacity: 0;
-  transform: scale(0.5);
-  transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 240ms ease;
-}
-.placed-beam-h { width: 94%; height: 34%; }
-.placed-beam-v { width: 14%; height: 148%; left: 56%; }
-.placed-beam-h.on, .placed-beam-v.on { opacity: 1; transform: scale(1); }
-
-.d2-child-actor {
-  position: absolute;
-  bottom: 44%;
-  left: 10%;
-  width: clamp(86px, 16vmin, 136px);
-  height: clamp(112px, 21vmin, 176px);
-  z-index: 14;
-  transition: left 380ms cubic-bezier(0.34, 1.56, 0.64, 1), bottom 380ms ease;
-}
-
-.d2-jesus-actor {
-  position: absolute;
-  bottom: 43%;
-  right: 5%;
-  width: clamp(120px, 23vmin, 195px);
-  height: clamp(126px, 24vmin, 205px);
-  z-index: 13;
-  animation: breathe 4s infinite ease-in-out;
-}
-
-.d2-beam-tray {
-  position: absolute;
-  bottom: 3.5%;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 22;
-  display: flex;
-  gap: 3vmin;
-}
-
-.draggable-beam {
-  min-width: clamp(150px, 25vmin, 220px);
-  min-height: clamp(78px, 13vmin, 106px);
-  flex-direction: row;
-  gap: 0.6rem;
-  font-size: clamp(1.15rem, 2.7vmin, 1.65rem);
-  padding: 1vmin 2.2vmin;
-  touch-action: none;
-}
-
-.d2-step-btn {
-  position: absolute;
-  top: 10%;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 22;
-  flex-direction: row;
-  gap: 0.7rem;
-  padding: 1.4vmin 3.8vmin;
-  font-size: clamp(1.25rem, 3.2vmin, 2rem);
-  display: none;
-}
-.d2-step-btn.show {
-  display: inline-flex;
-  animation: pulseGlow 1.3s infinite ease-in-out;
-}
-
-.d2-step-btn .fp-svg {
-  width: 1.5em;
-  height: 1.5em;
-}
-
-/* ==========================================================================
-   DAY 3: RUB CLOUD HEART & CHRISTMAS TREE + 4-SONG MUSIC BOX
-   ========================================================================== */
-#d3-stage {
-  background: linear-gradient(180deg, #ffe3ed 0%, #fff6df 58%, #9be890 100%);
-}
-
-.d3-substage {
+/* Interactive Story Stage Canvas */
+.story-canvas {
+  position: relative;
   width: 100%;
   height: 100%;
-  display: none;
-  align-items: center;
-  justify-content: center;
-}
-.d3-substage.active { display: flex; }
-
-.scratch-card-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2vmin;
-}
-
-.scratch-box {
-  position: relative;
-  width: clamp(230px, 46vmin, 380px);
-  height: clamp(230px, 46vmin, 380px);
-  border-radius: 40px;
-  background: radial-gradient(circle, #fff5f7 0%, #ffcAD6 100%);
-  border: 7px solid #ffffff;
-  box-shadow: 0 16px 32px rgba(224, 62, 92, 0.28);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
+  transition: background 600ms ease;
 }
 
-.big-3d-heart {
-  font-size: clamp(8rem, 26vmin, 14.5rem);
-  animation: breathe 2.4s infinite ease-in-out;
-}
-
-#d3-canvas {
+.story-bg-art {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  cursor: pointer;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 700ms ease;
+  pointer-events: none;
 }
 
-/* Phase 2: Christmas Tree + Ornament Tray + Song Selector */
+.story-actor {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  z-index: 12;
+  transition: left 420ms cubic-bezier(0.34, 1.56, 0.64, 1), top 420ms ease, transform 320ms ease, opacity 320ms ease;
+}
+
+.story-cta-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+  z-index: 22;
+  flex-direction: row;
+  gap: 0.7rem;
+  padding: 1.3vmin 3.4vmin;
+  font-size: clamp(1.15rem, 2.8vmin, 1.75rem);
+  animation: gentleGlow 1.6s infinite ease-in-out;
+  white-space: nowrap;
+}
+.story-cta-btn:hover { transform: translateX(-50%) translateY(-2px); }
+.story-cta-btn:active { transform: translateX(-50%) translateY(3px); }
+
+/* Christmas Tree Dedicated Non-Overlapping Hook System! */
 .xmas-grid {
   width: 100%;
   height: 100%;
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: 1.1fr 1fr;
   align-items: center;
-  padding: 2vmin 3.5vmin;
+  padding: 1.5vmin 3vmin;
   gap: 2vmin;
+  background: linear-gradient(180deg, #fff0f5 0%, #fff8e6 60%, #b5f0ab 100%);
 }
 
-.xmas-tree-zone {
+.tree-canvas-box {
   position: relative;
+  height: min(58vh, 410px);
+  aspect-ratio: 320 / 380;
+  margin: 0 auto;
+}
+
+.tree-canvas-box svg.xmas-tree-svg {
+  width: 100%;
   height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  filter: drop-shadow(0 12px 18px rgba(20, 110, 48, 0.24));
 }
 
-.xmas-tree-svg {
-  height: min(72vh, 490px);
-  width: auto;
-  filter: drop-shadow(0 14px 22px rgba(20, 110, 48, 0.28));
-}
-
-.tree-orn-placed {
+.tree-hook {
   position: absolute;
-  width: clamp(42px, 7.2vmin, 64px);
-  height: clamp(42px, 7.2vmin, 64px);
+  width: clamp(38px, 6.4vmin, 56px);
+  height: clamp(38px, 6.4vmin, 56px);
   transform: translate(-50%, -50%);
-  font-size: clamp(2.2rem, 5.8vmin, 3.5rem);
+  border-radius: 50%;
+  border: 2.5px dashed rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.22);
   display: flex;
   align-items: center;
   justify-content: center;
-  pointer-events: none;
-  animation: squashSpring 360ms ease forwards;
+  font-size: clamp(1.9rem, 4.8vmin, 2.9rem);
+  cursor: pointer;
+  z-index: 15;
+  padding: 0;
+  transition: transform 200ms ease, background 200ms ease;
 }
 
-.tree-orn-placed.dancing {
-  animation: danceBeat 480ms infinite alternate ease-in-out;
+.tree-hook.top-star-hook {
+  width: clamp(48px, 8vmin, 68px);
+  height: clamp(48px, 8vmin, 68px);
+  font-size: clamp(2.4rem, 6vmin, 3.5rem);
+  border-color: #ffe066;
+  background: rgba(255, 224, 102, 0.28);
 }
 
-@keyframes danceBeat {
-  from { transform: translate(-50%, -50%) scale(1) rotate(-6deg); filter: brightness(1); }
-  to { transform: translate(-50%, -50%) scale(1.18) rotate(6deg); filter: brightness(1.3) drop-shadow(0 0 12px #ffe066); }
+.tree-hook.occupied {
+  border: none;
+  background: transparent;
+}
+
+.tree-hook.dancing {
+  animation: ornDance 480ms infinite alternate ease-in-out;
+}
+
+@keyframes ornDance {
+  from { transform: translate(-50%, -50%) scale(1) rotate(-6deg); }
+  to { transform: translate(-50%, -50%) scale(1.16) rotate(6deg); filter: drop-shadow(0 0 10px #ffe066); }
 }
 
 .xmas-controls {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.8vmin;
+  gap: 1.5vmin;
 }
 
 .orn-tray {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.4vmin;
+  gap: 1.2vmin;
 }
 
 .orn-pick-btn {
-  width: clamp(72px, 12vmin, 104px);
-  height: clamp(72px, 12vmin, 104px);
-  border-radius: 26px;
-  font-size: clamp(2.2rem, 5.2vmin, 3.2rem);
+  width: clamp(66px, 11vmin, 96px);
+  height: clamp(66px, 11vmin, 96px);
+  border-radius: 24px;
+  font-size: clamp(2rem, 4.8vmin, 2.9rem);
 }
 
 .song-box-strip {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1vmin;
+  gap: 0.9vmin;
 }
 
 .song-pill-btn {
-  padding: 1vmin 2vmin;
-  border-radius: 22px;
+  padding: 0.85vmin 1.8vmin;
+  border-radius: 20px;
   flex-direction: row;
-  gap: 0.45rem;
-  font-size: clamp(0.95rem, 2.2vmin, 1.3rem);
+  gap: 0.4rem;
+  font-size: clamp(0.9rem, 2vmin, 1.2rem);
 }
 
 /* ==========================================================================
-   GAME HUB & 5 RICH NON-REPEATING GAMES
+   8-GAME HUB & INDIVIDUAL GAME LAYOUTS
    ========================================================================== */
 #screen-games {
   background: linear-gradient(180deg, #62c8ff 0%, #c2f0ff 56%, #7be06e 100%);
 }
 
-.hub-cards {
+.hub-cards-8 {
   flex: 1;
+  min-height: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-content: center;
-  gap: clamp(12px, 2.4vmin, 26px);
-  width: min(1060px, 96%);
+  gap: clamp(10px, 1.8vmin, 20px);
+  width: min(1140px, 98%);
   margin: 0 auto;
 }
 
 .hub-card {
-  min-height: clamp(118px, 23vh, 195px);
-  padding: 1.5vmin;
+  min-height: clamp(96px, 18.5vh, 158px);
+  padding: 1vmin;
 }
 
-/* Game 1: Tap Falling Blessings */
-#g1-stage {
-  background: linear-gradient(180deg, #5ec4ff 0%, #c6eeff 65%, #76df69 100%);
-}
-
+/* Game 1: Blessing Bubbles */
+#g1-stage { background: linear-gradient(180deg, #5ec4ff 0%, #c6eeff 65%, #76df69 100%); }
 .g1-gem-bar {
-  position: absolute;
-  top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 18;
-  background: rgba(255, 255, 255, 0.9);
-  border: 4px solid #ffffff;
-  border-radius: 999px;
-  padding: 0.6vmin 2vmin;
-  display: flex;
-  align-items: center;
-  gap: 0.7vmin;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 18;
+  background: rgba(255,255,255,0.9); border: 3px solid #fff; border-radius: 999px;
+  padding: 0.5vmin 1.8vmin; display: flex; gap: 0.6vmin;
 }
-
-.g1-gem {
-  width: clamp(20px, 3.4vmin, 30px);
-  height: clamp(20px, 3.4vmin, 30px);
-  border-radius: 50%;
-  background: #e2e8f0;
-  border: 2px solid #cbd5e1;
-  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), background 200ms ease;
-}
-
-.g1-gem.filled {
-  background: radial-gradient(circle at 35% 35%, #fff3a1, #ff5c77);
-  border-color: #ffffff;
-  transform: scale(1.18);
-  box-shadow: 0 0 10px rgba(255, 92, 119, 0.6);
-}
-
+.g1-gem { width: clamp(18px, 3vmin, 26px); height: clamp(18px, 3vmin, 26px); border-radius: 50%; background: #e2e8f0; border: 2px solid #cbd5e1; }
+.g1-gem.filled { background: radial-gradient(circle at 35% 35%, #fff3a1, #ff5c77); border-color: #fff; transform: scale(1.15); }
 .g1-bubble {
-  position: absolute;
-  width: clamp(86px, 14.5vmin, 124px);
-  height: clamp(86px, 14.5vmin, 124px);
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.65));
-  border: 4px solid #ffffff;
-  box-shadow: 0 10px 22px rgba(24, 110, 170, 0.18);
-  font-size: clamp(3rem, 7.5vmin, 4.6rem);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 12;
+  position: absolute; width: clamp(80px, 13.5vmin, 114px); height: clamp(80px, 13.5vmin, 114px);
+  border-radius: 50%; background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.95), rgba(255,255,255,0.65));
+  border: 4px solid #fff; box-shadow: 0 8px 18px rgba(24,110,170,0.18);
+  font-size: clamp(2.8rem, 6.8vmin, 4.2rem); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 12;
 }
 
-/* Game 2: Shadow Matching (4 Fresh Items from 8-Item Pool + Drag & Tap!) */
-.g2-board {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  align-items: center;
-  padding: 2vmin 3vmin;
-  background: linear-gradient(180deg, #fff9e6 0%, #e4f8da 100%);
-}
-
-.g2-strip {
-  display: flex;
-  justify-content: center;
-  gap: clamp(14px, 3.6vmin, 44px);
-  width: 100%;
-}
-
+/* Game 2: Shadow Match */
+.g2-board { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; padding: 1.5vmin 3vmin; background: linear-gradient(180deg, #fff9e6 0%, #e4f8da 100%); }
+.g2-strip { display: flex; justify-content: center; gap: clamp(12px, 3.2vmin, 40px); width: 100%; }
 .g2-slot, .g2-token {
-  width: clamp(98px, 18.5vmin, 158px);
-  height: clamp(98px, 18.5vmin, 158px);
-  border-radius: 30px;
-  border: 5px solid #ffffff;
+  width: clamp(90px, 16.5vmin, 142px); height: clamp(90px, 16.5vmin, 142px);
+  border-radius: 28px; border: 4px solid #fff; display: flex; align-items: center; justify-content: center;
+  padding: 1.2vmin; font-size: clamp(3rem, 7.8vmin, 4.8rem); cursor: pointer;
+}
+.g2-slot { background: #e2e8f0; border-style: dashed; border-color: #94a3b8; }
+.g2-slot .slot-art { width: 78%; height: 78%; display: flex; align-items: center; justify-content: center; filter: brightness(0) opacity(0.28); transition: filter 280ms ease, transform 280ms ease; }
+.g2-slot.matched { background: linear-gradient(180deg, #fff7cc, #ffd43b); border-style: solid; border-color: #fff; }
+.g2-slot.matched .slot-art { filter: none; transform: scale(1.1); }
+.g2-token { background: #fff; box-shadow: 0 7px 0 #cbd5e1, 0 10px 16px rgba(0,0,0,0.1); touch-action: none; }
+.g2-token .token-art { width: 78%; height: 78%; display: flex; align-items: center; justify-content: center; }
+.g2-token.selected { border-color: #ffb800; box-shadow: 0 0 0 5px rgba(255,184,0,0.35), 0 8px 0 #c98200; transform: translateY(-5px); }
+.g2-token.used { opacity: 0.14; pointer-events: none; }
+
+/* Game 3: 6 Unique Interlocking Puzzles */
+.g3-layout { width: 100%; height: 100%; display: flex; flex-direction: column; padding: 1.2vmin 2.2vmin; gap: 1.1vmin; background: linear-gradient(180deg, #fff6df 0%, #e5f7dc 100%); }
+.puzzle-gallery-bar { display: flex; align-items: center; justify-content: space-between; gap: 1vmin; }
+.puzzle-thumbs { display: flex; align-items: center; gap: 0.8vmin; overflow-x: auto; padding: 2px; }
+.p-thumb { width: clamp(60px, 9.5vmin, 90px); aspect-ratio: 16/9; border-radius: 10px; border: 3px solid #fff; overflow: hidden; cursor: pointer; padding: 0; background: #fff; flex-shrink: 0; position: relative; }
+.p-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.p-thumb.active { border-color: #ff5c77; transform: scale(1.08); box-shadow: 0 0 0 3px rgba(255,92,119,0.35); }
+.p-thumb.done::after { content: "⭐"; position: absolute; right: 2px; bottom: 0; font-size: 0.85rem; }
+.piece-mode-toggle { display: flex; gap: 4px; background: rgba(255,255,255,0.88); padding: 3px; border-radius: 999px; border: 3px solid #fff; flex-shrink: 0; }
+.mode-chip { border: none; background: transparent; font-family: inherit; font-weight: 700; font-size: clamp(0.8rem, 1.7vmin, 1.02rem); padding: 0.35vmin 1.1vmin; border-radius: 999px; cursor: pointer; color: var(--ink-soft); }
+.mode-chip.active { background: #279e38; color: #fff; }
+.puzzle-workarea { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.28fr 1fr; align-items: center; gap: 2vmin; }
+.jigsaw-frame { position: relative; width: min(50vw, 510px); aspect-ratio: 16/9; background: #fdf6e9; border: 7px solid #d9a066; border-radius: 20px; margin: 0 auto; }
+.jigsaw-svg-board { width: 100%; height: 100%; display: block; border-radius: 13px; }
+.jigsaw-tray { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2vmin; justify-items: center; align-items: center; }
+.jigsaw-tray.six-mode { grid-template-columns: repeat(3, 1fr); }
+.jigsaw-piece-btn { width: clamp(96px, 14.5vw, 160px); aspect-ratio: 1.25/1; background: none; border: none; padding: 0; cursor: grab; touch-action: none; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.22)); }
+.jigsaw-tray.six-mode .jigsaw-piece-btn { width: clamp(80px, 11vw, 128px); }
+.jigsaw-piece-btn.placed { opacity: 0.12; pointer-events: none; }
+.drag-ghost { position: fixed; pointer-events: none; z-index: 850; transform: translate(-50%, -50%) scale(1.12); filter: drop-shadow(0 16px 22px rgba(0,0,0,0.3)); }
+
+/* Game 4: Memory Flip */
+.g4-board { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 1.5vmin; background: linear-gradient(180deg, #dcf4ff 0%, #d6f7c6 100%); }
+.mem-cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2.2vmin, 22px); width: min(660px, 90%); }
+.mem-cards-grid.eight-mode { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(820px, 94%); }
+.mcard { aspect-ratio: 4/3; perspective: 900px; background: none; border: none; padding: 0; cursor: pointer; }
+.mcard-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.mcard.open .mcard-inner, .mcard.done .mcard-inner { transform: rotateY(180deg); }
+.mcard-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 22px; border: 4px solid #fff; display: flex; align-items: center; justify-content: center; padding: 1.4vmin; font-size: clamp(2.6rem, 7vmin, 4.4rem); }
+.mcard-back { background: linear-gradient(180deg, #5cc4ff, #1b85db); box-shadow: 0 7px 0 #105a99; }
+.mcard-front { background: #fff; box-shadow: 0 7px 0 #d5c7b2; transform: rotateY(180deg); }
+.mcard.done .mcard-front { background: linear-gradient(180deg, #fff9db, #ffe066); box-shadow: 0 7px 0 #d99b00; }
+.mcard-art { width: 76%; height: 76%; display: flex; align-items: center; justify-content: center; }
+
+/* Game 5: Good Shepherd Path */
+.g5-meadow { position: relative; width: 100%; height: 100%; background: linear-gradient(180deg, #a7ec99 0%, #57c454 100%); overflow: hidden; touch-action: none; }
+.g5-road-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.g5-waypoint { position: absolute; width: clamp(74px, 12.5vmin, 106px); height: clamp(74px, 12.5vmin, 106px); border-radius: 50%; transform: translate(-50%, -50%); background: rgba(255,255,255,0.92); border: 4px solid #fff; font-size: clamp(2.3rem, 5.8vmin, 3.6rem); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 12; }
+.g5-waypoint.active-next { border-color: #ffd43b; animation: gentleGlow 1.3s infinite ease-in-out; }
+.g5-waypoint.eaten { opacity: 0.2; pointer-events: none; }
+.g5-jesus-goal { position: absolute; left: 87%; top: 35%; transform: translate(-50%, -50%); width: clamp(106px, 19vmin, 165px); height: clamp(112px, 20vmin, 175px); z-index: 13; cursor: pointer; }
+.g5-lamb-actor { position: absolute; transform: translate(-50%, -50%); width: clamp(84px, 15vmin, 130px); height: clamp(78px, 14vmin, 120px); z-index: 20; pointer-events: none; transition: left 260ms ease, top 260ms ease; }
+
+/* Game 6 (NEW): Noah's Ark Animals 2-by-2! */
+.g6-sea {
+  position: relative;
+  width: 100%; height: 100%;
+  background: linear-gradient(180deg, #8ae0ff 0%, #d8f5ff 54%, #38bdf8 55%, #0284c7 100%);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  padding: 2vmin 3.5vmin;
+  gap: 2vmin;
+}
+
+.ark-drop-zone {
+  position: relative;
+  width: min(44vw, 420px);
+  aspect-ratio: 1.15 / 1;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 1.4vmin;
-  font-size: clamp(3.4rem, 8.8vmin, 5.4rem);
-  cursor: pointer;
-  position: relative;
 }
 
-.g2-slot {
-  background: #e2e8f0;
-  border-style: dashed;
-  border-color: #94a3b8;
-}
-
-.g2-slot .slot-art {
-  width: 78%;
-  height: 78%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  filter: brightness(0) opacity(0.28);
-  transition: filter 320ms ease, transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.g2-slot.matched {
-  background: linear-gradient(180deg, #fff7cc, #ffd43b);
-  border-style: solid;
-  border-color: #ffffff;
-  box-shadow: 0 10px 24px rgba(245, 159, 0, 0.35);
-}
-
-.g2-slot.matched .slot-art {
-  filter: none;
-  transform: scale(1.12);
-}
-
-.g2-token {
-  background: #ffffff;
-  box-shadow: 0 8px 0 #cbd5e1, 0 12px 20px rgba(0, 0, 0, 0.12);
-  touch-action: none;
-}
-
-.g2-token .token-art {
-  width: 78%;
-  height: 78%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.g2-token.selected {
-  border-color: #ffb800;
-  box-shadow: 0 0 0 6px rgba(255, 184, 0, 0.36), 0 9px 0 #c98200;
-  transform: translateY(-6px) scale(1.06);
-}
-
-.g2-token.used {
-  opacity: 0.15;
-  pointer-events: none;
-}
-
-/* ==========================================================================
-   GAME 3: 6 UNIQUE INTERLOCKING JIGSAW PUZZLES (Real Jigsaw SVG + Gallery!)
-   ========================================================================== */
-.g3-layout {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  padding: 1.4vmin 2.4vmin;
-  gap: 1.4vmin;
-  background: linear-gradient(180deg, #fff6df 0%, #e5f7dc 100%);
-}
-
-/* 6-Painting Non-Repeating Visual Selector Bar */
-.puzzle-gallery-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.2vmin;
-}
-
-.puzzle-thumbs {
-  display: flex;
-  align-items: center;
-  gap: 1vmin;
-  overflow-x: auto;
-  padding: 2px 4px;
-}
-
-.p-thumb {
-  position: relative;
-  width: clamp(66px, 10.5vmin, 98px);
-  aspect-ratio: 16 / 9;
-  border-radius: 12px;
-  border: 4px solid #ffffff;
-  overflow: hidden;
-  cursor: pointer;
-  padding: 0;
-  background: #fff;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
-  transition: transform 160ms ease, border-color 160ms ease;
-  flex-shrink: 0;
-}
-
-.p-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.p-thumb.active {
-  border-color: #ff5c77;
-  transform: scale(1.1);
-  box-shadow: 0 0 0 4px rgba(255, 92, 119, 0.35);
-}
-
-.p-thumb.done::after {
-  content: "⭐";
+.ark-boarded-row {
   position: absolute;
-  right: 2px;
-  bottom: 0px;
-  font-size: 0.9rem;
-}
-
-.piece-mode-toggle {
+  top: 6%;
   display: flex;
   gap: 0.6vmin;
-  background: rgba(255, 255, 255, 0.85);
-  padding: 4px;
+  font-size: clamp(1.8rem, 4.2vmin, 2.6rem);
+  background: rgba(255, 255, 255, 0.88);
+  padding: 0.4vmin 1.4vmin;
   border-radius: 999px;
   border: 3px solid #ffffff;
-  flex-shrink: 0;
 }
 
-.mode-chip {
-  border: none;
-  background: transparent;
-  font-family: inherit;
-  font-weight: 900;
-  font-size: clamp(0.85rem, 1.9vmin, 1.1rem);
-  padding: 0.4vmin 1.3vmin;
-  border-radius: 999px;
-  cursor: pointer;
-  color: var(--ink-soft);
-}
-
-.mode-chip.active {
-  background: #279e38;
-  color: #ffffff;
-}
-
-.puzzle-workarea {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  align-items: center;
-  gap: 2.4vmin;
-}
-
-.jigsaw-frame {
-  position: relative;
-  width: min(53vw, 560px);
-  aspect-ratio: 16 / 9;
-  background: #fdf6e9;
-  border: 8px solid #d9a066;
-  border-radius: 22px;
-  box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.15), 0 12px 26px rgba(0, 0, 0, 0.16);
-  margin: 0 auto;
-  overflow: visible;
-}
-
-.jigsaw-svg-board {
-  width: 100%;
-  height: 100%;
-  display: block;
-  border-radius: 14px;
-}
-
-.jigsaw-tray {
+.animal-dock {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.5vmin;
   justify-items: center;
+}
+
+.animal-pair-btn {
+  width: clamp(120px, 20vmin, 185px);
+  height: clamp(86px, 14.5vmin, 128px);
+  border-radius: 26px;
+  background: #ffffff;
+  border: 4px solid #ffffff;
+  box-shadow: 0 7px 0 #cbd5e1, 0 12px 18px rgba(0,0,0,0.14);
+  font-size: clamp(2.3rem, 5.5vmin, 3.4rem);
+  display: flex;
   align-items: center;
-}
-
-.jigsaw-tray.six-mode {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.jigsaw-piece-btn {
-  width: clamp(104px, 16vw, 175px);
-  aspect-ratio: 1.25 / 1;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: grab;
+  justify-content: center;
+  gap: 0.4vmin;
+  cursor: pointer;
   touch-action: none;
-  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.24));
-  transition: transform 150ms ease, opacity 200ms ease;
+}
+.animal-pair-btn.used { opacity: 0.16; pointer-events: none; }
+
+/* Game 7 (NEW): Magic Tap-to-Fill Bible Coloring Book! */
+.g7-studio {
+  width: 100%; height: 100%;
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  align-items: center;
+  padding: 1.5vmin 3vmin;
+  gap: 2vmin;
+  background: linear-gradient(180deg, #fff9eb 0%, #f3e8ff 100%);
 }
 
-.jigsaw-tray.six-mode .jigsaw-piece-btn {
-  width: clamp(86px, 12vw, 138px);
+.coloring-canvas-wrap {
+  width: min(52vw, 520px);
+  aspect-ratio: 500 / 360;
+  background: #ffffff;
+  border: 7px solid #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  margin: 0 auto;
 }
 
-.jigsaw-piece-btn:hover { transform: scale(1.06); }
-.jigsaw-piece-btn.placed { opacity: 0.12; pointer-events: none; }
-
-/* Floating Drag Proxy (for smooth 60fps touch drag across screen!) */
-.drag-ghost {
-  position: fixed;
-  pointer-events: none;
-  z-index: 850;
-  transform: translate(-50%, -50%) scale(1.14);
-  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.32));
-}
-
-/* ==========================================================================
-   GAME 4: GIANT 3D MEMORY CARDS (6 or 8 Cards, 10-Icon Non-Repeating Pool)
-   ========================================================================== */
-.g4-board {
+.coloring-svg {
   width: 100%;
   height: 100%;
+  display: block;
+}
+
+.coloring-svg .colorable {
+  cursor: pointer;
+  transition: fill 180ms ease;
+}
+
+.palette-panel {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 2vmin;
   gap: 1.6vmin;
-  background: linear-gradient(180deg, #dcf4ff 0%, #d6f7c6 100%);
 }
 
-.mem-cards-grid {
+.color-swatches {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 2.5vmin, 26px);
-  width: min(720px, 92%);
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2vmin;
 }
 
-.mem-cards-grid.eight-mode {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: min(860px, 95%);
-}
-
-.mcard {
-  aspect-ratio: 4 / 3;
-  perspective: 900px;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
-
-.mcard-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.mcard.open .mcard-inner,
-.mcard.done .mcard-inner {
-  transform: rotateY(180deg);
-}
-
-.mcard-face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  border-radius: 26px;
-  border: 5px solid #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.6vmin;
-  font-size: clamp(3rem, 8vmin, 5rem);
-}
-
-.mcard-back {
-  background: linear-gradient(180deg, #5cc4ff, #1b85db);
-  box-shadow: 0 8px 0 #105a99, 0 12px 18px rgba(0, 0, 0, 0.14);
-}
-
-.mcard-front {
-  background: #ffffff;
-  box-shadow: 0 8px 0 #d5c7b2, 0 12px 18px rgba(0, 0, 0, 0.14);
-  transform: rotateY(180deg);
-}
-
-.mcard.done .mcard-front {
-  background: linear-gradient(180deg, #fff9db, #ffe066);
-  box-shadow: 0 8px 0 #d99b00;
-}
-
-.mcard-art {
-  width: 76%;
-  height: 76%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* ==========================================================================
-   GAME 5: GOOD SHEPHERD MEADOW PATH (Continuous Finger-Follow + Tap!)
-   ========================================================================== */
-.g5-meadow {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(180deg, #a7ec99 0%, #57c454 100%);
-  overflow: hidden;
-  touch-action: none;
-}
-
-.g5-road-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.g5-waypoint {
-  position: absolute;
-  width: clamp(80px, 13.5vmin, 114px);
-  height: clamp(80px, 13.5vmin, 114px);
+.swatch-btn {
+  width: clamp(52px, 8.8vmin, 76px);
+  height: clamp(52px, 8.8vmin, 76px);
   border-radius: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(255, 255, 255, 0.92);
   border: 5px solid #ffffff;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+
+.swatch-btn.active {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 5px #2b2118, 0 8px 16px rgba(0, 0, 0, 0.24);
+}
+
+/* Game 8 (NEW): 5 Loaves & 2 Fishes Counting Basket! */
+.g8-picnic {
+  width: 100%; height: 100%;
+  background: linear-gradient(180deg, #b8ecff 0%, #a5eb9a 48%, #63cf58 100%);
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  padding: 2vmin 3.5vmin;
+  gap: 2vmin;
+}
+
+.basket-zone {
+  background: rgba(255, 253, 244, 0.92);
+  border: 6px solid #d99b52;
+  border-radius: 34px;
+  padding: 2vmin;
+  text-align: center;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+}
+
+.basket-counter {
+  font-size: clamp(1.3rem, 3vmin, 2rem);
+  font-weight: 900;
+  color: #9c4200;
+  margin-bottom: 1vmin;
+}
+
+.basket-items-inside {
+  min-height: clamp(90px, 16vh, 140px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8vmin;
+  font-size: clamp(2.4rem, 5.8vmin, 3.6rem);
+}
+
+.food-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.4vmin;
+}
+
+.food-item-btn {
+  width: clamp(78px, 13vmin, 112px);
+  height: clamp(78px, 13vmin, 112px);
+  border-radius: 26px;
+  background: #ffffff;
+  border: 4px solid #ffffff;
+  box-shadow: 0 7px 0 #cbd5e1, 0 10px 16px rgba(0, 0, 0, 0.12);
   font-size: clamp(2.6rem, 6.4vmin, 4rem);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 12;
-  transition: transform 220ms ease, opacity 220ms ease;
+  touch-action: none;
 }
-
-.g5-waypoint.active-next {
-  border-color: #ffd43b;
-  animation: pulseGlow 1.2s infinite ease-in-out;
-}
-
-.g5-waypoint.eaten {
-  opacity: 0.22;
-  transform: translate(-50%, -50%) scale(0.75);
-  pointer-events: none;
-}
-
-.g5-jesus-goal {
-  position: absolute;
-  left: 87%;
-  top: 34%;
-  transform: translate(-50%, -50%);
-  width: clamp(118px, 21vmin, 180px);
-  height: clamp(124px, 22vmin, 190px);
-  z-index: 13;
-  cursor: pointer;
-}
-
-.g5-lamb-actor {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  width: clamp(92px, 16.5vmin, 142px);
-  height: clamp(86px, 15.5vmin, 132px);
-  z-index: 20;
-  pointer-events: none;
-  transition: left 260ms cubic-bezier(0.22, 1, 0.36, 1), top 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
+.food-item-btn.used { opacity: 0.15; pointer-events: none; }
 
 /* ==========================================================================
-   MODALS: CELEBRATION, MUSIC JUKEBOX & TEACHER CONSOLE
+   MODALS
    ========================================================================== */
 .modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 600;
+  position: fixed; inset: 0; z-index: 600;
   background: rgba(22, 32, 52, 0.58);
   backdrop-filter: blur(6px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 3.5vmin;
+  display: none; align-items: center; justify-content: center;
+  padding: 3vmin;
 }
-
-.modal-backdrop.open {
-  display: flex;
-  animation: screenIn 200ms ease forwards;
-}
+.modal-backdrop.open { display: flex; animation: fadeInScreen 180ms ease forwards; }
 
 .dialog-box {
   background: var(--cream);
-  border: 7px solid #ffffff;
-  border-radius: 38px;
-  padding: clamp(20px, 4vmin, 40px);
-  max-width: 680px;
-  width: 100%;
+  border: 6px solid #ffffff;
+  border-radius: 34px;
+  padding: clamp(18px, 3.5vmin, 36px);
+  max-width: 680px; width: 100%;
   text-align: center;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.3);
 }
 
-.cel-icons {
-  font-size: clamp(3.4rem, 10vmin, 5.8rem);
-  display: flex;
-  justify-content: center;
-  gap: 1.5vmin;
-  margin-bottom: 1.2vmin;
-}
+.cel-icons { font-size: clamp(3rem, 9vmin, 5.2rem); display: flex; justify-content: center; gap: 1.2vmin; margin-bottom: 1vmin; }
+.cel-headline { font-size: clamp(1.55rem, 4.2vmin, 2.6rem); color: #d9480f; margin: 0 0 0.6vmin; }
+.cel-en { font-size: clamp(1.05rem, 2.5vmin, 1.5rem); color: #1b6ca8; margin: 0 0 0.8vmin; font-weight: 600; }
+.cel-desc { font-size: clamp(0.95rem, 2.2vmin, 1.3rem); color: var(--ink-soft); margin: 0 0 2vmin; }
+.cel-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5vmin; }
+.cel-btns .toy-btn { flex-direction: row; gap: 0.5rem; padding: 1.1vmin 2.8vmin; font-size: clamp(1.05rem, 2.4vmin, 1.45rem); }
 
-.cel-headline {
-  font-size: clamp(1.75rem, 4.8vmin, 3rem);
-  color: #d9480f;
-  margin: 0 0 0.8vmin;
-}
+.jukebox-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4vmin; margin: 1.8vmin 0; }
+.jukebox-song-btn { padding: 1.4vmin; font-size: clamp(1rem, 2.3vmin, 1.38rem); flex-direction: row; gap: 0.5rem; }
+.jukebox-song-btn.playing { outline: 4px solid #ff5c77; }
 
-.cel-desc {
-  font-size: clamp(1rem, 2.4vmin, 1.38rem);
-  color: var(--ink-soft);
-  margin: 0 0 2.4vmin;
-}
-
-.cel-btns {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.8vmin;
-}
-
-.cel-btns .toy-btn {
-  flex-direction: row;
-  gap: 0.6rem;
-  padding: 1.3vmin 3.2vmin;
-  font-size: clamp(1.1rem, 2.6vmin, 1.55rem);
-}
-
-/* Jukebox Song Grid */
-.jukebox-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5vmin;
-  margin: 2vmin 0;
-}
-
-.jukebox-song-btn {
-  padding: 1.6vmin;
-  font-size: clamp(1.05rem, 2.5vmin, 1.45rem);
-  flex-direction: row;
-  gap: 0.6rem;
-}
-
-.jukebox-song-btn.playing {
-  outline: 5px solid #ff5c77;
-  animation: pulseGlow 1.2s infinite ease-in-out;
-}
-
-@media (max-width: 760px) {
-  .island-dock, .hub-cards, .jukebox-grid { grid-template-columns: repeat(2, 1fr); }
-  .xmas-grid, .puzzle-workarea { grid-template-columns: 1fr; }
+@media (max-width: 780px) {
+  .island-dock { grid-template-columns: repeat(2, 1fr); }
+  .hub-cards-8 { grid-template-columns: repeat(2, 1fr); overflow-y: auto; }
+  .xmas-grid, .puzzle-workarea, .g6-sea, .g7-studio, .g8-picnic { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
