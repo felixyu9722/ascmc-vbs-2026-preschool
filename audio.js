@@ -329,6 +329,15 @@ window.VBSAudio = (() => {
       notes.forEach(([f, d, dur]) => celesta(f, d, dur, 0.19));
       harpChord([N.F4, N.A4, N.C5, N.F5], 0.32, 0.8, 0.08);
       harpChord([N.C4, N.E4, N.G4, N.C5, N.E5], 0.64, 1.3, 0.1);
+    },
+
+    // Delicate fairy heart twinkle when child taps any blank area!
+    heartTwinkle() {
+      const pool = [N.C6, N.D6, N.E6, N.G5, N.A5];
+      const n1 = pool[Math.floor(Math.random() * pool.length)];
+      const n2 = pool[Math.floor(Math.random() * pool.length)];
+      celesta(n1, 0, 0.32, 0.075);
+      celesta(n2, 0.07, 0.38, 0.065);
     }
   };
 

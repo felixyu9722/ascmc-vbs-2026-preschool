@@ -2,7 +2,7 @@
 <html lang="zh-Hans">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>亚罗士打卫理公会 · 主日学 — 上帝永不改变的救赎计划</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,9 +31,11 @@
         <button type="button" class="star-slot" id="star-2" data-star="2"><img src="icons/glowstar.png" class="icon-3d" alt="" /></button>
       </div>
 
-      <div class="church-plaque">
-        <img src="icons/church.png" class="icon-3d" alt="" />
-        <span id="church-header-text">亚罗士打卫理公会 · 主日学</span>
+      <div class="church-plaque-track" id="home-plaque-track">
+        <div class="church-plaque" id="home-plaque">
+          <img src="icons/church.png" class="icon-3d" alt="" />
+          <span id="church-header-text">亚罗士打卫理公会 · 主日学</span>
+        </div>
       </div>
 
       <div class="top-controls">
@@ -133,7 +135,9 @@
   <section id="screen-games" class="screen" aria-label="8款快乐游戏屋">
     <div class="scene-top">
       <button type="button" class="round-toy green" data-go="screen-home"><img src="icons/home.png" class="icon-3d" alt="" /></button>
-      <div class="church-plaque"><img src="icons/church.png" class="icon-3d" alt="" /> <span>亚罗士打卫理公会 · 主日学游戏屋</span></div>
+      <div class="church-plaque-track" id="games-plaque-track">
+        <div class="church-plaque" id="games-plaque"><img src="icons/church.png" class="icon-3d" alt="" /> <span>亚罗士打卫理公会 · 主日学游戏屋</span></div>
+      </div>
       <div class="top-controls">
         <div class="lang-pill" role="group">
           <button type="button" class="lang-opt active" data-lang="zh">中文</button>
@@ -420,7 +424,7 @@
   <div class="modal-backdrop" id="bible-box-modal" role="dialog" aria-modal="true">
     <div class="dialog-box" style="max-width:740px;">
       <h2 class="cel-headline" style="color:#b45309;">📖 幼儿圣经金句百宝箱（点卡片即真人女声朗读圣经）</h2>
-      <div id="bible-box-list" style="display:grid; grid-template-columns:repeat(2,1fr); gap:1.2vmin; margin:1.6vmin 0; text-align:left;"></div>
+      <div id="bible-box-list" class="bible-box-grid"></div>
       <button type="button" class="toy-btn toy-blue" id="closeBibleBoxBtn" style="padding:0.9vmin 3vmin; font-size:1.1rem;">关闭百宝箱</button>
     </div>
   </div>

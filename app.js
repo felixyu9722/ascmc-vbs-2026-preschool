@@ -77,7 +77,7 @@
   }
 
   // ==========================================================================
-  // UNCONDITIONAL ULTRA-SLOW SKY WALKING (Never stuck at left edge!)
+  // UNCONDITIONAL ULTRA-SLOW SKY WALKING + FLOATING CHURCH HEADER PLAQUE
   // ==========================================================================
   const skyDrifters = [
     { el: document.getElementById('drift-cloud1'),    pct: 72, spd: 0.0045 },
@@ -86,7 +86,21 @@
     { el: document.getElementById('drift-butterfly'), pct: 80, spd: -0.0048 }
   ];
 
+  const homePlaqueTrack  = document.getElementById('home-plaque-track');
+  const homePlaque       = document.getElementById('home-plaque');
+  const gamesPlaqueTrack = document.getElementById('games-plaque-track');
+  const gamesPlaque      = document.getElementById('games-plaque');
+  let plaquePhase = 0;
+
+  function floatPlaque(track, plaque) {
+    if (!track || !plaque) return;
+    const avail = Math.max(0, (track.clientWidth - plaque.offsetWidth) / 2 - 10);
+    const maxShift = Math.min(210, avail);
+    plaque.style.transform = `translateX(${(Math.sin(plaquePhase) * maxShift).toFixed(2)}px)`;
+  }
+
   function animateSky() {
+    plaquePhase += 0.012;
     if (currentScreen === 'screen-home') {
       for (const d of skyDrifters) {
         d.pct += d.spd;
@@ -94,6 +108,9 @@
         if (d.pct < -5) d.pct = 95;
         d.el.style.left = `${d.pct.toFixed(3)}%`;
       }
+      floatPlaque(homePlaqueTrack, homePlaque);
+    } else if (currentScreen === 'screen-games') {
+      floatPlaque(gamesPlaqueTrack, gamesPlaque);
     }
     requestAnimationFrame(animateSky);
   }
@@ -106,6 +123,7 @@
   let activeCarry = null;
 
   function clearCarry() {
+    document.body.style.touchAction = '';
     if (!activeCarry) return;
     activeCarry.sourceEl?.classList.remove('picked');
     activeCarry.targets.forEach(t => t.el.classList.remove('carry-target-glow', 'highlight-slot'));
@@ -117,6 +135,7 @@
 
   function startCarry({ sourceEl, html, width, height, clientX, clientY, targets, onPlace }) {
     clearCarry();
+    document.body.style.touchAction = 'none';
     AudioFX.ensureCtx();
     AudioFX.sfx.pickup();
     sourceEl?.classList.add('picked');
@@ -144,6 +163,7 @@
 
     const saved = activeCarry;
     activeCarry = null;
+    document.body.style.touchAction = '';
     saved.sourceEl?.classList.remove('picked');
     saved.targets.forEach(t => t.el.classList.remove('carry-target-glow', 'highlight-slot'));
 
@@ -191,7 +211,7 @@
   });
 
   // ==========================================================================
-  // 3D SPRITE PARTICLE FX
+  // 3D SPRITE PARTICLE FX + MULTI-COLOR TWINKLING HEARTS ON BLANK TAP!
   // ==========================================================================
   const fxCanvas = document.getElementById('fx-canvas');
   const fxCtx = fxCanvas.getContext('2d');
@@ -201,9 +221,120 @@
   const spriteCache = {};
   spriteNames.forEach(n => { const img = new Image(); img.src = `icons/${n}.png`; spriteCache[n] = img; });
 
+  const HEART_COLORS = [
+    '#ff4d79', // 玫粉红 Rose Pink
+    '#ff85a1', // 樱花粉 Sakura Pink
+    '#ffc300', // 向日葵金 Sunny Gold
+    '#2ec4b6', // 薄荷青 Mint Teal
+    '#4dabf7', // 天空蓝 Sky Blue
+    '#b197fc', // 薰衣草紫 Lavender Purple
+    '#ff922b', // 蜜柑橙 Tangerine Orange
+    '#51cf66'  // 嫩草绿 Meadow Green
+  ];
+
   function resizeFx() { fxCanvas.width = window.innerWidth; fxCanvas.height = window.innerHeight; }
   window.addEventListener('resize', resizeFx);
   resizeFx();
+
+  function drawCuteHeart(ctx, size, color) {
+    const s = size * 0.5;
+    ctx.save();
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 10;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, s * 0.78);
+    ctx.bezierCurveTo(-s * 1.25, s * 0.05, -s * 1.15, -s * 0.95, 0, -s * 0.35);
+    ctx.bezierCurveTo(s * 1.15, -s * 0.95, s * 1.25, s * 0.05, 0, s * 0.78);
+    ctx.closePath();
+    ctx.fill();
+
+    // Cute white glossy candy highlight
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+    ctx.beginPath();
+    ctx.ellipse(-s * 0.36, -s * 0.32, s * 0.2, s * 0.12, -0.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawFourPointStar(ctx, r, color) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (let i = 0; i < 4; i++) {
+      const a = (i * Math.PI) / 2;
+      const aMid = a + Math.PI / 4;
+      ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      ctx.lineTo(Math.cos(aMid) * r * 0.28, Math.sin(aMid) * r * 0.28);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function spawnHeartTwinkle(x, y) {
+    // 1. Soft glowing touch ripple ring
+    particles.push({
+      kind: 'ring', x, y, r: 6, maxR: 46, color: '#ff85a1', life: 1
+    });
+
+    // 2. 8 differently colored twinkling little hearts!
+    const shuffled = [...HEART_COLORS].sort(() => Math.random() - 0.5);
+    const count = 8;
+    for (let i = 0; i < count; i++) {
+      const baseAng = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+      const dist = 4 + Math.random() * 14;
+      const spd = 0.75 + Math.random() * 1.45;
+      particles.push({
+        kind: 'heart',
+        x: x + Math.cos(baseAng) * dist,
+        y: y + Math.sin(baseAng) * dist,
+        vx: Math.cos(baseAng) * spd,
+        vy: Math.sin(baseAng) * spd * 0.65 - (1.05 + Math.random() * 1.25),
+        swayAmp: 0.35 + Math.random() * 0.55,
+        swayPhase: Math.random() * Math.PI * 2,
+        twinklePhase: Math.random() * Math.PI * 2,
+        twinkleSpd: 0.28 + Math.random() * 0.2,
+        size: 16 + Math.random() * 14,
+        color: shuffled[i % shuffled.length],
+        rot: (Math.random() - 0.5) * 0.5,
+        vrot: (Math.random() - 0.5) * 0.03,
+        age: 0,
+        life: 1
+      });
+    }
+
+    // 3. 5 tiny twinkling golden/white star glints
+    for (let j = 0; j < 5; j++) {
+      const ang = Math.random() * Math.PI * 2;
+      const r = 10 + Math.random() * 28;
+      particles.push({
+        kind: 'glint',
+        x: x + Math.cos(ang) * r,
+        y: y + Math.sin(ang) * r,
+        vy: -0.45 - Math.random() * 0.6,
+        size: 6 + Math.random() * 6,
+        color: j % 2 === 0 ? '#fff3a1' : '#ffffff',
+        twinklePhase: Math.random() * Math.PI * 2,
+        life: 1
+      });
+    }
+
+    if (!fxAnim) stepFx();
+  }
+
+  // Trigger twinkling multi-color hearts whenever user taps any blank/empty area!
+  window.addEventListener('pointerdown', e => {
+    if (activeCarry) return;
+    const hitInteractive = e.target.closest(
+      'button, a, input, select, textarea, [role="button"], .colorable, .slot-hit, .g5-jesus-goal, .storyteller-copy, .bible-verse-card, .basket-zone, .ark-drop-zone, .story-actor, .gospel-spot'
+    );
+    if (hitInteractive) return;
+    AudioFX.ensureCtx();
+    AudioFX.sfx.heartTwinkle();
+    spawnHeartTwinkle(e.clientX, e.clientY);
+  });
 
   function burstSprites(x = window.innerWidth / 2, y = window.innerHeight * 0.38, count = 22, names = ['sparkheart', 'glowstar', 'sparkles']) {
     const colors = ['#ff5c77', '#ffb800', '#38b849', '#29a8f5', '#ffe066'];
@@ -212,6 +343,7 @@
       const useImg = i % 2 === 0 && names && names.length;
       const sName = useImg ? names[Math.floor(Math.random() * names.length)] : null;
       particles.push({
+        kind: 'sprite',
         x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 3.2,
         size: useImg ? (22 + Math.random() * 16) : (7 + Math.random() * 7),
         img: sName ? spriteCache[sName] : null,
@@ -224,13 +356,58 @@
 
   function stepFx() {
     fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-    particles = particles.filter(p => p.life > 0.03);
+    particles = particles.filter(p => p.life > 0.02);
     for (const p of particles) {
-      p.x += p.vx; p.y += p.vy; p.vy += 0.24; p.rot += p.vrot; p.life -= 0.017;
-      fxCtx.save(); fxCtx.globalAlpha = Math.max(0, p.life); fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot);
-      if (p.img && p.img.complete && p.img.naturalWidth > 0) fxCtx.drawImage(p.img, -p.size / 2, -p.size / 2, p.size, p.size);
-      else { fxCtx.fillStyle = p.color; fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.62); }
-      fxCtx.restore();
+      if (p.kind === 'ring') {
+        p.r += (p.maxR - p.r) * 0.16;
+        p.life -= 0.045;
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, p.life * 0.65);
+        fxCtx.strokeStyle = p.color;
+        fxCtx.lineWidth = 3;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        fxCtx.stroke();
+        fxCtx.restore();
+      } else if (p.kind === 'heart') {
+        p.age += 0.018;
+        p.life = 1 - p.age;
+        p.twinklePhase += p.twinkleSpd;
+        p.swayPhase += 0.09;
+        p.x += p.vx * 0.92 + Math.sin(p.swayPhase) * p.swayAmp;
+        p.y += p.vy;
+        p.vx *= 0.96;
+        p.rot += p.vrot;
+
+        const popIn = Math.min(1, p.age / 0.14);
+        const shimmer = 0.68 + 0.38 * Math.sin(p.twinklePhase);
+        const fadeOut = Math.max(0, Math.min(1, p.life * 1.45));
+        const scale = popIn * (0.82 + 0.24 * Math.sin(p.twinklePhase));
+
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, Math.min(1, fadeOut * shimmer));
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(p.rot);
+        fxCtx.scale(scale, scale);
+        drawCuteHeart(fxCtx, p.size, p.color);
+        fxCtx.restore();
+      } else if (p.kind === 'glint') {
+        p.y += p.vy;
+        p.twinklePhase += 0.36;
+        p.life -= 0.024;
+        const pulse = 0.35 + 0.65 * Math.abs(Math.sin(p.twinklePhase));
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, p.life * pulse);
+        fxCtx.translate(p.x, p.y);
+        drawFourPointStar(fxCtx, p.size * pulse, p.color);
+        fxCtx.restore();
+      } else {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.24; p.rot += p.vrot; p.life -= 0.017;
+        fxCtx.save(); fxCtx.globalAlpha = Math.max(0, p.life); fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot);
+        if (p.img && p.img.complete && p.img.naturalWidth > 0) fxCtx.drawImage(p.img, -p.size / 2, -p.size / 2, p.size, p.size);
+        else { fxCtx.fillStyle = p.color; fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.62); }
+        fxCtx.restore();
+      }
     }
     if (particles.length) fxAnim = requestAnimationFrame(stepFx);
     else { fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height); fxAnim = null; }
