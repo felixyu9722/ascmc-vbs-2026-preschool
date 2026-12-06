@@ -11,12 +11,9 @@
   const $ = (id) => document.getElementById(id);
   const bi = (zh, en) => `<span class="bi-stack"><span class="t-zh">${zh}</span><span class="t-en">${en}</span></span>`;
 
-  /* ==================== WEB AUDIO SPARKLE & FALLBACK THEME MUSIC ==================== */
+  /* ==================== PORTAL MP3 BGM (DIRECT portal-bgm.mp3 ONLY) ==================== */
   const BGM_TARGET_VOL = 0.20; // Low, gentle 20% background music volume
   let audioCtx = null;
-  let synthTimer = null;
-  let musicPlaying = true; // Auto-on from the very start!
-  let usingMp3 = true;
   let userMutedManually = false;
 
   function ensureAudio() {
@@ -52,31 +49,6 @@
     playBell(f * 1.25, 0.06, 0.34, 0.065);
   }
 
-  // Warm synthesized fallback melody if portal/portal-bgm.mp3 is not yet placed
-  const MELODY = [
-    [523.25, 659.25, 783.99],
-    [587.33, 783.99, 987.77],
-    [659.25, 783.99, 1046.5],
-    [523.25, 698.46, 880.0]
-  ];
-  let barIdx = 0;
-
-  function startFallbackMusic() {
-    stopFallbackMusic();
-    const tick = () => {
-      if (!musicPlaying || usingMp3) return;
-      const chord = MELODY[barIdx % MELODY.length];
-      barIdx++;
-      chord.forEach((f, i) => playBell(f, i * 0.45, 1.1, 0.05));
-    };
-    tick();
-    synthTimer = setInterval(tick, 2000);
-  }
-
-  function stopFallbackMusic() {
-    if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
-  }
-
   function syncMusicBtnUI(playing) {
     const btn = $('btnPortalMusic');
     const ico = $('musicIcon');
@@ -89,45 +61,37 @@
     const mp3 = $('portalBgmAudio');
     if (!mp3) return;
     mp3.volume = BGM_TARGET_VOL;
-    mp3.play().then(() => {
-      musicPlaying = true;
-      usingMp3 = true;
-      stopFallbackMusic();
+    if (!mp3.paused) {
       syncMusicBtnUI(true);
-    }).catch(() => {
-      // Browser waiting for first interaction; keep UI ready & auto-trigger on first tap/click
-      musicPlaying = false;
-      syncMusicBtnUI(false);
-    });
+      return;
+    }
+    const p = mp3.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        syncMusicBtnUI(true);
+      }).catch(() => {
+        // Keep button ready; first click/tap anywhere on screen will start portal-bgm.mp3 immediately
+        syncMusicBtnUI(false);
+      });
+    }
   }
 
   function togglePortalMusic() {
     const mp3 = $('portalBgmAudio');
+    if (!mp3) return;
 
-    if (musicPlaying && mp3 && !mp3.paused) {
+    if (!mp3.paused) {
       userMutedManually = true;
-      musicPlaying = false;
-      try { mp3.pause(); } catch {}
-      stopFallbackMusic();
+      mp3.pause();
       syncMusicBtnUI(false);
-      return;
-    }
-
-    userMutedManually = false;
-    musicPlaying = true;
-    syncMusicBtnUI(true);
-
-    if (mp3) {
+    } else {
+      userMutedManually = false;
       mp3.volume = BGM_TARGET_VOL;
       mp3.play().then(() => {
-        usingMp3 = true;
-        stopFallbackMusic();
+        syncMusicBtnUI(true);
       }).catch(() => {
-        usingMp3 = false;
-        startFallbackMusic();
+        syncMusicBtnUI(false);
       });
-    } else {
-      startFallbackMusic();
     }
   }
 
@@ -297,9 +261,14 @@
       });
     });
 
-    // Music & Fullscreen: Auto-play right at opening (20% soft BGM volume), plus instant unlock on first gesture if browser gated autoplay
+    // Directly play portal-bgm.mp3 at 20% volume on load, canplay, and first user gesture
     const mp3El = $('portalBgmAudio');
-    if (mp3El) mp3El.volume = BGM_TARGET_VOL;
+    if (mp3El) {
+      mp3El.volume = BGM_TARGET_VOL;
+      mp3El.addEventListener('canplay', tryStartPortalBgm, { once: true });
+      mp3El.addEventListener('play', () => syncMusicBtnUI(true));
+      mp3El.addEventListener('pause', () => syncMusicBtnUI(false));
+    }
     tryStartPortalBgm();
     const unlockAutoplay = (e) => {
       if (e && e.target && e.target.closest && e.target.closest('#btnPortalMusic')) return;
@@ -307,8 +276,8 @@
         tryStartPortalBgm();
       }
     };
-    ['pointerdown', 'touchstart', 'keydown', 'click'].forEach(ev => {
-      window.addEventListener(ev, unlockAutoplay, { passive: true });
+    ['pointerdown', 'mousedown', 'touchstart', 'keydown', 'click'].forEach(ev => {
+      window.addEventListener(ev, unlockAutoplay, { capture: true, passive: true });
     });
 
     $('btnPortalMusic').addEventListener('click', togglePortalMusic);
