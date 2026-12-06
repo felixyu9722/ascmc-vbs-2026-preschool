@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="app.css" />
 </head>
 <body class="lang-both">
-  <!-- Ambient Starry Sky Background -->
+  <!-- Cosmic Nebula, Astrolabe & Shooting-Star Background -->
   <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
 
   <!-- Top Navigation & Explorer HUD -->
@@ -69,8 +69,10 @@
         <!-- Classroom Team PK Toggle -->
         <button class="hud-pill pk-toggle-btn" id="btnTogglePk" type="button" title="开启教室分组 PK 计分板">
           <span>👥</span>
-          <span class="t-zh">小组PK</span>
-          <span class="t-en">Team PK</span>
+          <span class="bi-stack">
+            <span class="t-zh">小组PK</span>
+            <span class="t-en">Team PK</span>
+          </span>
         </button>
       </div>
     </div>
@@ -79,28 +81,38 @@
     <nav class="main-nav" aria-label="主导航">
       <button class="nav-tab active" data-view="home" type="button">
         <span class="nav-ico">🧭</span>
-        <span class="t-zh">探险大厅</span>
-        <span class="t-en">Camp Hub</span>
+        <span class="bi-stack">
+          <span class="t-zh">探险大厅</span>
+          <span class="t-en">Camp Hub</span>
+        </span>
       </button>
       <button class="nav-tab" data-view="day1" type="button">
         <span class="nav-ico">📜</span>
-        <span class="t-zh">第一天 · 旧约预言</span>
-        <span class="t-en">Day 1 · Prophecy</span>
+        <span class="bi-stack">
+          <span class="t-zh">第一天 · 旧约预言</span>
+          <span class="t-en">Day 1 · Prophecy</span>
+        </span>
       </button>
       <button class="nav-tab" data-view="day2" type="button">
         <span class="nav-ico">⭐</span>
-        <span class="t-zh">第二天 · 耶稣降生</span>
-        <span class="t-en">Day 2 · Nativity</span>
+        <span class="bi-stack">
+          <span class="t-zh">第二天 · 耶稣降生</span>
+          <span class="t-en">Day 2 · Nativity</span>
+        </span>
       </button>
       <button class="nav-tab" data-view="day3" type="button">
         <span class="nav-ico">✝️</span>
-        <span class="t-zh">第三天 · 救赎复活</span>
-        <span class="t-en">Day 3 · Salvation</span>
+        <span class="bi-stack">
+          <span class="t-zh">第三天 · 救赎复活</span>
+          <span class="t-en">Day 3 · Salvation</span>
+        </span>
       </button>
       <button class="nav-tab" data-view="games" type="button">
         <span class="nav-ico">🎮</span>
-        <span class="t-zh">8大闯关挑战</span>
-        <span class="t-en">8 Bible Quests</span>
+        <span class="bi-stack">
+          <span class="t-zh">8大闯关挑战</span>
+          <span class="t-en">8 Bible Quests</span>
+        </span>
       </button>
     </nav>
   </header>
@@ -110,8 +122,10 @@
     <div class="pk-header">
       <div class="pk-title">
         <span>⚔️</span>
-        <span class="t-zh">教室分组 PK 计分板（点击队名可修改）</span>
-        <span class="t-en">Classroom Team PK Scoreboard (Click name to edit)</span>
+        <span class="bi-stack">
+          <span class="t-zh">教室分组 PK 计分板（点击队名可修改）</span>
+          <span class="t-en">Classroom Team PK Scoreboard (Click name to edit)</span>
+        </span>
       </div>
       <div class="pk-actions">
         <button class="pk-mini-btn" id="btnPkCount2" type="button">2队</button>
@@ -130,12 +144,27 @@
       <div class="hero-card">
         <div class="hero-media">
           <img src="images/00_hero_chronicles.jpg" alt="时光卷轴：上帝永不改变的救赎计划" class="hero-img" />
+          <!-- Live Animated Visual FX Overlay on Hero Painting -->
+          <div class="hero-fx-layer" aria-hidden="true">
+            <div class="hero-sunrise-rays"></div>
+            <div class="hero-star-flare"></div>
+            <div class="hero-tomb-glow"></div>
+            <div class="hero-scroll-shimmer"></div>
+            <span class="fx-mote" style="left:58%;top:72%;animation-delay:0s"></span>
+            <span class="fx-mote" style="left:66%;top:58%;animation-delay:0.6s"></span>
+            <span class="fx-mote" style="left:74%;top:44%;animation-delay:1.1s"></span>
+            <span class="fx-mote" style="left:82%;top:52%;animation-delay:1.7s"></span>
+            <span class="fx-mote" style="left:88%;top:36%;animation-delay:0.3s"></span>
+            <span class="fx-mote" style="left:48%;top:64%;animation-delay:1.4s"></span>
+          </div>
           <div class="hero-scrim"></div>
         </div>
         <div class="hero-overlay">
           <div class="hero-eyebrow">
-            <span class="t-zh">2026 主日学生活营 · 高年组 10–12 岁专属</span>
-            <span class="t-en">2026 VBS · PRETEEN EXPLORER EDITION (AGES 10–12)</span>
+            <span class="bi-stack">
+              <span class="t-zh">2026 主日学生活营 · 高年组 10–12 岁专属</span>
+              <span class="t-en">2026 VBS · PRETEEN EXPLORER EDITION (AGES 10–12)</span>
+            </span>
           </div>
           <h1 class="hero-title">
             <span class="t-zh">上帝永不改变的救赎计划</span>
@@ -148,18 +177,24 @@
           <div class="hero-cta-row">
             <button class="btn-gold-primary" id="btnStartAdventure" type="button">
               <span>📜</span>
-              <span class="t-zh">开启第一天探险</span>
-              <span class="t-en">Start Day 1 Quest</span>
+              <span class="bi-stack">
+                <span class="t-zh">开启第一天探险</span>
+                <span class="t-en">Start Day 1 Quest</span>
+              </span>
             </button>
             <button class="btn-glass-secondary" id="btnJumpGames" type="button">
               <span>🎮</span>
-              <span class="t-zh">直接进入 8 大闯关</span>
-              <span class="t-en">Explore 8 Games</span>
+              <span class="bi-stack">
+                <span class="t-zh">直接进入 8 大闯关</span>
+                <span class="t-en">Explore 8 Games</span>
+              </span>
             </button>
             <button class="btn-glass-secondary" id="btnWelcomeVoice" type="button">
               <span>🎙️</span>
-              <span class="t-zh">听营会语音欢迎</span>
-              <span class="t-en">Play Welcome</span>
+              <span class="bi-stack">
+                <span class="t-zh">听营会语音欢迎</span>
+                <span class="t-en">Play Welcome</span>
+              </span>
             </button>
           </div>
         </div>
@@ -168,14 +203,17 @@
       <!-- 3-Day Journey Cards -->
       <div class="section-heading">
         <h2>
-          <span class="t-zh">🗺️ 三天救赎蓝图主线（12幕沉浸互动剧场）</span>
-          <span class="t-en">🗺️ 3-Day Salvation Blueprint (12 Interactive Scenes)</span>
+          <span class="bi-stack">
+            <span class="t-zh">🗺️ 三天救赎蓝图主线（12幕沉浸互动剧场）</span>
+            <span class="t-en">3-Day Salvation Blueprint · 12 Interactive Story Scenes</span>
+          </span>
         </h2>
       </div>
       <div class="days-grid">
         <article class="day-mission-card day-1-card" data-jump-day="day1">
           <div class="day-card-thumb">
             <img src="images/d1_2_isaiah_scroll.jpg" alt="第一天 旧约预言" loading="lazy" />
+            <div class="day-thumb-glow"></div>
             <span class="day-badge">DAY 1 · BC 4000–400</span>
             <span class="day-progress-pill" id="homeProgDay1">0/4</span>
           </div>
@@ -189,8 +227,10 @@
               <span class="t-en">Eden’s promise, Isaiah’s 4 royal titles, Micah’s Bethlehem pin &amp; probability evidence!</span>
             </p>
             <span class="card-enter-link">
-              <span class="t-zh">进入第 1 天探秘 →</span>
-              <span class="t-en">Enter Day 1 →</span>
+              <span class="bi-stack">
+                <span class="t-zh">进入第 1 天探秘 →</span>
+                <span class="t-en">Enter Day 1 Quest →</span>
+              </span>
             </span>
           </div>
         </article>
@@ -198,6 +238,7 @@
         <article class="day-mission-card day-2-card" data-jump-day="day2">
           <div class="day-card-thumb">
             <img src="images/d2_3_shepherds_glory.jpg" alt="第二天 耶稣诞生" loading="lazy" />
+            <div class="day-thumb-glow"></div>
             <span class="day-badge">DAY 2 · FULFILLED</span>
             <span class="day-progress-pill" id="homeProgDay2">0/4</span>
           </div>
@@ -211,8 +252,10 @@
               <span class="t-en">Gabriel’s visit, the 140 km census journey, shepherds’ glory &amp; the Magi’s 3 prophetic gifts!</span>
             </p>
             <span class="card-enter-link">
-              <span class="t-zh">进入第 2 天探秘 →</span>
-              <span class="t-en">Enter Day 2 →</span>
+              <span class="bi-stack">
+                <span class="t-zh">进入第 2 天探秘 →</span>
+                <span class="t-en">Enter Day 2 Quest →</span>
+              </span>
             </span>
           </div>
         </article>
@@ -220,6 +263,7 @@
         <article class="day-mission-card day-3-card" data-jump-day="day3">
           <div class="day-card-thumb">
             <img src="images/d3_3_empty_tomb.jpg" alt="第三天 救赎与复活" loading="lazy" />
+            <div class="day-thumb-glow"></div>
             <span class="day-badge">DAY 3 · PAID IN FULL</span>
             <span class="day-progress-pill" id="homeProgDay3">0/4</span>
           </div>
@@ -233,8 +277,10 @@
               <span class="t-en">Gethsemane obedience, tearing the temple veil, rolling the tomb stone &amp; Explorer Certificate!</span>
             </p>
             <span class="card-enter-link">
-              <span class="t-zh">进入第 3 天探秘 →</span>
-              <span class="t-en">Enter Day 3 →</span>
+              <span class="bi-stack">
+                <span class="t-zh">进入第 3 天探秘 →</span>
+                <span class="t-en">Enter Day 3 Quest →</span>
+              </span>
             </span>
           </div>
         </article>
@@ -243,8 +289,10 @@
       <!-- Quick Access 8 Games Overview -->
       <div class="section-heading">
         <h2>
-          <span class="t-zh">⚔️ 8 款可调难度少年挑战赛（Easy / Normal / Hard）</span>
-          <span class="t-en">⚔️ 8 Difficulty-Adjustable Preteen Challenges</span>
+          <span class="bi-stack">
+            <span class="t-zh">⚔️ 8 款可调难度少年互动闯关赛（Easy / Normal / Hard）</span>
+            <span class="t-en">8 Interactive Multi-Level Preteen Bible Quests</span>
+          </span>
         </h2>
       </div>
       <div id="homeGamesPreview" class="games-hub-grid"></div>
@@ -291,13 +339,17 @@
             <div class="narrator-bar">
               <button class="btn-narrator-play" id="btnSceneVoice" type="button">
                 <span id="sceneVoiceIcon">▶️</span>
-                <span class="t-zh">真人双语朗读</span>
-                <span class="t-en">Play Narration</span>
+                <span class="bi-stack">
+                  <span class="t-zh">真人双语朗读</span>
+                  <span class="t-en">Play Narration</span>
+                </span>
               </button>
               <button class="btn-narrator-verse" id="btnVerseVoice" type="button">
                 <span>📖</span>
-                <span class="t-zh">聆听核心金句</span>
-                <span class="t-en">Hear Key Verse</span>
+                <span class="bi-stack">
+                  <span class="t-zh">聆听核心金句</span>
+                  <span class="t-en">Hear Key Verse</span>
+                </span>
               </button>
             </div>
 
@@ -310,8 +362,10 @@
             <details class="teacher-prompt-box" id="teacherPromptDetails">
               <summary>
                 <span>👩‍🏫</span>
-                <span class="t-zh">老师/小组深度思考题（点击展开）</span>
-                <span class="t-en">Teacher / Small-Group Discussion Question</span>
+                <span class="bi-stack">
+                  <span class="t-zh">老师/小组深度思考题（点击展开）</span>
+                  <span class="t-en">Teacher / Small-Group Discussion Question</span>
+                </span>
               </summary>
               <div id="sceneTeacherPrompt" class="teacher-prompt-content"></div>
             </details>
@@ -319,10 +373,18 @@
             <!-- Prev / Next Navigation -->
             <div class="theater-nav-footer">
               <button class="btn-glass-secondary" id="btnPrevScene" type="button">
-                ← <span class="t-zh">上一幕</span><span class="t-en">Prev</span>
+                <span>←</span>
+                <span class="bi-stack">
+                  <span class="t-zh">上一幕</span>
+                  <span class="t-en">Previous</span>
+                </span>
               </button>
               <button class="btn-gold-primary" id="btnNextScene" type="button">
-                <span class="t-zh">下一幕</span><span class="t-en">Next</span> →
+                <span class="bi-stack">
+                  <span class="t-zh">下一幕</span>
+                  <span class="t-en">Next Scene</span>
+                </span>
+                <span>→</span>
               </button>
             </div>
           </div>
@@ -337,19 +399,32 @@
         <div class="games-header-bar">
           <div>
             <h2>
-              <span class="t-zh">🎮 少年圣经挑战赛大厅</span>
-              <span class="t-en">🎮 Preteen Bible Quest Arena</span>
+              <span class="bi-stack">
+                <span class="t-zh">🎮 少年圣经互动挑战大厅</span>
+                <span class="t-en">Preteen Interactive Bible Quest Arena</span>
+              </span>
             </h2>
             <p class="muted-sub">
-              <span class="t-zh">每款游戏皆支持三级难度自由切换，完成挑战可解锁专属探险勋章与经验值！</span>
-              <span class="t-en">Every game supports 3 difficulty tiers. Complete quests to unlock metallic badges &amp; XP!</span>
+              <span class="bi-stack">
+                <span class="t-zh">每款游戏皆支持三级难度自由切换，完成挑战可解锁专属探险勋章与经验值！</span>
+                <span class="t-en">Every game supports 3 difficulty tiers. Complete quests to unlock metallic badges &amp; XP!</span>
+              </span>
             </p>
           </div>
           <!-- Global Default Difficulty Picker -->
           <div class="difficulty-selector" id="hubDiffSelector" role="group" aria-label="选择游戏难度">
-            <button class="diff-btn diff-easy" data-diff="easy" type="button">🟢 <span class="t-zh">探索者</span><span class="t-en">Easy</span></button>
-            <button class="diff-btn diff-normal active" data-diff="normal" type="button">🟡 <span class="t-zh">探险家</span><span class="t-en">Normal</span></button>
-            <button class="diff-btn diff-hard" data-diff="hard" type="button">🔴 <span class="t-zh">密码大师</span><span class="t-en">Hard</span></button>
+            <button class="diff-btn diff-easy" data-diff="easy" type="button">
+              <span>🟢</span>
+              <span class="bi-stack"><span class="t-zh">探索者</span><span class="t-en">Easy</span></span>
+            </button>
+            <button class="diff-btn diff-normal active" data-diff="normal" type="button">
+              <span>🟡</span>
+              <span class="bi-stack"><span class="t-zh">探险家</span><span class="t-en">Normal</span></span>
+            </button>
+            <button class="diff-btn diff-hard" data-diff="hard" type="button">
+              <span>🔴</span>
+              <span class="bi-stack"><span class="t-zh">密码大师</span><span class="t-en">Hard</span></span>
+            </button>
           </div>
         </div>
         <div id="gamesHubGrid" class="games-hub-grid"></div>
@@ -359,16 +434,26 @@
       <div id="gameStagePanel" class="hidden">
         <div class="stage-toolbar">
           <button class="btn-glass-secondary" id="btnBackToGames" type="button">
-            ← <span class="t-zh">返回游戏大厅</span><span class="t-en">All Games</span>
+            <span>←</span>
+            <span class="bi-stack"><span class="t-zh">返回游戏大厅</span><span class="t-en">All Games</span></span>
           </button>
           <div class="stage-title-wrap">
             <h2 id="activeGameTitle"></h2>
             <button class="btn-mini-voice" id="btnGameIntroVoice" type="button" title="播放玩法语音">🔊</button>
           </div>
           <div class="difficulty-selector" id="stageDiffSelector" role="group" aria-label="切换当前游戏难度">
-            <button class="diff-btn diff-easy" data-diff="easy" type="button">🟢 Easy</button>
-            <button class="diff-btn diff-normal active" data-diff="normal" type="button">🟡 Normal</button>
-            <button class="diff-btn diff-hard" data-diff="hard" type="button">🔴 Hard</button>
+            <button class="diff-btn diff-easy" data-diff="easy" type="button">
+              <span>🟢</span>
+              <span class="bi-stack"><span class="t-zh">探索者</span><span class="t-en">Easy</span></span>
+            </button>
+            <button class="diff-btn diff-normal active" data-diff="normal" type="button">
+              <span>🟡</span>
+              <span class="bi-stack"><span class="t-zh">探险家</span><span class="t-en">Normal</span></span>
+            </button>
+            <button class="diff-btn diff-hard" data-diff="hard" type="button">
+              <span>🔴</span>
+              <span class="bi-stack"><span class="t-zh">密码大师</span><span class="t-en">Hard</span></span>
+            </button>
           </div>
         </div>
         <div id="gameCanvasMount" class="game-stage-mount"></div>
@@ -382,8 +467,10 @@
       <div class="modal-header">
         <h2 id="badgeModalTitle">
           <span>🏆</span>
-          <span class="t-zh">少年探险家勋章馆与专属证书</span>
-          <span class="t-en">Preteen Explorer Badge Vault &amp; Certificate</span>
+          <span class="bi-stack">
+            <span class="t-zh">少年探险家勋章馆与专属证书</span>
+            <span class="t-en">Preteen Explorer Badge Vault &amp; Certificate</span>
+          </span>
         </h2>
         <button class="modal-close-btn" id="btnCloseBadgeModal" type="button">✕</button>
       </div>
@@ -391,15 +478,15 @@
         <div class="explorer-stats-banner">
           <div class="stat-tile">
             <div class="stat-val" id="modalXpVal">0</div>
-            <div class="stat-lbl"><span class="t-zh">探险经验 XP</span><span class="t-en">Explorer XP</span></div>
+            <div class="stat-lbl"><span class="bi-stack"><span class="t-zh">探险经验 XP</span><span class="t-en">Explorer XP</span></span></div>
           </div>
           <div class="stat-tile">
             <div class="stat-val" id="modalBadgeVal">0 / 12</div>
-            <div class="stat-lbl"><span class="t-zh">已解锁勋章</span><span class="t-en">Badges Earned</span></div>
+            <div class="stat-lbl"><span class="bi-stack"><span class="t-zh">已解锁勋章</span><span class="t-en">Badges Earned</span></span></div>
           </div>
           <div class="stat-tile">
             <div class="stat-val" id="modalRankVal">见习探险员</div>
-            <div class="stat-lbl"><span class="t-zh">当前称号</span><span class="t-en">Current Rank</span></div>
+            <div class="stat-lbl"><span class="bi-stack"><span class="t-zh">当前称号</span><span class="t-en">Current Rank</span></span></div>
           </div>
         </div>
 
@@ -413,14 +500,15 @@
               <span class="t-zh">时光卷轴 · 救赎蓝图少年探险证书</span>
               <span class="t-en">Chronicles of Salvation Explorer Certificate</span>
             </h3>
-            <p class="cert-line">
-              <span class="t-zh">兹证明探险家</span> <span class="t-en">Awarded to Explorer</span>
-            </p>
+            <div class="cert-line">
+              <span class="t-zh">兹证明探险家</span>
+              <span class="t-en">Awarded to Explorer</span>
+            </div>
             <input type="text" id="certNameInput" class="cert-name-input" placeholder="输入你的名字 / Enter Your Name" maxlength="32" />
-            <p class="cert-promise">
+            <div class="cert-promise">
               <span class="t-zh">已用心探索旧约预言、主耶稣降生、十字架代赎与空坟墓复活的真理，印证上帝永不改变的救赎计划！</span>
               <span class="t-en">Has explored Old Testament prophecies, the birth of Jesus, the Cross, and the Resurrection — witnessing God’s unchanging plan of salvation!</span>
-            </p>
+            </div>
             <div class="cert-meta-row">
               <span id="certStatsLine">🏆 0/12 勋章 · ⚡ 0 XP</span>
               <span>2026 年 12 月 · 亚罗士打华人卫理公会主日学</span>
@@ -429,10 +517,12 @@
         </div>
         <div class="cert-actions-row">
           <button class="btn-gold-primary" id="btnPrintCert" type="button">
-            🖨️ <span class="t-zh">打印 / 保存探险证书</span><span class="t-en">Print / Save Certificate</span>
+            <span>🖨️</span>
+            <span class="bi-stack"><span class="t-zh">打印 / 保存探险证书</span><span class="t-en">Print / Save Certificate</span></span>
           </button>
           <button class="btn-glass-secondary danger-outline" id="btnResetProgress" type="button">
-            🔄 <span class="t-zh">重置个人进度</span><span class="t-en">Reset Progress</span>
+            <span>🔄</span>
+            <span class="bi-stack"><span class="t-zh">重置个人进度</span><span class="t-en">Reset Progress</span></span>
           </button>
         </div>
       </div>

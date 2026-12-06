@@ -1,10 +1,10 @@
 /* ============================================================================
    Chronicles of Salvation (10–12 Preteen Edition) — Complete Interactive Engine
    Alor Setar Chinese Methodist Church · 2026 VBS
-   - 12 Interactive Bilingual Story Scenes (Days 1–3) with Hands-on Missions
-   - 8 Difficulty-Adjustable Preteen Games (Easy / Normal / Hard)
-   - Offline Bundled ZH/EN MP3 Narration with Speed Control & BGM Auto-Ducking
-   - Personal Explorer XP/12 Badges/Printable Certificate + Classroom Team PK
+   - Strict Stacked Bilingual UI (Chinese Line 1, English Line 2 Everywhere)
+   - Cosmic Nebula, Astrolabe & Shooting-Star Canvas + 12 Scene Visual FX Overlays
+   - 8 Gamified Visual Preteen Bible Quests (Easy / Normal / Hard)
+   - Offline Bundled ZH/EN MP3 Narration + Personal Badges + Classroom Team PK
    ============================================================================ */
 (() => {
   'use strict';
@@ -13,8 +13,8 @@
 
   /* ==================== PERSISTENT STATE ==================== */
   const defaultState = {
-    lang: 'both',       // 'zh' | 'both' | 'en'
-    speed: 1.0,         // 0.85 | 1.0 | 1.15
+    lang: 'both',         // 'zh' | 'both' | 'en'
+    speed: 1.0,           // 0.85 | 1.0 | 1.15
     difficulty: 'normal', // 'easy' | 'normal' | 'hard'
     xp: 0,
     completedScenes: [],
@@ -57,10 +57,9 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
   }
 
-  /* ==================== HELPERS ==================== */
+  /* ==================== HELPERS (STACKED BILINGUAL!) ==================== */
   const $ = (id) => document.getElementById(id);
-  const bi = (zh, en) => `<span class="t-zh">${zh}</span><span class="t-en">${en}</span>`;
-  const biText = (zh, en) => (state.lang === 'en' ? en : state.lang === 'zh' ? zh : `${zh} / ${en}`);
+  const bi = (zh, en) => `<span class="bi-stack"><span class="t-zh">${zh}</span><span class="t-en">${en}</span></span>`;
 
   function shuffle(arr) {
     const a = [...arr];
@@ -181,7 +180,6 @@
       state.badges.push(badgeId);
       newBadge = BADGES.find(b => b.id === badgeId);
     }
-    // Check master badge
     const hasAllDays = ['b_day1', 'b_day2', 'b_day3'].every(b => state.badges.includes(b));
     if (hasAllDays && state.clearedGames.length >= 5 && !state.badges.includes('b_master')) {
       state.badges.push('b_master');
@@ -190,7 +188,7 @@
     updateHudProgress();
     if (newBadge) {
       if (window.JuniorAudio) window.JuniorAudio.sfx.fanfare();
-      showToast(`🏅 解锁新勋章：${newBadge.icon} ${newBadge.zh} (+${amount} XP)`, `🏅 Unlocked Badge: ${newBadge.icon} ${newBadge.en} (+${amount} XP)`);
+      showToast(`🏅 解锁新勋章：${newBadge.icon} ${newBadge.zh} (+${amount} XP)`, `Unlocked Badge: ${newBadge.icon} ${newBadge.en} (+${amount} XP)`);
     }
   }
 
@@ -198,11 +196,11 @@
     if (!state.completedScenes.includes(sceneId)) {
       state.completedScenes.push(sceneId);
       let dayBadge = null;
-      const d = sceneId.slice(0, 2); // d1, d2, d3
+      const d = sceneId.slice(0, 2);
       const allFour = [`${d}_1`, `${d}_2`, `${d}_3`, `${d}_4`].every(id => state.completedScenes.includes(id));
       if (allFour) dayBadge = d === 'd1' ? 'b_day1' : d === 'd2' ? 'b_day2' : 'b_day3';
       grantXp(40, dayBadge);
-      if (!dayBadge) showToast('✨ 探索任务完成！+40 XP', '✨ Scene Quest Completed! +40 XP');
+      if (!dayBadge) showToast('✨ 探索任务完成！+40 XP', 'Scene Quest Completed! +40 XP');
     }
     saveState();
     updateHudProgress();
@@ -228,7 +226,6 @@
   function updateHudProgress() {
     $('hudBadgeCount').textContent = `${state.badges.length}/12`;
     $('hudXpCount').textContent = `${state.xp} XP`;
-
     for (let d = 1; d <= 3; d++) {
       const done = [1, 2, 3, 4].filter(n => state.completedScenes.includes(`d${d}_${n}`)).length;
       const pill = $(`homeProgDay${d}`);
@@ -542,45 +539,136 @@
 
   /* ==================== 8 GAMES REGISTRY ==================== */
   const GAMES_META = [
-    { id: 'g1', icon: '🔍', introClip: 'g1_intro', zh: '预言侦探连线', en: 'Prophecy Detective', descZh: '将旧约预言卷轴与新约应验事件精准配对（无剧透高亮）', descEn: 'Match Old Testament prophecies with their New Testament fulfillments.' },
-    { id: 'g2', icon: '⏳', introClip: 'g2_intro', zh: '救赎历史时间轴', en: 'Chronos Timeline', descZh: '按圣经真实历史顺序排列从伊甸园到空坟墓的大事件', descEn: 'Arrange Bible salvation events in true chronological order.' },
-    { id: 'g3', icon: '🏆', introClip: 'g3_intro', zh: '圣经百万大闯关', en: 'Bible Millionaire Quiz', descZh: '连击积分 + 50/50与圣经提示锦囊，支持教室小组PK加分！', descEn: 'Combo Quiz Show with 50/50 & Bible Hint lifelines + Team PK!' },
-    { id: 'g4', icon: '🔐', introClip: 'g4_intro', zh: '救恩密室逃脱', en: 'Salvation Escape Room', descZh: '根据圣经经文线索连破 4 道电子密码锁，打开复活宝箱', descEn: 'Crack 4 electronic Bible cipher locks to unlock the Resurrection Vault.' },
-    { id: 'g5', icon: '📜', introClip: 'g5_intro', zh: '古卷金句解密', en: 'Scripture Scroll Decoder', descZh: '按顺序重组打乱的核心金句词块，拼成即播真人金句朗读', descEn: 'Unscramble key Bible verses and hear the narration upon completion.' },
-    { id: 'g6', icon: '🗺️', introClip: 'g6_intro', zh: '圣地地理大寻迹', en: 'Holy Land Map Quest', descZh: '阅读历史线索，在古羊皮纸圣地地图上精准定位坐标', descEn: 'Pinpoint Nazareth, Bethlehem, Jerusalem & Calvary on the ancient map.' },
-    { id: 'g7', icon: '⚖️', introClip: 'g7_intro', zh: '圣经真假大辨别', en: 'Fact or Fiction Blitz', descZh: '快速识破常见圣经误区（如「圣经真的说有3位博士吗？」）', descEn: 'Separate true Bible facts from common myths with scripture proofs.' },
-    { id: 'g8', icon: '🎹', introClip: 'g8_intro', zh: '敬拜旋律挑战琴', en: 'Worship Piano Challenge', descZh: '15键双八度自由演奏 + 4首经典圣诞/复活诗歌亮灯跟弹', descEn: '15-key dual-octave piano with 4 guided light-up worship hymns.' }
+    { id: 'g1', icon: '🔍', banner: 'images/d1_2_isaiah_scroll.jpg', introClip: 'g1_intro', zh: '预言侦探连线', en: 'Prophecy Detective', descZh: '图卡证物配对＋动态金色激光连线', descEn: 'Illustrated evidence cards with glowing laser beams' },
+    { id: 'g2', icon: '⏳', banner: 'images/00_hero_chronicles.jpg', introClip: 'g2_intro', zh: '救赎历史时间轴', en: 'Chronos Time Portals', descZh: '圣经插画卡牌点亮千年时空传送门', descEn: 'Unlock glowing time portals with illustrated scene cards' },
+    { id: 'g3', icon: '🏆', banner: 'images/d2_3_shepherds_glory.jpg', introClip: 'g3_intro', zh: '圣经百万大闯关', en: 'Bible Millionaire Show', descZh: '聚光灯抢答台＋宝石按钮＋小组PK加分', descEn: 'Spotlight stage, jewel buzzers, lifelines & Team PK' },
+    { id: 'g4', icon: '🔐', banner: 'images/d3_3_empty_tomb.jpg', introClip: 'g4_intro', zh: '救恩密室逃脱', en: 'Salvation Vault Escape', descZh: '石刻键盘、宝珠祭坛、三轮密码筒与拱顶石砖', descEn: 'Crack stone keypad, crystal altar, cryptex & keystone' },
+    { id: 'g5', icon: '📜', banner: 'images/d1_1_eden_promise.jpg', introClip: 'g5_intro', zh: '古卷金句解密', en: 'Rune Scroll Forging', descZh: '镶嵌发光符文石块，复原金句并聆听朗读', descEn: 'Snap glowing rune blocks into ancient scrolls' },
+    { id: 'g6', icon: '🗺️', banner: 'images/map_holy_land_atlas.jpg', introClip: 'g6_intro', zh: '圣地地理大寻迹', en: 'Holy Land Atlas Quest', descZh: '手绘圣地山川古地图＋足迹连线＋明信片收集', descEn: 'Hand-drawn Holy Land atlas with trail & postcards' },
+    { id: 'g7', icon: '⚖️', banner: 'images/d2_4_magi_star.jpg', introClip: 'g7_intro', zh: '圣经真假大辨别', en: 'Shield vs Myth Hammer', descZh: '真理之盾 VS 破谣重锤！击碎常见圣经误区', descEn: 'Wield Truth Shield or Myth Hammer on illustrated cards' },
+    { id: 'g8', icon: '🎹', banner: 'images/d2_1_annunciation.jpg', introClip: 'g8_intro', zh: '敬拜旋律挑战琴', en: 'Rhythm Worship Piano', descZh: '音符宝石轨道＋15键双八度飞舞音符特效', descEn: 'Rhythm note-gem highway & 15-key dual-octave piano' }
   ];
 
-  /* ==================== STARFIELD AMBIENT CANVAS ==================== */
+  /* ==================== COSMIC NEBULA, ASTROLABE & SHOOTING-STAR CANVAS ==================== */
   function initStarfield() {
     const canvas = $('starfieldCanvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     let stars = [];
+    let meteors = [];
+    let angle = 0;
+
     function resize() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      stars = Array.from({ length: 75 }, () => ({
+      stars = Array.from({ length: 95 }, (_, i) => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: Math.random() * 1.6 + 0.4,
+        r: Math.random() * 1.9 + 0.5,
+        isCross: i % 9 === 0,
+        gold: i % 3 === 0,
         phase: Math.random() * Math.PI * 2,
-        speed: 0.008 + Math.random() * 0.018
+        speed: 0.012 + Math.random() * 0.022
       }));
     }
     resize();
     window.addEventListener('resize', resize);
+
+    function spawnMeteor() {
+      if (meteors.length < 2 && Math.random() < 0.018) {
+        const fromLeft = Math.random() < 0.5;
+        meteors.push({
+          x: fromLeft ? Math.random() * canvas.width * 0.35 : canvas.width * (0.55 + Math.random() * 0.4),
+          y: Math.random() * canvas.height * 0.35,
+          vx: fromLeft ? (5 + Math.random() * 4) : -(5 + Math.random() * 4),
+          vy: 2.8 + Math.random() * 2.5,
+          life: 1.0
+        });
+      }
+    }
+
     function draw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      angle += 0.0015;
+
+      // 1. Ambient Breathing Side-Margin Nebulae (illuminates left & right margins!)
+      const pulse = 0.75 + 0.25 * Math.sin(angle * 8);
+      const nebLeft = ctx.createRadialGradient(W * 0.06, H * 0.38, 10, W * 0.06, H * 0.38, Math.max(260, W * 0.26));
+      nebLeft.addColorStop(0, `rgba(56, 189, 248, ${(0.16 * pulse).toFixed(3)})`);
+      nebLeft.addColorStop(0.5, `rgba(99, 102, 241, ${(0.08 * pulse).toFixed(3)})`);
+      nebLeft.addColorStop(1, 'rgba(6, 13, 31, 0)');
+      ctx.fillStyle = nebLeft;
+      ctx.fillRect(0, 0, W, H);
+
+      const nebRight = ctx.createRadialGradient(W * 0.94, H * 0.52, 10, W * 0.94, H * 0.52, Math.max(280, W * 0.28));
+      nebRight.addColorStop(0, `rgba(245, 184, 65, ${(0.16 * pulse).toFixed(3)})`);
+      nebRight.addColorStop(0.55, `rgba(217, 119, 6, ${(0.07 * pulse).toFixed(3)})`);
+      nebRight.addColorStop(1, 'rgba(6, 13, 31, 0)');
+      ctx.fillStyle = nebRight;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Subtle Rotating Golden Celestial Astrolabe Rings in Outer Margins
+      if (W > 1100) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(245, 184, 65, 0.10)';
+        ctx.lineWidth = 1.2;
+        [[W * 0.05, H * 0.45, 150, angle], [W * 0.95, H * 0.48, 165, -angle]].forEach(([cx, cy, rad, rot]) => {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(rot);
+          ctx.beginPath();
+          ctx.arc(0, 0, rad, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([6, 8]);
+          ctx.beginPath();
+          ctx.arc(0, 0, rad * 0.76, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        });
+        ctx.restore();
+      }
+
+      // 3. Twinkling Stars & 4-Point Cross Stars
       for (const s of stars) {
         s.phase += s.speed;
-        const alpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
-        ctx.fillStyle = `rgba(254, 240, 178, ${alpha.toFixed(2)})`;
+        const alpha = 0.28 + 0.7 * (0.5 + 0.5 * Math.sin(s.phase));
+        const col = s.gold ? `rgba(254, 240, 138, ${alpha.toFixed(2)})` : `rgba(224, 242, 254, ${alpha.toFixed(2)})`;
+        ctx.fillStyle = col;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
+
+        if (s.isCross && alpha > 0.62) {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1;
+          const arm = s.r * 3.8;
+          ctx.beginPath();
+          ctx.moveTo(s.x - arm, s.y); ctx.lineTo(s.x + arm, s.y);
+          ctx.moveTo(s.x, s.y - arm); ctx.lineTo(s.x, s.y + arm);
+          ctx.stroke();
+        }
       }
+
+      // 4. Golden Shooting Stars
+      spawnMeteor();
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i];
+        m.x += m.vx;
+        m.y += m.vy;
+        m.life -= 0.018;
+        if (m.life <= 0) { meteors.splice(i, 1); continue; }
+        const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 11, m.y - m.vy * 11);
+        grad.addColorStop(0, `rgba(254, 249, 195, ${m.life.toFixed(2)})`);
+        grad.addColorStop(1, 'rgba(245, 184, 65, 0)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(m.x - m.vx * 11, m.y - m.vy * 11);
+        ctx.stroke();
+      }
+
       requestAnimationFrame(draw);
     }
     draw();
@@ -676,7 +764,8 @@
       const done = state.completedScenes.includes(sc.id);
       return `
         <button class="step-btn ${idx === currentSceneIdx ? 'active' : ''} ${done ? 'completed' : ''}" data-scene-idx="${idx}" type="button">
-          ${done ? '✅' : `0${idx + 1}`} ${bi(`第${idx + 1}站`, `Stn ${idx + 1}`)}
+          <span>${done ? '✅' : `0${idx + 1}`}</span>
+          ${bi(`第${idx + 1}站`, `Station ${idx + 1}`)}
         </button>`;
     }).join('');
     stepper.querySelectorAll('.step-btn').forEach(b => {
@@ -716,18 +805,18 @@
     $('btnPrevScene').disabled = (currentSceneIdx === 0 && currentDay === 1);
     const nextBtn = $('btnNextScene');
     if (currentSceneIdx === 3 && currentDay === 3) {
-      nextBtn.innerHTML = `🎮 ${bi('进入 8 大闯关', 'Go to 8 Games')} →`;
+      nextBtn.innerHTML = `<span>🎮</span> ${bi('进入 8 大闯关', 'Go to 8 Games')} <span>→</span>`;
     } else if (currentSceneIdx === 3) {
-      nextBtn.innerHTML = `${bi(`进入第 ${currentDay + 1} 天`, `Go to Day ${currentDay + 1}`)} →`;
+      nextBtn.innerHTML = `${bi(`进入第 ${currentDay + 1} 天`, `Go to Day ${currentDay + 1}`)} <span>→</span>`;
     } else {
-      nextBtn.innerHTML = `${bi('下一幕', 'Next Scene')} →`;
+      nextBtn.innerHTML = `${bi('下一幕', 'Next Scene')} <span>→</span>`;
     }
 
     $('missionPromptTitle').innerHTML = bi(sc.missionZh, sc.missionEn);
     renderSceneInteraction(sc);
   }
 
-  /* Unique Interactive Mini-Experiment + Layered In-Image Visual FX for All 12 Scenes */
+  /* Layered In-Image Visual FX for All 12 Scenes */
   function spawnMotesHtml(count = 8) {
     return Array.from({ length: count }, (_, i) => {
       const left = 14 + ((i * 73) % 74);
@@ -749,38 +838,29 @@
 
     if (sc.id === 'd1_1') {
       const seals = [
-        { zh: '🌑 封印一：罪带来的隔绝', en: '🌑 Seal 1: Brokenness', x: 24, y: 58 },
-        { zh: '🌑 封印二：黑暗的权势', en: '🌑 Seal 2: Darkness', x: 52, y: 36 },
-        { zh: '🌑 封印三：绝望的咒诅', en: '🌑 Seal 3: Hopelessness', x: 76, y: 54 }
+        { zh: '封印一：罪带来的隔绝', en: 'Seal 1: Brokenness', x: 24, y: 58 },
+        { zh: '封印二：黑暗的权势', en: 'Seal 2: Darkness', x: 52, y: 36 },
+        { zh: '封印三：绝望的咒诅', en: 'Seal 3: Hopelessness', x: 76, y: 54 }
       ];
       let opened = new Set();
 
       function syncD11() {
         const n = opened.size;
-        const bright = (0.48 + n * 0.21).toFixed(2);
-        const sat = (0.72 + n * 0.14).toFixed(2);
-        img.style.filter = `brightness(${bright}) saturate(${sat})`;
-
+        img.style.filter = `brightness(${(0.48 + n * 0.21).toFixed(2)}) saturate(${(0.72 + n * 0.14).toFixed(2)})`;
         fx.innerHTML = `
           <div class="fx-god-rays" style="opacity:${(n / 3).toFixed(2)}"></div>
           ${n > 0 ? spawnMotesHtml(n * 4) : ''}
-          ${seals.map((s, i) => `<button class="fx-dark-seal ${opened.has(i) ? 'cleared' : ''}" style="left:${s.x}%;top:${s.y}%" data-fx-click="${i}" type="button">${bi(s.zh, s.en)}</button>`).join('')}
-          ${n === 3 ? `<div class="fx-sky-crest">🌅 ${bi('创世记 3:15 · 女人的后裔要伤蛇的头！', 'Genesis 3:15 · First Light of Redemption!')}</div>` : ''}
+          ${seals.map((s, i) => `<button class="fx-dark-seal ${opened.has(i) ? 'cleared' : ''}" style="left:${s.x}%;top:${s.y}%" data-fx-click="${i}" type="button">🌑 ${bi(s.zh, s.en)}</button>`).join('')}
+          ${n === 3 ? `<div class="fx-sky-crest">${bi('🌅 创世记 3:15 · 女人的后裔要伤蛇的头！', 'Genesis 3:15 · First Light of Redemption!')}</div>` : ''}
         `;
-        fx.querySelectorAll('[data-fx-click]').forEach(el => {
-          el.addEventListener('click', () => triggerSeal(Number(el.dataset.fxClick)));
-        });
-
+        fx.querySelectorAll('[data-fx-click]').forEach(el => el.addEventListener('click', () => triggerSeal(Number(el.dataset.fxClick))));
         zone.innerHTML = `
           <div class="ix-btn-row">
-            ${seals.map((s, i) => `<button class="ix-chip-btn ${opened.has(i) ? 'unlocked' : ''}" data-i="${i}" type="button">${opened.has(i) ? `✨ ${bi('曙光已照亮！', 'Light Shines!')}` : bi(s.zh, s.en)}</button>`).join('')}
+            ${seals.map((s, i) => `<button class="ix-chip-btn ${opened.has(i) ? 'unlocked' : ''}" data-i="${i}" type="button"><span>${opened.has(i) ? '✨' : '🌑'}</span> ${opened.has(i) ? bi('曙光已照亮！', 'Light Shines!') : bi(s.zh, s.en)}</button>`).join('')}
           </div>
-          <div id="ixOut">${n === 3 ? `<div class="ix-result-banner">🌅 ${bi('创世记 3:15 曙光显现：女人的后裔必胜过黑暗，救赎计划正式启动！', 'Genesis 3:15 Revealed: The Promised Offspring will defeat darkness!')}</div>` : ''}</div>`;
-        zone.querySelectorAll('.ix-chip-btn').forEach(btn => {
-          btn.addEventListener('click', () => triggerSeal(Number(btn.dataset.i)));
-        });
+          <div id="ixOut">${n === 3 ? `<div class="ix-result-banner">${bi('🌅 创世记 3:15 曙光显现：女人的后裔必胜过黑暗，救赎计划正式启动！', 'Genesis 3:15 Revealed: The Promised Offspring will defeat darkness!')}</div>` : ''}</div>`;
+        zone.querySelectorAll('.ix-chip-btn').forEach(btn => btn.addEventListener('click', () => triggerSeal(Number(btn.dataset.i))));
       }
-
       function triggerSeal(i) {
         if (opened.has(i)) return;
         opened.add(i);
@@ -794,8 +874,8 @@
       const titles = [
         { zh: '奇妙策士', en: 'Wonderful Counselor', x: 25, y: 20 },
         { zh: '全能的神', en: 'Mighty God', x: 75, y: 20 },
-        { zh: '永在的父', en: 'Everlasting Father', x: 25, y: 38 },
-        { zh: '和平的君', en: 'Prince of Peace', x: 75, y: 38 },
+        { zh: '永在的父', en: 'Everlasting Father', x: 25, y: 40 },
+        { zh: '和平的君', en: 'Prince of Peace', x: 75, y: 40 },
         { zh: '以马内利（神与我们同在）', en: 'Immanuel (God With Us)', isScroll: true }
       ];
       let unlocked = new Set();
@@ -807,19 +887,15 @@
           ${unlocked.has(4) ? `<div class="fx-star-burst" style="left:50%;top:26%"></div>` : ''}
           ${titles.map((t, i) => {
             if (!unlocked.has(i)) return '';
-            if (t.isScroll) {
-              return `<div class="fx-scroll-inscription" style="left:49%;top:74%">✨ ${bi('以马内利 · 神与我们同在', 'IMMANUEL · God With Us')}</div>`;
-            }
+            if (t.isScroll) return `<div class="fx-scroll-inscription" style="left:49%;top:74%">${bi('✨ 以马内利 · 神与我们同在', 'IMMANUEL · God With Us')}</div>`;
             return `<div class="fx-medallion" style="left:${t.x}%;top:${t.y}%">👑 ${bi(t.zh, t.en)}</div>`;
           }).join('')}
         `;
-
         zone.innerHTML = `
           <div class="ix-btn-row">
-            ${titles.map((t, i) => `<button class="ix-chip-btn ${unlocked.has(i) ? 'unlocked' : ''}" data-i="${i}" type="button">${unlocked.has(i) ? `👑 ${bi(t.zh, t.en)}` : `🔒 ${bi(`尊称 ${i + 1}`, `Title ${i + 1}`)}`}</button>`).join('')}
+            ${titles.map((t, i) => `<button class="ix-chip-btn ${unlocked.has(i) ? 'unlocked' : ''}" data-i="${i}" type="button"><span>${unlocked.has(i) ? '👑' : '🔒'}</span> ${unlocked.has(i) ? bi(t.zh, t.en) : bi(`尊称 ${i + 1}`, `Title ${i + 1}`)}</button>`).join('')}
           </div>
-          <div id="ixOut">${unlocked.size === titles.length ? `<div class="ix-result-banner">📜 ${bi('以赛亚古卷已全部铭刻点亮！耶稣既是完全的人，也是全能真神！', 'Isaiah’s scroll is illuminated! Jesus is both fully human and Mighty God!')}</div>` : ''}</div>`;
-
+          <div id="ixOut">${unlocked.size === titles.length ? `<div class="ix-result-banner">${bi('📜 以赛亚古卷已全部铭刻点亮！耶稣既是完全的人，也是全能真神！', 'Isaiah’s scroll is illuminated! Jesus is both fully human and Mighty God!')}</div>` : ''}</div>`;
         zone.querySelectorAll('.ix-chip-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const i = Number(btn.dataset.i);
@@ -835,10 +911,10 @@
 
     } else if (sc.id === 'd1_3') {
       const cities = [
-        { id: 'jer', x: 26, y: 34, zh: '🏛️ 耶路撒冷（首都王宫）', en: '🏛️ Jerusalem (Royal Capital)', ok: false, tipZh: '不是这里！虽然是大卫的首都，但弥迦书预言的是更小的地方。', tipEn: 'Not here! Jerusalem was the capital, but Micah named a smaller town.' },
-        { id: 'bab', x: 84, y: 24, zh: '🏯 巴比伦（东方帝国）', en: '🏯 Babylon (Eastern Empire)', ok: false, tipZh: '太远了！预言明确指出是在犹大地区。', tipEn: 'Too far! The prophecy points to the land of Judah.' },
-        { id: 'bet', x: 62, y: 39, zh: '⭐ 伯利恒（犹大小城）', en: '⭐ Bethlehem (Small Judean Town)', ok: true, tipZh: '🎯 精准锁定！弥迦书 5:2 提前 700 年精准指向伯利恒！', tipEn: '🎯 Target Locked! Micah 5:2 pinpointed Bethlehem 700 years early!' },
-        { id: 'naz', x: 34, y: 22, zh: '🏘️ 拿撒勒（北方村庄）', en: '🏘️ Nazareth (Northern Village)', ok: false, tipZh: '那是耶稣长大的地方，但祂出生的预言地点在南方犹大！', tipEn: 'Jesus grew up in Nazareth, but Micah named His southern birthplace!' }
+        { id: 'jer', icon: '🏛️', x: 26, y: 34, zh: '耶路撒冷（首都王宫）', en: 'Jerusalem (Royal Capital)', ok: false, tipZh: '不是这里！虽然是大卫的首都，但弥迦书预言的是更小的地方。', tipEn: 'Not here! Jerusalem was the capital, but Micah named a smaller town.' },
+        { id: 'bab', icon: '🏯', x: 84, y: 24, zh: '巴比伦（东方帝国）', en: 'Babylon (Eastern Empire)', ok: false, tipZh: '太远了！预言明确指出是在犹大地区。', tipEn: 'Too far! The prophecy points to the land of Judah.' },
+        { id: 'bet', icon: '⭐', x: 62, y: 39, zh: '伯利恒（犹大小城）', en: 'Bethlehem (Small Judean Town)', ok: true, tipZh: '🎯 精准锁定！弥迦书 5:2 提前 700 年精准指向伯利恒！', tipEn: 'Target Locked! Micah 5:2 pinpointed Bethlehem 700 years early!' },
+        { id: 'naz', icon: '🏘️', x: 34, y: 22, zh: '拿撒勒（北方村庄）', en: 'Nazareth (Northern Village)', ok: false, tipZh: '那是耶稣长大的地方，但祂出生的预言地点在南方犹大！', tipEn: 'Jesus grew up in Nazareth, but Micah named His southern birthplace!' }
       ];
       let curTarget = { x: 48, y: 46, state: 'idle', labelZh: '雷达待命扫描中…', labelEn: 'Radar Ready...' };
 
@@ -854,13 +930,13 @@
       }
       drawRadar();
 
-      zone.innerHTML = `<div class="ix-btn-row">${cities.map(c => `<button class="ix-chip-btn" data-cid="${c.id}" type="button">${bi(c.zh, c.en)}</button>`).join('')}</div><div id="ixOut"></div>`;
+      zone.innerHTML = `<div class="ix-btn-row">${cities.map(c => `<button class="ix-chip-btn" data-cid="${c.id}" type="button"><span>${c.icon}</span> ${bi(c.zh, c.en)}</button>`).join('')}</div><div id="ixOut"></div>`;
       zone.querySelectorAll('.ix-chip-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const c = cities.find(x => x.id === btn.dataset.cid);
           if (c.ok) {
             btn.classList.add('unlocked');
-            curTarget = { x: c.x, y: c.y, state: 'ok', labelZh: '🎯 已锁定：伯利恒 (31.7°N)', labelEn: '🎯 LOCKED: Bethlehem' };
+            curTarget = { x: c.x, y: c.y, state: 'ok', labelZh: '🎯 已锁定：伯利恒', labelEn: 'LOCKED: Bethlehem' };
             img.style.filter = 'brightness(1.1) saturate(1.14)';
             drawRadar();
             if (window.JuniorAudio) window.JuniorAudio.sfx.stampVerified();
@@ -868,7 +944,7 @@
             markSceneDone(sc.id);
           } else {
             btn.classList.add('wrong');
-            curTarget = { x: c.x, y: c.y, state: 'wrong', labelZh: '❌ 坐标不符', labelEn: '❌ Mismatch' };
+            curTarget = { x: c.x, y: c.y, state: 'wrong', labelZh: '❌ 坐标不符', labelEn: 'Mismatch' };
             drawRadar();
             if (window.JuniorAudio) window.JuniorAudio.sfx.wrong();
             $('ixOut').innerHTML = `<div style="color:#991b1b;font-weight:700;font-size:0.88rem;">📡 ${bi(c.tipZh, c.tipEn)}</div>`;
@@ -877,15 +953,12 @@
       });
 
     } else if (sc.id === 'd1_4') {
-      const starPts = [
-        [18, 22], [27, 14], [38, 20], [49, 12],
-        [60, 19], [70, 13], [80, 22], [88, 15]
-      ];
+      const starPts = [[18, 22], [27, 14], [38, 20], [49, 12], [60, 19], [70, 13], [80, 22], [88, 15]];
       const levels = [
         { n: 1, rot: 45, odds: '1 / 1,000', scrollZh: '应验1处：1 / 1,000', scrollEn: '1 Prophecy: 1 / 1,000', zh: '应验 1 个预言：像从全校 1,000 人中盲抽 1 人。', en: '1 Prophecy: Like picking 1 person out of 1,000 students.' },
         { n: 2, rot: 125, odds: '1 / 1,000,000', scrollZh: '应验2处：1 / 100万', scrollEn: '2 Prophecies: 1 in 1M', zh: '应验 2 个预言：一百万分之一，像整个吉打州里盲找 1 人！', en: '2 Prophecies: 1 in a million—like finding 1 person in an entire state!' },
         { n: 4, rot: 235, odds: '1 / 10¹⁰', scrollZh: '应验4处：1 / 100亿', scrollEn: '4 Prophecies: 1 / 10¹⁰', zh: '应验 4 个预言：一百亿分之一，比全地球总人口还要多！', en: '4 Prophecies: 1 in 10 billion—more than everyone on Earth!' },
-        { n: 8, rot: 360, odds: '1 / 10¹⁷ (一千万亿亿分之一)', scrollZh: '👑 8处：1 / 10¹⁷（耶稣应验300+处！）', scrollEn: '👑 8+: 1 / 10¹⁷ (300+ Fulfilled!)', zh: '应验 8 个预言：像把整个马来西亚铺满 60 厘米深的硬币，蒙眼一次就摸到唯一做了记号的那一枚！而耶稣应验了超过 300 个！', en: '8 Prophecies: Like covering an entire country knee-deep in coins and picking the 1 marked coin blindfolded on your first try! Jesus fulfilled 300+!' }
+        { n: 8, rot: 360, odds: '1 / 10¹⁷ (一千万亿亿分之一)', scrollZh: '👑 8处：1 / 10¹⁷（耶稣应验300+处！）', scrollEn: '8+: 1 / 10¹⁷ (300+ Fulfilled!)', zh: '应验 8 个预言：像把整个马来西亚铺满 60 厘米深的硬币，蒙眼一次就摸到唯一做了记号的那一枚！而耶稣应验了超过 300 个！', en: '8 Prophecies: Like covering an entire country knee-deep in coins and picking the 1 marked coin blindfolded on your first try! Jesus fulfilled 300+!' }
       ];
 
       function drawProbFx(lv) {
@@ -900,7 +973,6 @@
                 <circle r="5" fill="#fef08a" stroke="#f59e0b" stroke-width="1.5"/>
                 <text y="-14" text-anchor="middle" fill="#fef9c3" font-size="13" font-weight="800">#${idx + 1}</text>
               </g>`).join('')}
-            <!-- Animated Compass Needle Overlay on the Golden Compass -->
             <g transform="translate(254,328) rotate(${lv.rot})">
               <polygon points="0,-28 5,0 0,8 -5,0" fill="#ef4444"/>
               <polygon points="0,28 5,0 0,-8 -5,0" fill="#fef08a"/>
@@ -912,7 +984,7 @@
         `;
       }
 
-      zone.innerHTML = `<div class="ix-btn-row">${levels.map((lv, i) => `<button class="ix-chip-btn" data-i="${i}" type="button">📊 ${bi(`模拟 ${lv.n} 个预言`, `Test ${lv.n} Prophecies`)}</button>`).join('')}</div><div id="ixOut"></div>`;
+      zone.innerHTML = `<div class="ix-btn-row">${levels.map((lv, i) => `<button class="ix-chip-btn" data-i="${i}" type="button"><span>📊</span> ${bi(`模拟 ${lv.n} 个预言`, `Test ${lv.n} Prophecies`)}</button>`).join('')}</div><div id="ixOut"></div>`;
       zone.querySelectorAll('.ix-chip-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const lv = levels[Number(btn.dataset.i)];
@@ -921,7 +993,7 @@
           img.style.filter = lv.n === 8 ? 'brightness(1.12) saturate(1.15)' : 'brightness(1.04)';
           drawProbFx(lv);
           if (window.JuniorAudio) window.JuniorAudio.sfx.scrollUnfurl();
-          $('ixOut').innerHTML = `<div class="ix-result-banner"><strong>${lv.odds}</strong><br>${bi(lv.zh, lv.en)}</div>`;
+          $('ixOut').innerHTML = `<div class="ix-result-banner"><strong>${lv.odds}</strong>${bi(lv.zh, lv.en)}</div>`;
           if (lv.n === 8) markSceneDone(sc.id);
         });
       });
@@ -929,8 +1001,8 @@
     } else if (sc.id === 'd2_1') {
       fx.innerHTML = spawnMotesHtml(5);
       zone.innerHTML = `
-        <div style="font-size:0.9rem;font-weight:700;">📜 ${bi('旧约以赛亚书 7:14（主前700年） ➔ 新约马太福音 1:21–23（童女马利亚生耶稣）', 'Isaiah 7:14 (700 BC) ➔ Matthew 1:21–23 (Mary gives birth to Jesus)')}</div>
-        <div><button class="btn-gold-primary" id="btnStampFulfilled" type="button">🖋️ ${bi('核对无误！盖下「精准应验」印章', 'Verified! Stamp FULFILLED')}</button></div>
+        <div style="font-size:0.88rem;font-weight:700;">📜 ${bi('旧约以赛亚书 7:14（主前700年） ➔ 新约马太福音 1:21–23（童女马利亚生耶稣）', 'Isaiah 7:14 (700 BC) ➔ Matthew 1:21–23 (Mary gives birth to Jesus)')}</div>
+        <div><button class="btn-gold-primary" id="btnStampFulfilled" type="button"><span>🖋️</span> ${bi('核对无误！盖下「精准应验」印章', 'Verified! Stamp FULFILLED')}</button></div>
         <div id="ixOut"></div>`;
       $('btnStampFulfilled').addEventListener('click', () => {
         if (window.JuniorAudio) window.JuniorAudio.sfx.stampVerified();
@@ -938,10 +1010,10 @@
         fx.innerHTML = `
           <div class="fx-god-rays" style="opacity:0.85"></div>
           ${spawnMotesHtml(12)}
-          <div class="fx-sky-crest">🕊️ ${bi('加百列报喜 · 耶稣＝耶和华拯救', 'Gabriel’s Annunciation · Jesus = The Lord Saves')}</div>
+          <div class="fx-sky-crest">${bi('🕊️ 加百列报喜 · 耶稣＝耶和华拯救', 'Gabriel’s Annunciation · Jesus = The Lord Saves')}</div>
           <div class="fx-image-stamp">✅ 精准应验 · ISAIAH 7:14 FULFILLED</div>
         `;
-        $('ixOut').innerHTML = `<div class="ix-result-banner">✨ ${bi('跨越 700 年的童女怀孕预言，在拿撒勒精准应验在马利亚身上！', 'Spoken 700 years earlier, Isaiah 7:14 was fulfilled in Nazareth!')}</div>`;
+        $('ixOut').innerHTML = `<div class="ix-result-banner">${bi('✨ 跨越 700 年的童女怀孕预言，在拿撒勒精准应验在马利亚身上！', 'Spoken 700 years earlier, Isaiah 7:14 was fulfilled in Nazareth!')}</div>`;
         markSceneDone(sc.id);
       });
 
@@ -969,26 +1041,18 @@
               ${i < step ? '✅' : '📍'} ${s.km}
             </button>`).join('')}
         `;
-        fx.querySelectorAll('[data-fx-click]').forEach(el => {
-          el.addEventListener('click', () => advanceStop(Number(el.dataset.fxClick)));
-        });
-
+        fx.querySelectorAll('[data-fx-click]').forEach(el => el.addEventListener('click', () => advanceStop(Number(el.dataset.fxClick))));
         zone.innerHTML = `
-          <div class="ix-btn-row">${stops.map((s, i) => `<button class="ix-chip-btn ${i < step ? 'unlocked' : ''}" data-i="${i}" type="button">${i < step ? '✅' : '📍'} ${s.km} · ${bi(s.zh, s.en)}</button>`).join('')}</div>
-          <div id="ixOut">${step === 4 ? `<div class="ix-result-banner">⭐ ${bi('140 公里翻山越岭抵达伯利恒！罗马帝国的人口普查完美应验了弥迦书 5:2！', '140 km complete! Caesar’s census brought them right to Bethlehem to fulfill Micah 5:2!')}</div>` : ''}</div>`;
-        zone.querySelectorAll('.ix-chip-btn').forEach(b => {
-          b.addEventListener('click', () => advanceStop(Number(b.dataset.i)));
-        });
+          <div class="ix-btn-row">${stops.map((s, i) => `<button class="ix-chip-btn ${i < step ? 'unlocked' : ''}" data-i="${i}" type="button"><span>${i < step ? '✅' : '📍'}</span> ${bi(`${s.km} · ${s.zh}`, `${s.km} · ${s.en}`)}</button>`).join('')}</div>
+          <div id="ixOut">${step === 4 ? `<div class="ix-result-banner">${bi('⭐ 140 公里翻山越岭抵达伯利恒！罗马帝国的人口普查完美应验了弥迦书 5:2！', '140 km complete! Caesar’s census brought them right to Bethlehem to fulfill Micah 5:2!')}</div>` : ''}</div>`;
+        zone.querySelectorAll('.ix-chip-btn').forEach(b => b.addEventListener('click', () => advanceStop(Number(b.dataset.i))));
       }
 
       function advanceStop(idx) {
         if (idx === step) {
           step++;
           if (window.JuniorAudio) window.JuniorAudio.sfx.correct(step);
-          if (step === 4) {
-            img.style.filter = 'brightness(1.1) saturate(1.12)';
-            markSceneDone(sc.id);
-          }
+          if (step === 4) { img.style.filter = 'brightness(1.1) saturate(1.12)'; markSceneDone(sc.id); }
           drawStops();
         } else if (idx > step) {
           if (window.JuniorAudio) window.JuniorAudio.sfx.click();
@@ -1000,9 +1064,9 @@
     } else if (sc.id === 'd2_3') {
       let lit = new Set();
       const zones = [
-        { zh: '🌌 夜空星域一', en: '🌌 Sky Sector 1', x: 24, y: 24 },
-        { zh: '🌌 中央天军星海', en: '🌌 Sky Sector 2', x: 52, y: 18 },
-        { zh: '🌌 伯利恒山谷星域', en: '🌌 Sky Sector 3', x: 78, y: 26 }
+        { zh: '夜空星域一', en: 'Sky Sector 1', x: 24, y: 24 },
+        { zh: '中央天军星海', en: 'Sky Sector 2', x: 52, y: 18 },
+        { zh: '伯利恒山谷星域', en: 'Sky Sector 3', x: 78, y: 26 }
       ];
 
       function syncD23() {
@@ -1012,23 +1076,17 @@
           <div class="fx-god-rays" style="opacity:${(n / 3).toFixed(2)}"></div>
           ${n > 0 ? spawnMotesHtml(n * 5) : ''}
           ${zones.map((z, i) => lit.has(i)
-            ? `<div class="fx-medallion" style="left:${z.x}%;top:${z.y}%">🎺 ♪ ${bi('荣光赞美', 'Angelic Praise')} ♫</div>`
-            : `<button class="fx-dark-seal" style="left:${z.x}%;top:${z.y}%" data-fx-click="${i}" type="button">${bi(z.zh, z.en)}</button>`
+            ? `<div class="fx-medallion" style="left:${z.x}%;top:${z.y}%">🎺 ${bi('荣光赞美 ♪', 'Angelic Praise ♫')}</div>`
+            : `<button class="fx-dark-seal" style="left:${z.x}%;top:${z.y}%" data-fx-click="${i}" type="button">🌌 ${bi(z.zh, z.en)}</button>`
           ).join('')}
-          ${n === 3 ? `<div class="fx-sky-crest">🎺 ${bi('在至高之处荣耀归与神！（路加福音 2:14）', 'Glory to God in the Highest! (Luke 2:14)')}</div>` : ''}
+          ${n === 3 ? `<div class="fx-sky-crest">${bi('🎺 在至高之处荣耀归与神！（路加福音 2:14）', 'Glory to God in the Highest! (Luke 2:14)')}</div>` : ''}
         `;
-        fx.querySelectorAll('[data-fx-click]').forEach(el => {
-          el.addEventListener('click', () => triggerStar(Number(el.dataset.fxClick)));
-        });
-
+        fx.querySelectorAll('[data-fx-click]').forEach(el => el.addEventListener('click', () => triggerStar(Number(el.dataset.fxClick))));
         zone.innerHTML = `
-          <div class="ix-btn-row">${zones.map((z, i) => `<button class="ix-chip-btn ${lit.has(i) ? 'unlocked' : ''}" data-i="${i}" type="button">${lit.has(i) ? `✨ ${bi('天军荣光照耀！', 'Glory Shines!')}` : bi(z.zh, z.en)}</button>`).join('')}</div>
-          <div id="ixOut">${n === 3 ? `<div class="ix-result-banner">🎺 ${bi('「在至高之处荣耀归与神！在地上平安归与祂所喜悦的人！」', '“Glory to God in the highest heaven, and on earth peace!”')}</div>` : ''}</div>`;
-        zone.querySelectorAll('.ix-chip-btn').forEach(btn => {
-          btn.addEventListener('click', () => triggerStar(Number(btn.dataset.i)));
-        });
+          <div class="ix-btn-row">${zones.map((z, i) => `<button class="ix-chip-btn ${lit.has(i) ? 'unlocked' : ''}" data-i="${i}" type="button"><span>${lit.has(i) ? '✨' : '🌌'}</span> ${lit.has(i) ? bi('天军荣光照耀！', 'Glory Shines!') : bi(z.zh, z.en)}</button>`).join('')}</div>
+          <div id="ixOut">${n === 3 ? `<div class="ix-result-banner">${bi('🎺 「在至高之处荣耀归与神！在地上平安归与祂所喜悦的人！」', '“Glory to God in the highest heaven, and on earth peace!”')}</div>` : ''}</div>`;
+        zone.querySelectorAll('.ix-chip-btn').forEach(btn => btn.addEventListener('click', () => triggerStar(Number(btn.dataset.i))));
       }
-
       function triggerStar(i) {
         if (lit.has(i)) return;
         lit.add(i);
@@ -1040,9 +1098,9 @@
 
     } else if (sc.id === 'd2_4') {
       const chests = [
-        { x: 24, y: 28, badgeZh: '👑 黄金＝尊贵君王', badgeEn: '👑 Gold = Royal King', zh: '👑 黄金宝匣', en: '👑 Gold Chest', meaningZh: '黄金＝尊贵君王（耶稣是万王之王）', meaningEn: 'Gold = Royal King (Jesus is King of Kings)' },
-        { x: 52, y: 20, badgeZh: '🕊️ 乳香＝神圣祭司', badgeEn: '🕊️ Frankincense = Priest', zh: '🕊️ 乳香宝匣', en: '🕊️ Frankincense Chest', meaningZh: '乳香＝神圣大祭司（耶稣是神与人的中保）', meaningEn: 'Frankincense = Divine Priest (Mediator between God and us)' },
-        { x: 78, y: 28, badgeZh: '✝️ 没药＝代赎受苦伏笔', badgeEn: '✝️ Myrrh = Sacrifice', zh: '🌿 没药宝匣', en: '🌿 Myrrh Chest', meaningZh: '没药＝安葬香料（伏笔预告第3天：耶稣将为世人受苦代赎！）', meaningEn: 'Myrrh = Burial Spice (Foreshadowing Day 3: Jesus’ sacrifice on the Cross!)' }
+        { icon: '👑', x: 24, y: 28, badgeZh: '黄金＝尊贵君王', badgeEn: 'Gold = Royal King', zh: '黄金宝匣', en: 'Gold Chest', meaningZh: '👑 黄金＝尊贵君王（耶稣是万王之王）', meaningEn: 'Gold = Royal King (Jesus is King of Kings)' },
+        { icon: '🕊️', x: 52, y: 20, badgeZh: '乳香＝神圣祭司', badgeEn: 'Frankincense = Priest', zh: '乳香宝匣', en: 'Frankincense Chest', meaningZh: '🕊️ 乳香＝神圣大祭司（耶稣是神与人的中保）', meaningEn: 'Frankincense = Divine Priest (Mediator between God and us)' },
+        { icon: '🌿', x: 78, y: 28, badgeZh: '没药＝代赎受苦伏笔', badgeEn: 'Myrrh = Sacrifice', zh: '没药宝匣', en: 'Myrrh Chest', meaningZh: '🌿 没药＝安葬香料（伏笔预告第3天：耶稣将为世人受苦代赎！）', meaningEn: 'Myrrh = Burial Spice (Foreshadowing Day 3: Jesus’ sacrifice on the Cross!)' }
       ];
       let opened = new Set();
 
@@ -1051,11 +1109,11 @@
         fx.innerHTML = `
           ${opened.size > 0 ? spawnMotesHtml(opened.size * 4) : ''}
           ${opened.size === 3 ? `<div class="fx-star-burst" style="left:52%;top:18%"></div>` : ''}
-          ${chests.map((c, i) => opened.has(i) ? `<div class="fx-medallion" style="left:${c.x}%;top:${c.y}%">${bi(c.badgeZh, c.badgeEn)}</div>` : '').join('')}
+          ${chests.map((c, i) => opened.has(i) ? `<div class="fx-medallion" style="left:${c.x}%;top:${c.y}%">${c.icon} ${bi(c.badgeZh, c.badgeEn)}</div>` : '').join('')}
         `;
         zone.innerHTML = `
-          <div class="ix-btn-row">${chests.map((c, i) => `<button class="ix-chip-btn ${opened.has(i) ? 'unlocked' : ''}" data-i="${i}" type="button">🎁 ${bi(c.zh, c.en)}</button>`).join('')}</div>
-          <div id="ixOut">${opened.size ? `<div class="ix-result-banner">${Array.from(opened).sort().map(k => `• ${bi(chests[k].meaningZh, chests[k].meaningEn)}`).join('<br>')}</div>` : ''}</div>`;
+          <div class="ix-btn-row">${chests.map((c, i) => `<button class="ix-chip-btn ${opened.has(i) ? 'unlocked' : ''}" data-i="${i}" type="button"><span>🎁</span> ${bi(c.zh, c.en)}</button>`).join('')}</div>
+          <div id="ixOut">${opened.size ? `<div class="ix-result-banner">${Array.from(opened).sort().map(k => `<div style="margin-bottom:6px;">${bi(chests[k].meaningZh, chests[k].meaningEn)}</div>`).join('')}</div>` : ''}</div>`;
         zone.querySelectorAll('.ix-chip-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             opened.add(Number(btn.dataset.i));
@@ -1068,46 +1126,40 @@
       syncD24();
 
     } else if (sc.id === 'd3_1') {
-      let sawSilver = false;
-      let choseObey = false;
-
+      let sawSilver = false, choseObey = false;
       function syncD31() {
         img.style.filter = choseObey ? 'brightness(1.14) contrast(1.06)' : sawSilver ? 'brightness(0.86) saturate(0.85)' : '';
         fx.innerHTML = `
-          ${sawSilver ? `<div class="fx-medallion" style="left:24%;top:28%;border-color:#cbd5e1;color:#e2e8f0;">🪙 ×30 · ${bi('撒迦利亚书 11:12 应验', 'Zechariah 11:12 Fulfilled')}</div>` : ''}
+          ${sawSilver ? `<div class="fx-medallion" style="left:24%;top:28%;border-color:#cbd5e1;color:#e2e8f0;">🪙 ${bi('30银币 · 撒迦利亚书 11:12', '30 Coins · Zechariah 11:12')}</div>` : ''}
           ${choseObey ? `
             <div class="fx-god-rays" style="opacity:0.9"></div>
             ${spawnMotesHtml(10)}
-            <div class="fx-sky-crest">🙏 ${bi('「不要照我的意思，只要照你的意思！」', '“Not My will, but Yours be done!”')}</div>
+            <div class="fx-sky-crest">${bi('🙏 「不要照我的意思，只要照你的意思！」', '“Not My will, but Yours be done!”')}</div>
           ` : ''}
         `;
       }
-
       zone.innerHTML = `
         <div class="ix-btn-row">
-          <button class="ix-chip-btn" id="btnSilver" type="button">🪙 ${bi('犹大的选择：30块银子', 'Judas: 30 Silver Coins')}</button>
-          <button class="ix-chip-btn" id="btnObey" type="button">🙏 ${bi('耶稣的选择：顺服天父旨意', 'Jesus: Obey Father’s Will')}</button>
+          <button class="ix-chip-btn" id="btnSilver" type="button"><span>🪙</span> ${bi('犹大的选择：30块银子', 'Judas: 30 Silver Coins')}</button>
+          <button class="ix-chip-btn" id="btnObey" type="button"><span>🙏</span> ${bi('耶稣的选择：顺服天父旨意', 'Jesus: Obey Father’s Will')}</button>
         </div>
         <div id="ixOut"></div>`;
       $('btnSilver').addEventListener('click', () => {
-        sawSilver = true;
-        syncD31();
+        sawSilver = true; syncD31();
         if (window.JuniorAudio) window.JuniorAudio.sfx.click();
-        $('ixOut').innerHTML = `<div style="color:#92400e;font-weight:700;">🪙 ${bi('撒迦利亚书 11:12 早就预言了 30 块银子的背叛——人类的软弱无法阻挡神的救恩计划！请再点击耶稣的选择。', 'Zechariah 11:12 foretold the 30 pieces of silver—now tap Jesus’ choice!')}</div>`;
+        $('ixOut').innerHTML = `<div style="color:#92400e;font-weight:700;">🪙 ${bi('撒迦利亚书 11:12 早就预言了 30 块银子的背叛——请再点击耶稣的选择。', 'Zechariah 11:12 foretold the 30 pieces of silver—now tap Jesus’ choice!')}</div>`;
       });
       $('btnObey').addEventListener('click', () => {
         choseObey = true;
         $('btnObey').classList.add('unlocked');
         syncD31();
         if (window.JuniorAudio) window.JuniorAudio.sfx.stampVerified();
-        $('ixOut').innerHTML = `<div class="ix-result-banner">❤️ ${bi('「不要照我的意思，只要照你的意思！」因着耶稣在客西马尼园的顺服，我们才有救恩！', '“Not My will, but Yours be done!” Because Jesus obeyed in love, we have salvation!')}</div>`;
+        $('ixOut').innerHTML = `<div class="ix-result-banner">${bi('❤️ 「不要照我的意思，只要照你的意思！」因着耶稣在客西马尼园的顺服，我们才有救恩！', '“Not My will, but Yours be done!” Because Jesus obeyed in love, we have salvation!')}</div>`;
         markSceneDone(sc.id);
       });
 
     } else if (sc.id === 'd3_2') {
-      let paid = false;
-      let torn = false;
-
+      let paid = false, torn = false;
       function syncD32() {
         img.style.filter = torn ? 'brightness(1.16) saturate(1.15)' : paid ? 'brightness(1.02)' : 'brightness(0.75)';
         fx.classList.toggle('fx-veil-torn', torn);
@@ -1115,17 +1167,16 @@
           ${torn ? `<div class="fx-god-rays" style="opacity:0.95"></div>${spawnMotesHtml(12)}` : ''}
           <div class="fx-full-veil-half fx-full-veil-left"></div>
           <div class="fx-full-veil-half fx-full-veil-right"></div>
-          ${!paid ? `<div class="fx-sky-crest" style="background:rgba(59,7,100,0.92);border-color:#c084fc;">🟣 ${bi('圣殿厚重幔子（隔绝神与人）', 'The Heavy Temple Curtain')}</div>` : ''}
+          ${!paid ? `<div class="fx-sky-crest" style="background:rgba(59,7,100,0.92);border-color:#c084fc;">${bi('🟣 圣殿厚重幔子（隔绝神与人）', 'The Heavy Temple Curtain')}</div>` : ''}
           ${paid ? `<div class="fx-image-stamp">✝️ 成了！TETELESTAI · PAID IN FULL</div>` : ''}
-          ${torn ? `<div class="fx-sky-crest">✨ ${bi('圣殿幔子从上到下裂为两半！通往天父的路敞开了！', 'Temple Veil Torn Top-to-Bottom! Way to God Open!')}</div>` : ''}
+          ${torn ? `<div class="fx-sky-crest">${bi('✨ 圣殿幔子从上到下裂为两半！通往天父的路敞开了！', 'Temple Veil Torn Top-to-Bottom! Way to God Open!')}</div>` : ''}
         `;
       }
       syncD32();
-
       zone.innerHTML = `
         <div class="ix-btn-row">
-          <button class="btn-gold-primary" id="btnPayDebt" type="button">🖋️ ${bi('步骤1：盖下「成了！罪债付清」', 'Step 1: Stamp PAID IN FULL')}</button>
-          <button class="ix-chip-btn" id="btnTearVeil" type="button" disabled>⚡ ${bi('步骤2：见证圣殿幔子从上到下裂开', 'Step 2: Tear the Temple Veil')}</button>
+          <button class="btn-gold-primary" id="btnPayDebt" type="button"><span>🖋️</span> ${bi('步骤1：盖下「成了！罪债付清」', 'Step 1: Stamp PAID IN FULL')}</button>
+          <button class="ix-chip-btn" id="btnTearVeil" type="button" disabled><span>⚡</span> ${bi('步骤2：见证圣殿幔子从上到下裂开', 'Step 2: Tear the Temple Veil')}</button>
         </div>
         <div id="ixOut"></div>`;
       $('btnPayDebt').addEventListener('click', () => {
@@ -1141,25 +1192,23 @@
         $('btnTearVeil').classList.add('unlocked');
         syncD32();
         if (window.JuniorAudio) window.JuniorAudio.sfx.veilTear();
-        $('ixOut').innerHTML = `<div class="ix-result-banner">✝️ ${bi('罪债全数还清！神亲自从上到下裂开幔子，欢迎我们随时坦然来到祂面前！', 'Paid in full! God tore the curtain from top to bottom!')}</div>`;
+        $('ixOut').innerHTML = `<div class="ix-result-banner">${bi('✝️ 罪债全数还清！神亲自从上到下裂开幔子，欢迎我们随时坦然来到祂面前！', 'Paid in full! God tore the curtain from top to bottom!')}</div>`;
         markSceneDone(sc.id);
       });
 
     } else if (sc.id === 'd3_3') {
       let rolled = false;
-
       function syncD33() {
         img.style.filter = rolled ? 'brightness(1.15) saturate(1.18)' : 'brightness(0.54) saturate(0.75)';
         fx.innerHTML = `
-          ${rolled ? `<div class="fx-god-rays" style="opacity:0.95"></div>${spawnMotesHtml(14)}<div class="fx-sky-crest">🌅 ${bi('祂不在这里，已经照祂所说的复活了！', 'He Is Not Here — He Has Risen!')}</div>` : ''}
+          ${rolled ? `<div class="fx-god-rays" style="opacity:0.95"></div>${spawnMotesHtml(14)}<div class="fx-sky-crest">${bi('🌅 祂不在这里，已经照祂所说的复活了！', 'He Is Not Here — He Has Risen!')}</div>` : ''}
           <button class="fx-tomb-boulder ${rolled ? 'rolled' : ''}" data-fx-click="roll" type="button">
-            🪨<br>${rolled ? 'EMPTY!' : bi('点击滚开', 'TAP ROLL')}
+            🪨${rolled ? bi('空坟墓', 'EMPTY!') : bi('点击滚开', 'TAP ROLL')}
           </button>
         `;
         const b = fx.querySelector('[data-fx-click="roll"]');
         if (b && !rolled) b.addEventListener('click', doRoll);
       }
-
       function doRoll() {
         if (rolled) return;
         rolled = true;
@@ -1168,23 +1217,21 @@
         syncD33();
         const btn = $('btnRollTomb');
         if (btn) btn.disabled = true;
-        $('ixOut').innerHTML = `<div class="ix-result-banner">🎉 ${bi('哈利路亚！墓石滚开，空坟墓发出荣耀晨光，耶稣胜过死亡永远活着！', 'Hallelujah! The stone rolled away and Jesus lives forevermore!')}</div>`;
+        $('ixOut').innerHTML = `<div class="ix-result-banner">${bi('🎉 哈利路亚！墓石滚开，空坟墓发出荣耀晨光，耶稣胜过死亡永远活着！', 'Hallelujah! The stone rolled away and Jesus lives forevermore!')}</div>`;
         markSceneDone(sc.id);
       }
-
       syncD33();
       zone.innerHTML = `
-        <div><button class="btn-gold-primary" id="btnRollTomb" type="button">🌅 ${bi('点击滚开墓门巨石（也可直接点击画中巨石）！', 'Tap to Roll Away the Tomb Stone!')}</button></div>
+        <div><button class="btn-gold-primary" id="btnRollTomb" type="button"><span>🌅</span> ${bi('点击滚开墓门巨石（也可直接点击画中巨石）！', 'Tap to Roll Away the Tomb Stone!')}</button></div>
         <div id="ixOut"></div>`;
       $('btnRollTomb').addEventListener('click', doRoll);
 
     } else if (sc.id === 'd3_4') {
       const choices = [
-        { id: 'know', badgeZh: '📖 心愿：渴慕认识主耶稣', badgeEn: '📖 Desire: Know Jesus More', zh: '📖 我想更多读圣经认识耶稣', en: '📖 I want to know Jesus more through the Bible' },
-        { id: 'trust', badgeZh: '❤️ 决定：信靠救主耶稣', badgeEn: '❤️ Decision: Trust Jesus', zh: '❤️ 我愿意相信并接受耶稣作我的救主', en: '❤️ I choose to trust Jesus as my Savior' },
-        { id: 'share', badgeZh: '🌟 使命：分享福音好消息', badgeEn: '🌟 Mission: Share Good News', zh: '🌟 我要把耶稣的爱分享给家人朋友', en: '🌟 I want to share Jesus’ love with others' }
+        { id: 'know', icon: '📖', badgeZh: '心愿：渴慕认识主耶稣', badgeEn: 'Desire: Know Jesus More', zh: '我想更多读圣经认识耶稣', en: 'I want to know Jesus more through the Bible' },
+        { id: 'trust', icon: '❤️', badgeZh: '决定：信靠救主耶稣', badgeEn: 'Decision: Trust Jesus', zh: '我愿意相信并接受耶稣作我的救主', en: 'I choose to trust Jesus as my Savior' },
+        { id: 'share', icon: '🌟', badgeZh: '使命：分享福音好消息', badgeEn: 'Mission: Share Good News', zh: '我要把耶稣的爱分享给家人朋友', en: 'I want to share Jesus’ love with others' }
       ];
-
       function syncD34() {
         const picked = choices.find(c => c.id === state.faithResponse);
         if (picked) {
@@ -1192,17 +1239,16 @@
           fx.innerHTML = `
             <div class="fx-god-rays" style="opacity:0.9"></div>
             ${spawnMotesHtml(12)}
-            <div class="fx-sky-crest">👑 ${bi('上帝永不改变的救赎计划 · 因信得生', 'God’s Unchanging Plan · Life in His Name')}</div>
-            <div class="fx-scroll-inscription" style="left:53%;top:66%">${bi(picked.badgeZh, picked.badgeEn)}</div>
+            <div class="fx-sky-crest">${bi('👑 上帝永不改变的救赎计划 · 因信得生', 'God’s Unchanging Plan · Life in His Name')}</div>
+            <div class="fx-scroll-inscription" style="left:53%;top:66%">${picked.icon} ${bi(picked.badgeZh, picked.badgeEn)}</div>
           `;
         } else {
           fx.innerHTML = spawnMotesHtml(4);
         }
       }
       syncD34();
-
       zone.innerHTML = `
-        <div class="ix-btn-row">${choices.map(c => `<button class="ix-chip-btn ${state.faithResponse === c.id ? 'unlocked' : ''}" data-fid="${c.id}" type="button">${bi(c.zh, c.en)}</button>`).join('')}</div>
+        <div class="ix-btn-row">${choices.map(c => `<button class="ix-chip-btn ${state.faithResponse === c.id ? 'unlocked' : ''}" data-fid="${c.id}" type="button"><span>${c.icon}</span> ${bi(c.zh, c.en)}</button>`).join('')}</div>
         <div id="ixOut"></div>`;
       zone.querySelectorAll('.ix-chip-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1216,7 +1262,7 @@
           $('ixOut').innerHTML = `
             <div class="ix-result-banner" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
               <span>🙏 ${bi('你的回应已铭刻在时光卷轴上！愿主耶稣常与你同在！', 'Your response is inscribed on the scroll! May Jesus walk with you always!')}</span>
-              <button class="btn-gold-primary" id="btnOpenCertFromScene" type="button">🏆 ${bi('打开我的探险证书', 'Open My Certificate')}</button>
+              <button class="btn-gold-primary" id="btnOpenCertFromScene" type="button"><span>🏆</span> ${bi('打开我的探险证书', 'Open My Certificate')}</button>
             </div>`;
           $('btnOpenCertFromScene').addEventListener('click', openBadgeModal);
         });
@@ -1230,15 +1276,19 @@
       const cleared = state.clearedGames.includes(g.id);
       return `
         <article class="game-tile" data-game-id="${g.id}">
-          <div class="game-tile-top">
+          <div class="game-tile-banner">
+            <img src="${g.banner}" alt="${g.zh}" loading="lazy" />
+            <div class="game-tile-banner-scrim"></div>
             <div class="game-tile-ico">${g.icon}</div>
-            ${cleared ? `<span class="game-cleared-tag">✅ ${bi('已通关', 'Cleared')}</span>` : ''}
+            ${cleared ? `<span class="game-cleared-tag">✅ 已通关</span>` : ''}
           </div>
-          <h3>${bi(g.zh, g.en)}</h3>
-          <p>${bi(g.descZh, g.descEn)}</p>
-          <div class="game-tile-meta">
-            <span>🟢🟡🔴 3级难度</span>
-            <span>${bi('开始挑战 →', 'Play →')}</span>
+          <div class="game-tile-body">
+            <h3>${bi(g.zh, g.en)}</h3>
+            <p>${bi(g.descZh, g.descEn)}</p>
+            <div class="game-tile-meta">
+              <span>🟢🟡🔴 3 Tiers</span>
+              <span>${bi('立即挑战 →', 'Play Quest →')}</span>
+            </div>
           </div>
         </article>`;
     }).join('');
@@ -1275,7 +1325,7 @@
 
     $('gamesHubPanel').classList.add('hidden');
     $('gameStagePanel').classList.remove('hidden');
-    $('activeGameTitle').innerHTML = `${meta.icon} ${bi(meta.zh, meta.en)}`;
+    $('activeGameTitle').innerHTML = `<span>${meta.icon}</span> ${bi(meta.zh, meta.en)}`;
     syncDifficultyButtons();
 
     if (window.JuniorAudio) window.JuniorAudio.sfx.scrollUnfurl();
@@ -1292,29 +1342,29 @@
     if (window.JuniorAudio) window.JuniorAudio.sfx.fanfare();
     mount.innerHTML = `
       <div class="victory-panel">
-        <div style="font-size:3rem;">🏆</div>
+        <div style="font-size:3.2rem;">🏆</div>
         <h3>${bi(titleZh, titleEn)}</h3>
-        <p style="color:#e2e8f0;max-width:520px;margin:8px auto;">${bi(summaryZh, summaryEn)}</p>
-        <div style="color:#fde047;font-weight:900;font-size:1.05rem;">+${xpGain} XP · 🏅 ${bi('探险勋章已入库！', 'Badge Unlocked!')}</div>
+        <div style="color:#e2e8f0;max-width:540px;margin:10px auto;">${bi(summaryZh, summaryEn)}</div>
+        <div style="color:#fde047;font-weight:900;font-size:1.05rem;margin-top:8px;">+${xpGain} XP · 🏅 ${bi('探险勋章已入库！', 'Badge Unlocked!')}</div>
         <div class="victory-actions">
-          <button class="btn-gold-primary" id="btnReplayGame" type="button">🔄 ${bi('再玩一次', 'Play Again')}</button>
-          <button class="btn-glass-secondary" id="btnVictoryHub" type="button">🎮 ${bi('挑战其他游戏', 'More Games')}</button>
+          <button class="btn-gold-primary" id="btnReplayGame" type="button"><span>🔄</span> ${bi('再玩一次', 'Play Again')}</button>
+          <button class="btn-glass-secondary" id="btnVictoryHub" type="button"><span>🎮</span> ${bi('挑战其他游戏', 'More Games')}</button>
         </div>
       </div>`;
     $('btnReplayGame').addEventListener('click', () => launchGame(gameId));
     $('btnVictoryHub').addEventListener('click', showGamesHub);
   }
 
-  /* ==================== GAME 1: 预言侦探连线 (NO SPOILER HIGHLIGHTS!) ==================== */
+  /* ==================== GAME 1: 预言侦探连线 (ILLUSTRATED CARDS + SVG LASER BEAMS!) ==================== */
   const G1_PAIRS = [
-    { id: 'p1', otZh: '📜 创世记 3:15 · 女人的后裔要伤蛇的头', otEn: '📜 Gen 3:15 · Offspring of woman crushes serpent', ntZh: '✨ 加拉太书 4:4 · 耶稣为女子所生胜过魔鬼', ntEn: '✨ Gal 4:4 · Jesus born of a woman defeats evil' },
-    { id: 'p2', otZh: '📜 以赛亚书 7:14 · 必有童女怀孕生子名叫以马内利', otEn: '📜 Isa 7:14 · Virgin bears a son called Immanuel', ntZh: '✨ 马太福音 1:23 · 童女马利亚因圣灵怀了耶稣', ntEn: '✨ Matt 1:23 · Virgin Mary conceives Jesus' },
-    { id: 'p3', otZh: '📜 弥迦书 5:2 · 救主必出于犹大小城伯利恒', otEn: '📜 Mic 5:2 · Ruler of Israel born in Bethlehem', ntZh: '✨ 路加福音 2:4 · 约瑟带马利亚赴伯利恒生耶稣', ntEn: '✨ Luke 2:4 · Jesus born in Bethlehem during census' },
-    { id: 'p4', otZh: '📜 耶利米书 23:5 · 给大卫兴起公义的后裔', otEn: '📜 Jer 23:5 · Righteous Branch from King David', ntZh: '✨ 马太福音 1:1 · 耶稣是大卫王的合法后裔', ntEn: '✨ Matt 1:1 · Jesus is the Son of David' },
-    { id: 'p5', otZh: '📜 以赛亚书 60:6 · 东方献上黄金与乳香赞美主', otEn: '📜 Isa 60:6 · Nations bring gold and frankincense', ntZh: '✨ 马太福音 2:11 · 东方博士献上黄金乳香没药', ntEn: '✨ Matt 2:11 · Magi bring gold, frankincense & myrrh' },
-    { id: 'p6', otZh: '📜 撒迦利亚书 11:12 · 被出卖的工价是三十块银子', otEn: '📜 Zech 11:12 · Sold for thirty pieces of silver', ntZh: '✨ 马太福音 26:15 · 犹大为三十块银子出卖耶稣', ntEn: '✨ Matt 26:15 · Judas betrays Jesus for 30 silver coins' },
-    { id: 'p7', otZh: '📜 诗篇 22:16 · 他们扎了我的手，我的脚', otEn: '📜 Ps 22:16 · They pierce my hands and my feet', ntZh: '✨ 约翰福音 19:18 · 耶稣在各各他被钉十字架', ntEn: '✨ John 19:18 · Jesus crucified at Golgotha' },
-    { id: 'p8', otZh: '📜 诗篇 16:10 · 不叫你的圣者见朽坏', otEn: '📜 Ps 16:10 · Will not let Your Holy One see decay', ntZh: '✨ 马太福音 28:6 · 第三天清晨耶稣从死里复活', ntEn: '✨ Matt 28:6 · Jesus rose alive on the third morning' }
+    { id: 'p1', img: 'images/d1_1_eden_promise.jpg', otRef: '创世记 3:15 · Gen 3:15', otZh: '女人的后裔要伤蛇的头', otEn: 'Offspring of woman crushes serpent', ntRef: '加拉太书 4:4 · Gal 4:4', ntZh: '耶稣为女子所生胜过恶者', ntEn: 'Jesus born of a woman defeats evil' },
+    { id: 'p2', img: 'images/d1_2_isaiah_scroll.jpg', otRef: '以赛亚书 7:14 · Isa 7:14', otZh: '童女怀孕生子名叫以马内利', otEn: 'Virgin bears a son called Immanuel', ntRef: '马太福音 1:23 · Matt 1:23', ntZh: '童女马利亚因圣灵怀了耶稣', ntEn: 'Virgin Mary conceives Jesus' },
+    { id: 'p3', img: 'images/d1_3_bethlehem_hills.jpg', otRef: '弥迦书 5:2 · Mic 5:2', otZh: '救主必出于犹大小城伯利恒', otEn: 'Ruler of Israel born in Bethlehem', ntRef: '路加福音 2:4 · Luke 2:4', ntZh: '约瑟带马利亚赴伯利恒生耶稣', ntEn: 'Jesus born in Bethlehem during census' },
+    { id: 'p4', img: 'images/00_hero_chronicles.jpg', otRef: '耶利米书 23:5 · Jer 23:5', otZh: '给大卫兴起公义的君王苗裔', otEn: 'Righteous Branch from King David', ntRef: '马太福音 1:1 · Matt 1:1', ntZh: '耶稣是大卫王家族合法后裔', ntEn: 'Jesus is the Royal Son of David' },
+    { id: 'p5', img: 'images/d2_4_magi_star.jpg', otRef: '以赛亚书 60:6 · Isa 60:6', otZh: '列国献上黄金与乳香赞美主', otEn: 'Nations bring gold & frankincense', ntRef: '马太福音 2:11 · Matt 2:11', ntZh: '东方博士献上黄金乳香没药', ntEn: 'Magi present gold, frankincense & myrrh' },
+    { id: 'p6', img: 'images/d3_1_gethsemane.jpg', otRef: '撒迦利亚书 11:12 · Zech 11:12', otZh: '被出卖的工价正好三十块银子', otEn: 'Betrayed for thirty pieces of silver', ntRef: '马太福音 26:15 · Matt 26:15', ntZh: '犹大为三十块银子出卖耶稣', ntEn: 'Judas betrays Jesus for 30 silver coins' },
+    { id: 'p7', img: 'images/d3_2_calvary_cross.jpg', otRef: '诗篇 22:16 · Ps 22:16', otZh: '他们扎了我的手，我的脚', otEn: 'They pierce my hands and my feet', ntRef: '约翰福音 19:18 · John 19:18', ntZh: '耶稣在各各他为我们钉十架', ntEn: 'Jesus crucified for us at Golgotha' },
+    { id: 'p8', img: 'images/d3_3_empty_tomb.jpg', otRef: '诗篇 16:10 · Ps 16:10', otZh: '不叫你的圣者见朽坏', otEn: 'Will not let Your Holy One see decay', ntRef: '马太福音 28:6 · Matt 28:6', ntZh: '第三天清晨耶稣从死里复活', ntEn: 'Jesus rose alive on the third morning' }
   ];
 
   function startG1(mount, diff) {
@@ -1324,30 +1374,82 @@
     const ntList = shuffle(active);
     let selectedOt = null;
     let matched = new Set();
-    let mistakes = 0;
-    let timeLeft = diff === 'hard' ? 75 : 0;
+    let mistakes = 0, combo = 0;
+    let timeLeft = diff === 'hard' ? 80 : 0;
+
+    function updateLines() {
+      const svg = $('g1SvgLines');
+      const board = $('g1Board');
+      if (!svg || !board) return;
+      const bRect = board.getBoundingClientRect();
+      if (bRect.width < 10) return;
+      svg.setAttribute('viewBox', `0 0 ${bRect.width} ${bRect.height}`);
+
+      let paths = `
+        <defs>
+          <linearGradient id="goldEmeraldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#fde047"/>
+            <stop offset="50%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#10b981"/>
+          </linearGradient>
+        </defs>`;
+
+      matched.forEach(pid => {
+        const otDot = board.querySelector(`[data-ot="${pid}"] .port-dot`);
+        const ntDot = board.querySelector(`[data-nt="${pid}"] .port-dot`);
+        if (!otDot || !ntDot) return;
+        const r1 = otDot.getBoundingClientRect();
+        const r2 = ntDot.getBoundingClientRect();
+        const x1 = r1.left + r1.width / 2 - bRect.left;
+        const y1 = r1.top + r1.height / 2 - bRect.top;
+        const x2 = r2.left + r2.width / 2 - bRect.left;
+        const y2 = r2.top + r2.height / 2 - bRect.top;
+        const cx1 = x1 + (x2 - x1) * 0.45;
+        const cx2 = x1 + (x2 - x1) * 0.55;
+        paths += `<path class="beam-line" d="M${x1},${y1} C${cx1},${y1} ${cx2},${y2} ${x2},${y2}" />`;
+        paths += `<circle cx="${(x1 + x2) / 2}" cy="${(y1 + y2) / 2}" r="4.5" fill="#fef08a"/>`;
+      });
+      svg.innerHTML = paths;
+    }
 
     function draw() {
       mount.innerHTML = `
         <div class="game-hud-strip">
-          <span class="hud-stat">🔍 ${bi(`已配对：${matched.size} / ${count}`, `Matched: ${matched.size} / ${count}`)}</span>
+          <span class="hud-stat">🔍 ${bi(`破案连线：${matched.size} / ${count}`, `Verified: ${matched.size} / ${count}`)}</span>
+          <span class="hud-stat">🔥 ${bi(`连击 ×${combo}`, `Combo ×${combo}`)}</span>
           <span class="hud-stat">❌ ${bi(`失误：${mistakes}`, `Mistakes: ${mistakes}`)}</span>
           ${diff === 'hard' ? `<span class="hud-stat hud-timer" id="g1Timer">⏱️ ${timeLeft}s</span>` : ''}
         </div>
-        <div class="match-grid">
-          <div>
-            <div class="match-col-title">${bi('📜 旧约预言卷轴（先选一卷）', '📜 Old Testament Prophecies (Pick One)')}</div>
-            <div class="match-list">
-              ${otList.map(p => `<button class="match-card ${selectedOt === p.id ? 'selected' : ''} ${matched.has(p.id) ? 'matched' : ''}" data-ot="${p.id}" ${matched.has(p.id) ? 'disabled' : ''} type="button">${bi(p.otZh, p.otEn)}</button>`).join('')}
-            </div>
+        <div class="detective-board" id="g1Board">
+          <svg class="detective-svg-layer" id="g1SvgLines"></svg>
+          <div class="detective-col">
+            <div class="match-col-title"><span>📜</span> ${bi('旧约预言证物（点选其一）', 'OT Prophecy Scrolls (Select)')}</div>
+            ${otList.map(p => `
+              <button class="evidence-card ot-side ${selectedOt === p.id ? 'selected' : ''} ${matched.has(p.id) ? 'matched' : ''}" data-ot="${p.id}" ${matched.has(p.id) ? 'disabled' : ''} type="button">
+                <img src="${p.img}" alt="" class="evidence-thumb" />
+                <div>
+                  <span class="evidence-ref">${p.otRef}</span>
+                  ${bi(p.otZh, p.otEn)}
+                </div>
+                <span class="port-dot"></span>
+              </button>`).join('')}
           </div>
-          <div>
-            <div class="match-col-title">${bi('✨ 新约应验记录（再选对应项）', '✨ New Testament Fulfillments (Match)')}</div>
-            <div class="match-list">
-              ${ntList.map(p => `<button class="match-card ${matched.has(p.id) ? 'matched' : ''}" data-nt="${p.id}" ${matched.has(p.id) ? 'disabled' : ''} type="button">${bi(p.ntZh, p.ntEn)}</button>`).join('')}
-            </div>
+          <div class="detective-mid-spacer"></div>
+          <div class="detective-col">
+            <div class="match-col-title"><span>✨</span> ${bi('新约应验现场（连接配对）', 'NT Fulfillments (Connect)')}</div>
+            ${ntList.map(p => `
+              <button class="evidence-card nt-side ${matched.has(p.id) ? 'matched' : ''}" data-nt="${p.id}" ${matched.has(p.id) ? 'disabled' : ''} type="button">
+                <span class="port-dot"></span>
+                <img src="${p.img}" alt="" class="evidence-thumb" />
+                <div>
+                  <span class="evidence-ref">${p.ntRef}</span>
+                  ${bi(p.ntZh, p.ntEn)}
+                </div>
+              </button>`).join('')}
           </div>
         </div>`;
+
+      requestAnimationFrame(updateLines);
 
       mount.querySelectorAll('[data-ot]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1360,33 +1462,37 @@
       mount.querySelectorAll('[data-nt]').forEach(btn => {
         btn.addEventListener('click', () => {
           if (!selectedOt) {
-            showToast('请先点选一卷旧约预言！', 'Pick an Old Testament prophecy first!');
+            showToast('请先在旧约预言栏点选一张证物卡！', 'Select an Old Testament card first!');
             return;
           }
           const ntId = btn.dataset.nt;
           if (ntId === selectedOt) {
             matched.add(ntId);
+            combo++;
             selectedOt = null;
-            if (window.JuniorAudio) window.JuniorAudio.sfx.correct(matched.size);
+            if (window.JuniorAudio) window.JuniorAudio.sfx.correct(combo);
+            draw();
             if (matched.size === count) {
-              renderVictory(mount, 'g1', '预言侦探全胜破案！', 'Prophecy Detective Cleared!',
-                `你精准印证了 ${count} 组跨越千年的圣经预言与应验（失误 ${mistakes} 次）！`,
-                `You verified ${count} Old-to-New Testament prophecies (${mistakes} mistakes)!`,
-                diff === 'hard' ? 120 : diff === 'normal' ? 90 : 70);
-            } else {
-              draw();
+              setTimeout(() => {
+                renderVictory(mount, 'g1', '预言侦探全胜破案！', 'Prophecy Detective Cleared!',
+                  `你用金色激光连线印证了 ${count} 组跨越千年的圣经预言！`,
+                  `You connected all ${count} Old-to-New Testament prophecies!`,
+                  diff === 'hard' ? 120 : diff === 'normal' ? 90 : 70);
+              }, 650);
             }
           } else {
             mistakes++;
+            combo = 0;
             btn.classList.add('wrong-shake');
             if (window.JuniorAudio) window.JuniorAudio.sfx.wrong();
-            setTimeout(() => draw(), 380);
+            setTimeout(() => btn.classList.remove('wrong-shake'), 400);
           }
         });
       });
     }
 
     draw();
+    window.addEventListener('resize', updateLines);
     if (diff === 'hard') {
       activeGameTimer = setInterval(() => {
         timeLeft--;
@@ -1394,59 +1500,84 @@
         if (tEl) tEl.textContent = `⏱️ ${timeLeft}s`;
         if (timeLeft <= 0) {
           clearGameTimer();
-          showToast('时间到！别灰心，重新挑战吧！', 'Time is up! Try again!');
+          showToast('时间到！再来一局挑战手速吧！', 'Time is up! Try again!');
           launchGame('g1');
         }
       }, 1000);
     }
   }
 
-  /* ==================== GAME 2: 救赎历史时间轴 ==================== */
+  /* ==================== GAME 2: 救赎历史时间轴 (VISUAL TIME-PORTAL PHOTO CARDS!) ==================== */
   const G2_EVENTS = [
-    { order: 1, era: '创世记', zh: '伊甸园发出「女人后裔」首个救赎应许', en: 'First rescue promise in Eden (Gen 3:15)' },
-    { order: 2, era: '约主前700年', zh: '以赛亚预言童女生子「以马内利」', en: 'Isaiah foretells Immanuel (Isa 7:14)' },
-    { order: 3, era: '约主前700年', zh: '弥迦精准预言救主生在伯利恒', en: 'Micah pinpoints Bethlehem (Mic 5:2)' },
-    { order: 4, era: '新约开启', zh: '天使加百列在拿撒勒向马利亚报喜', en: 'Gabriel visits Mary in Nazareth' },
-    { order: 5, era: '圣诞夜', zh: '耶稣降生在伯利恒马槽，天军向牧羊人报佳音', en: 'Jesus born in Bethlehem; angels sing to shepherds' },
-    { order: 6, era: '幼年时期', zh: '东方博士跟随大星献上黄金、乳香与没药', en: 'Magi follow the star with 3 prophetic gifts' },
-    { order: 7, era: '受难前夕', zh: '耶稣在客西马尼园顺服天父旨意祷告', en: 'Jesus prays in obedience at Gethsemane' },
-    { order: 8, era: '受难日', zh: '耶稣在各各他十架宣告「成了」，圣殿幔子裂开', en: 'Jesus cries “It is finished!”; Temple veil tears' },
-    { order: 9, era: '第三天清晨', zh: '墓石滚开！主耶稣荣耀复活胜过死亡', en: 'Tomb stone rolls away! Jesus rises alive!' }
+    { order: 1, img: 'images/d1_1_eden_promise.jpg', eraZh: '创世记', eraEn: 'Genesis', zh: '伊甸园发出首个救赎曙光应许', en: 'First rescue promise in Eden' },
+    { order: 2, img: 'images/d1_2_isaiah_scroll.jpg', eraZh: '主前700年', eraEn: '~700 BC', zh: '以赛亚预言童女生子以马内利', en: 'Isaiah foretells Immanuel' },
+    { order: 3, img: 'images/d1_3_bethlehem_hills.jpg', eraZh: '主前700年', eraEn: '~700 BC', zh: '弥迦雷达锁定救主生于伯利恒', en: 'Micah pinpoints Bethlehem' },
+    { order: 4, img: 'images/d2_1_annunciation.jpg', eraZh: '新约开启', eraEn: 'Nazareth', zh: '天使加百列在拿撒勒向马利亚报喜', en: 'Gabriel visits Mary in Nazareth' },
+    { order: 5, img: 'images/d2_2_journey_bethlehem.jpg', eraZh: '普查之路', eraEn: '140 km Trip', zh: '约瑟与马利亚长途跋涉赴伯利恒', en: 'Joseph & Mary travel to Bethlehem' },
+    { order: 6, img: 'images/d2_3_shepherds_glory.jpg', eraZh: '圣诞之夜', eraEn: 'Nativity', zh: '耶稣降生，天军向牧羊人高唱赞美', en: 'Angels proclaim Jesus’ birth' },
+    { order: 7, img: 'images/d2_4_magi_star.jpg', eraZh: '伯利恒之星', eraEn: 'The Star', zh: '东方博士献上黄金、乳香与没药', en: 'Magi bring 3 prophetic gifts' },
+    { order: 8, img: 'images/d3_1_gethsemane.jpg', eraZh: '受难前夕', eraEn: 'Gethsemane', zh: '客西马尼园耶稣顺服天父祷告', en: 'Jesus prays in Gethsemane' },
+    { order: 9, img: 'images/d3_2_calvary_cross.jpg', eraZh: '各各他山', eraEn: 'Calvary', zh: '十架宣告「成了！」，圣殿幔子裂开', en: 'Cross victory & torn Temple veil' },
+    { order: 10, img: 'images/d3_3_empty_tomb.jpg', eraZh: '第三天清晨', eraEn: 'Easter Dawn', zh: '墓石滚开！主耶稣荣耀复活得胜', en: 'Empty Tomb! Jesus rises alive!' }
   ];
 
   function startG2(mount, diff) {
     const subset = diff === 'easy'
-      ? [G2_EVENTS[0], G2_EVENTS[2], G2_EVENTS[4], G2_EVENTS[7], G2_EVENTS[8]]
+      ? [G2_EVENTS[0], G2_EVENTS[2], G2_EVENTS[5], G2_EVENTS[8], G2_EVENTS[9]]
       : diff === 'normal'
-      ? [G2_EVENTS[0], G2_EVENTS[1], G2_EVENTS[3], G2_EVENTS[4], G2_EVENTS[5], G2_EVENTS[7], G2_EVENTS[8]]
-      : [...G2_EVENTS];
+      ? [G2_EVENTS[0], G2_EVENTS[1], G2_EVENTS[3], G2_EVENTS[5], G2_EVENTS[6], G2_EVENTS[8], G2_EVENTS[9]]
+      : G2_EVENTS.slice(0, 9);
 
     let placed = [];
     let pool = shuffle(subset);
     let mistakes = 0;
 
     function draw() {
+      const pct = Math.round((placed.length / subset.length) * 100);
       mount.innerHTML = `
         <div class="game-hud-strip">
-          <span class="hud-stat">⏳ ${bi(`时间轴进度：${placed.length} / ${subset.length}`, `Timeline: ${placed.length} / ${subset.length}`)}</span>
-          <span class="hud-stat">❌ ${bi(`排错次数：${mistakes}`, `Wrong tries: ${mistakes}`)}</span>
+          <span class="hud-stat">🌀 ${bi(`已激活时空门：${placed.length} / ${subset.length}`, `Portals Lit: ${placed.length} / ${subset.length}`)}</span>
+          <span class="hud-stat">⚡ ${pct}%</span>
+          <span class="hud-stat">❌ ${bi(`偏差：${mistakes}`, `Misses: ${mistakes}`)}</span>
         </div>
-        <div class="timeline-slots">
+        <div class="chronos-progress-rail"><div class="chronos-progress-fill" style="width:${pct}%"></div></div>
+
+        <div class="chronos-portal-grid">
           ${subset.map((_, i) => {
             const item = placed[i];
+            const isNext = i === placed.length;
+            if (item) {
+              return `
+                <div class="portal-slot filled">
+                  <span class="portal-num-badge">✓</span>
+                  <img src="${item.img}" alt="" class="portal-slot-img" />
+                  <div class="portal-slot-scrim">${bi(item.zh, item.en)}</div>
+                </div>`;
+            }
             return `
-              <div class="timeline-slot ${item ? 'filled' : ''}">
-                <span class="slot-num">${i + 1}</span>
-                <span>${item ? bi(item.zh, item.en) : bi(`点击下方卡片放入第 ${i + 1} 阶段…`, `Pick event #${i + 1} below...`)}</span>
+              <div class="portal-slot ${isNext ? 'next-active' : ''}">
+                <span class="portal-num-badge">${i + 1}</span>
+                <div style="font-size:1.5rem;margin-bottom:4px;">${isNext ? '🌀' : '🔒'}</div>
+                <div style="font-size:0.76rem;color:${isNext ? '#bae6fd' : '#94a3b8'};font-weight:800;">
+                  ${isNext ? bi(`点选第 ${i + 1} 张图卡充能`, `Pick Card #${i + 1}`) : bi('待解锁时空门', 'Locked Portal')}
+                </div>
               </div>`;
           }).join('')}
         </div>
-        <div style="font-weight:800;color:var(--gold);margin-bottom:8px;">${bi('🃏 待排列的圣经救赎事件（按从早到晚依次点选）：', '🃏 Tap the next chronological event:')}</div>
-        <div class="timeline-pool">
-          ${pool.map(ev => `<button class="timeline-chip" data-ord="${ev.order}" type="button">${diff === 'easy' ? `[${ev.era}] ` : ''}${bi(ev.zh, ev.en)}</button>`).join('')}
+
+        <div class="match-col-title" style="margin-bottom:10px;"><span>🃏</span> ${bi('圣经图卡牌库（按历史先后点选图卡送入传送门）', 'Illustrated Story Deck (Tap the earliest remaining card)')}</div>
+        <div class="chronos-photo-pool">
+          ${pool.map(ev => `
+            <button class="chronos-photo-card" data-ord="${ev.order}" type="button">
+              <img src="${ev.img}" alt="" class="chronos-card-img" />
+              <div>
+                ${diff !== 'hard' ? `<span class="chronos-era-tag">${ev.eraZh} · ${ev.eraEn}</span>` : ''}
+                ${bi(ev.zh, ev.en)}
+              </div>
+            </button>`).join('')}
         </div>`;
 
-      mount.querySelectorAll('.timeline-chip').forEach(btn => {
+      mount.querySelectorAll('.chronos-photo-card').forEach(btn => {
         btn.addEventListener('click', () => {
           const ord = Number(btn.dataset.ord);
           const expected = subset[placed.length].order;
@@ -1456,10 +1587,10 @@
             pool = pool.filter(e => e.order !== ord);
             if (window.JuniorAudio) window.JuniorAudio.sfx.correct(placed.length);
             if (placed.length === subset.length) {
-              renderVictory(mount, 'g2', '时光轨道完美校准！', 'Chronos Timeline Complete!',
-                `你成功将 ${subset.length} 件救赎大事按历史顺序串联起来！`,
-                `You arranged all ${subset.length} milestones of God’s salvation plan in order!`,
-                diff === 'hard' ? 120 : 85);
+              renderVictory(mount, 'g2', '时空传送门全线贯通！', 'Chronos Portals Activated!',
+                `你用图卡点亮了全部 ${subset.length} 座救赎历史传送门！`,
+                `You unlocked all ${subset.length} salvation history portals in order!`,
+                diff === 'hard' ? 125 : 90);
             } else {
               draw();
             }
@@ -1467,8 +1598,8 @@
             mistakes++;
             btn.classList.add('wrong-shake');
             if (window.JuniorAudio) window.JuniorAudio.sfx.wrong();
-            showToast('顺序不对哦！想想这件事发生在更早还是更晚？', 'Not next in history—think earlier or later!');
-            setTimeout(() => draw(), 380);
+            showToast('还有更早发生的圣经事件哦！再看一眼牌库图卡！', 'Another card happened earlier in history—check the illustrations!');
+            setTimeout(() => btn.classList.remove('wrong-shake'), 400);
           }
         });
       });
@@ -1476,20 +1607,20 @@
     draw();
   }
 
-  /* ==================== GAME 3: 圣经百万大闯关 (SOLO + TEAM PK) ==================== */
+  /* ==================== GAME 3: 圣经百万大闯关 (SPOTLIGHT IMAGE + JEWEL BUZZERS!) ==================== */
   const G3_QUESTIONS = [
-    { qZh: '圣经中第一个关于救主降临的应许出现在哪一卷书？', qEn: 'Which book contains the Bible’s very first promise of a Savior?', opts: ['创世记 Genesis 3:15', '出埃及记 Exodus', '诗篇 Psalms', '马太福音 Matthew'], ans: 0, hintZh: '在伊甸园里发出的「女人的后裔」应许！', hintEn: 'The “offspring of the woman” promise in Eden!' },
-    { qZh: '先知以赛亚预言救主的名叫「以马内利」，意思是什么？', qEn: 'What does the prophetic name “Immanuel” mean?', opts: ['大卫之城 City of David', '神与我们同在 God with us', '和平使者 Peacemaker', '全能君王 Mighty King'], ans: 1, hintZh: '马太福音 1:23 专门解释了这个名字的含义。', hintEn: 'Matthew 1:23 translates this name directly.' },
-    { qZh: '哪一位旧约先知提前 700 年精准预言救主生在伯利恒？', qEn: 'Which OT prophet predicted 700 years early that the Messiah would be born in Bethlehem?', opts: ['约拿 Jonah', '弥迦 Micah', '但以理 Daniel', '挪亚 Noah'], ans: 1, hintZh: '经文出处是 5 章 2 节！', hintEn: 'Look for chapter 5, verse 2!' },
-    { qZh: '以赛亚书 9:6 列出救主的四个尊称，以下哪一项不在其中？', qEn: 'Which title is NOT one of the four royal titles in Isaiah 9:6?', opts: ['奇妙策士 Wonderful Counselor', '全能的神 Mighty God', '和平的君 Prince of Peace', '严厉的法官 Strict Judge'], ans: 3, hintZh: '四个尊称是：奇妙策士、全能的神、永在的父、和平的君。', hintEn: 'Think: Counselor, Mighty God, Everlasting Father, Prince of Peace.' },
-    { qZh: '约瑟和马利亚原本住在拿撒勒，是什么事件促使他们长途前往伯利恒？', qEn: 'What event caused Joseph and Mary to travel 140 km from Nazareth to Bethlehem?', opts: ['避难逃亡 Fleeing war', '罗马皇帝下令人口普查 Caesar’s census', '去过春节 Visiting a festival', '经商做生意 Business trip'], ans: 1, hintZh: '路加福音 2:1 提到了凯撒亚古士督的旨意。', hintEn: 'Luke 2:1 mentions a decree from Caesar Augustus.' },
-    { qZh: '天使把耶稣降生的好消息第一时间宣告给了谁？', qEn: 'Who received the very first angelic announcement of Jesus’ birth?', opts: ['罗马总督 Roman Governor', '野地牧羊人 Shepherds in the fields', '希律王 King Herod', '大祭司 High Priest'], ans: 1, hintZh: '他们在伯利恒野地里夜间看守羊群。', hintEn: 'They were watching their flocks by night.' },
-    { qZh: '东方博士献上的三样礼物中，哪一样悄悄预告了耶稣将来受苦安葬？', qEn: 'Which of the Magi’s three gifts quietly foreshadowed Jesus’ burial and sacrifice?', opts: ['黄金 Gold', '乳香 Frankincense', '没药 Myrrh', '红宝石 Ruby'], ans: 2, hintZh: '古代用来涂抹安葬遗体的香料。', hintEn: 'An ancient burial spice.' },
-    { qZh: '门徒犹大为了多少钱出卖了耶稣，正好应验撒迦利亚书 11:12？', qEn: 'For how much did Judas betray Jesus, fulfilling Zechariah 11:12?', opts: ['十块金币 10 gold coins', '三十块银子 30 pieces of silver', '一百块铜钱 100 bronze coins', '五十块银子 50 silver coins'], ans: 1, hintZh: '是一个 3 开头的整十数字。', hintEn: 'A round number starting with 3.' },
-    { qZh: '耶稣被捕前在哪个园子里痛苦祷告「不要照我的意思，只要照你的意思」？', qEn: 'In which garden did Jesus pray “Not My will, but Yours be done”?', opts: ['伊甸园 Eden', '客西马尼园 Gethsemane', '巴比伦花园 Babylon', '拿撒勒果园 Nazareth'], ans: 1, hintZh: '位于耶路撒冷东面的橄榄山脚下。', hintEn: 'At the foot of the Mount of Olives.' },
-    { qZh: '耶稣在十字架上最后宣告「成了！」，圣殿里立刻发生了什么神迹？', qEn: 'What miracle happened inside the Temple the moment Jesus cried “It is finished!”?', opts: ['殿顶发光 Roof glowed', '幔子从上到下裂为两半 Curtain tore top to bottom', '金灯台熄灭 Lamp went out', '钟声自鸣 Bells rang'], ans: 1, hintZh: '象征隔绝神与人的屏障被彻底打破！', hintEn: 'It opened the way directly to Father God!' },
-    { qZh: '数学家估算一个人单靠巧合应验 8 个旧约预言的概率不到多少？', qEn: 'What is the chance of one person fulfilling just 8 OT prophecies by coincidence?', opts: ['1 / 100', '1 / 10,000', '1 / 10¹⁷ (一千万亿亿分之一)', '1 / 2'], ans: 2, hintZh: '这是一个超级天文数字，10 的 17 次方！', hintEn: 'An astronomical number: 10 to the 17th power!' },
-    { qZh: '主耶稣在死后第几天荣耀复活，应验了诗篇 16:10？', qEn: 'On which day did Jesus rise triumphantly from the dead?', opts: ['第二天 Day 2', '第三天清晨 The third morning', '第七天 Day 7', '第四十天 Day 40'], ans: 1, hintZh: '正是星期日（主日）清晨！', hintEn: 'Sunday morning!' }
+    { img: 'images/d1_1_eden_promise.jpg', qZh: '圣经中第一个关于救主降临的应许出现在哪一卷书？', qEn: 'Which book contains the Bible’s very first promise of a Savior?', opts: [{ zh: '创世记 3:15', en: 'Genesis 3:15' }, { zh: '出埃及记', en: 'Exodus' }, { zh: '诗篇', en: 'Psalms' }, { zh: '马太福音', en: 'Matthew' }], ans: 0, hintZh: '在伊甸园里发出的「女人的后裔」应许！', hintEn: 'The “offspring of the woman” promise in Eden!' },
+    { img: 'images/d1_2_isaiah_scroll.jpg', qZh: '先知以赛亚预言救主名叫「以马内利」，意思是什么？', qEn: 'What does the prophetic name “Immanuel” mean?', opts: [{ zh: '大卫之城', en: 'City of David' }, { zh: '神与我们同在', en: 'God with us' }, { zh: '和平使者', en: 'Peacemaker' }, { zh: '全能君王', en: 'Mighty King' }], ans: 1, hintZh: '马太福音 1:23 专门解释了这个名字的含义。', hintEn: 'Matthew 1:23 translates this name directly.' },
+    { img: 'images/d1_3_bethlehem_hills.jpg', qZh: '哪一位旧约先知提前 700 年精准预言救主生在伯利恒？', qEn: 'Which prophet predicted 700 years early that Jesus would be born in Bethlehem?', opts: [{ zh: '先知约拿', en: 'Prophet Jonah' }, { zh: '先知弥迦', en: 'Prophet Micah' }, { zh: '先知但以理', en: 'Prophet Daniel' }, { zh: '族长挪亚', en: 'Noah' }], ans: 1, hintZh: '经文出处是 5 章 2 节！', hintEn: 'Look for chapter 5, verse 2!' },
+    { img: 'images/d1_2_isaiah_scroll.jpg', qZh: '以赛亚书 9:6 列出救主的四个尊称，哪一项不在其中？', qEn: 'Which title is NOT one of the four royal titles in Isaiah 9:6?', opts: [{ zh: '奇妙策士', en: 'Wonderful Counselor' }, { zh: '全能的神', en: 'Mighty God' }, { zh: '和平的君', en: 'Prince of Peace' }, { zh: '严厉的法官', en: 'Strict Judge' }], ans: 3, hintZh: '四个尊称是：奇妙策士、全能的神、永在的父、和平的君。', hintEn: 'Counselor, Mighty God, Everlasting Father, Prince of Peace.' },
+    { img: 'images/d2_2_journey_bethlehem.jpg', qZh: '是什么历史事件促使约瑟和马利亚走 140 公里回到伯利恒？', qEn: 'What event brought Joseph and Mary 140 km south to Bethlehem?', opts: [{ zh: '躲避战乱', en: 'Fleeing war' }, { zh: '罗马皇帝下令人口普查', en: 'Caesar Augustus’ census' }, { zh: '探望亲戚', en: 'Visiting relatives' }, { zh: '外出经商', en: 'Trading trip' }], ans: 1, hintZh: '路加福音 2:1 提到了凯撒亚古士督报名上册的旨意。', hintEn: 'Luke 2:1 mentions Caesar Augustus’ worldwide census.' },
+    { img: 'images/d2_3_shepherds_glory.jpg', qZh: '天使把耶稣降生的大喜信息第一时间宣告给了谁？', qEn: 'Who received the very first angelic announcement of Jesus’ birth?', opts: [{ zh: '罗马巡抚', en: 'Roman Governor' }, { zh: '野地看守羊群的牧羊人', en: 'Shepherds in the fields' }, { zh: '希律王', en: 'King Herod' }, { zh: '圣殿祭司', en: 'Temple Priests' }], ans: 1, hintZh: '他们在伯利恒野地里夜间看守羊群。', hintEn: 'They were watching their flocks at night near Bethlehem.' },
+    { img: 'images/d2_4_magi_star.jpg', qZh: '博士献上的三样礼物中，哪一样悄悄预告耶稣将来受苦代赎？', qEn: 'Which of the Magi’s gifts quietly foreshadowed Jesus’ burial and sacrifice?', opts: [{ zh: '黄金', en: 'Gold' }, { zh: '乳香', en: 'Frankincense' }, { zh: '没药', en: 'Myrrh' }, { zh: '珍珠', en: 'Pearls' }], ans: 2, hintZh: '古代专门用来安葬涂抹遗体的珍贵香料。', hintEn: 'An ancient burial spice pointing to the Cross.' },
+    { img: 'images/d3_1_gethsemane.jpg', qZh: '犹大为了多少钱出卖耶稣，正好应验撒迦利亚书 11:12？', qEn: 'For how much did Judas betray Jesus, fulfilling Zechariah 11:12?', opts: [{ zh: '十块金币', en: '10 Gold Coins' }, { zh: '三十块银子', en: '30 Pieces of Silver' }, { zh: '一百块铜钱', en: '100 Bronze Coins' }, { zh: '五十块银子', en: '50 Silver Coins' }], ans: 1, hintZh: '是一个 3 开头的整十数字。', hintEn: 'A round number starting with 3.' },
+    { img: 'images/d3_1_gethsemane.jpg', qZh: '耶稣被捕前在哪个园子里顺服祷告「只要照你的意思」？', qEn: 'In which garden did Jesus pray “Not My will, but Yours be done”?', opts: [{ zh: '伊甸园', en: 'Garden of Eden' }, { zh: '客西马尼园', en: 'Garden of Gethsemane' }, { zh: '空中花园', en: 'Hanging Gardens' }, { zh: '拿撒勒果园', en: 'Nazareth Orchard' }], ans: 1, hintZh: '位于耶路撒冷东面的橄榄山。', hintEn: 'On the Mount of Olives east of Jerusalem.' },
+    { img: 'images/d3_2_calvary_cross.jpg', qZh: '耶稣在十字架上宣告「成了！」，圣殿里立刻发生了什么神迹？', qEn: 'What happened in the Temple the moment Jesus cried “It is finished!”?', opts: [{ zh: '屋顶发光', en: 'Roof glowed gold' }, { zh: '幔子从上到下裂为两半', en: 'Curtain tore top to bottom' }, { zh: '灯台熄灭', en: 'Lampstand went out' }, { zh: '号角自鸣', en: 'Trumpets sounded' }], ans: 1, hintZh: '神亲自从上到下打开了通往天父的道路！', hintEn: 'God opened direct access to the Father!' },
+    { img: 'images/00_hero_chronicles.jpg', qZh: '一个人单靠巧合同时应验 8 个旧约预言的概率不到多少？', qEn: 'What are the odds of fulfilling just 8 OT prophecies purely by chance?', opts: [{ zh: '百分之一 (1/100)', en: '1 in 100' }, { zh: '一万分之一 (1/10⁴)', en: '1 in 10,000' }, { zh: '一千万亿亿分之一 (1/10¹⁷)', en: '1 in 10¹⁷ (100 Quadrillion)' }, { zh: '二分之一 (1/2)', en: '1 in 2' }], ans: 2, hintZh: '10 的 17 次方分之一！', hintEn: '1 out of 10 to the 17th power!' },
+    { img: 'images/d3_3_empty_tomb.jpg', qZh: '主耶稣在受难后第几天清晨荣耀复活，胜过死亡？', qEn: 'On which morning did Jesus rise triumphantly from the tomb?', opts: [{ zh: '第二天清晨', en: 'Second morning' }, { zh: '第三天清晨', en: 'The third morning' }, { zh: '第七天清晨', en: 'Seventh morning' }, { zh: '第四十天', en: 'Fortieth day' }], ans: 1, hintZh: '正是复活节主日清晨！', hintEn: 'Easter Sunday morning!' }
   ];
 
   function startG3(mount, diff) {
@@ -1506,42 +1637,46 @@
         timeLeft--;
         const tEl = $('g3Timer');
         if (tEl) tEl.textContent = `⏱️ ${timeLeft}s`;
-        if (timeLeft <= 0) {
-          clearGameTimer();
-          handleAnswer(-1);
-        }
+        if (timeLeft <= 0) { clearGameTimer(); handleAnswer(-1); }
       }, 1000);
     }
 
     function drawQ() {
       answered = false;
       const q = qs[idx];
+      const prize = (idx + 1) * 100000;
       mount.innerHTML = `
         <div class="game-hud-strip">
-          <span class="hud-stat">📝 ${idx + 1} / ${total}</span>
-          <span class="hud-stat">⚡ ${bi('得分', 'Score')}: ${score}</span>
+          <span class="hud-stat">🎬 ${bi(`第 ${idx + 1} / ${total} 关`, `Stage ${idx + 1} / ${total}`)}</span>
+          <span class="hud-stat">💎 ${prize.toLocaleString()} PTS</span>
           <span class="hud-stat">🔥 Combo ×${combo}</span>
+          <span class="hud-stat">⚡ ${score}</span>
           ${diff === 'hard' ? `<span class="hud-stat hud-timer" id="g3Timer">⏱️ ${timeLeft}s</span>` : ''}
         </div>
         <div class="lifeline-bar">
-          <button class="btn-glass-secondary" id="btn5050" ${used5050 ? 'disabled' : ''} type="button">✂️ 50/50 ${bi('排除两项', 'Eliminate 2')}</button>
-          <button class="btn-glass-secondary" id="btnHint" ${usedHint ? 'disabled' : ''} type="button">📖 ${bi('圣经提示锦囊', 'Bible Hint')}</button>
+          <button class="btn-glass-secondary" id="btn5050" ${used5050 ? 'disabled' : ''} type="button"><span>✂️</span> ${bi('50/50 排除两项', '50/50 Eliminate 2')}</button>
+          <button class="btn-glass-secondary" id="btnHint" ${usedHint ? 'disabled' : ''} type="button"><span>📖</span> ${bi('圣经锦囊提示', 'Bible Hint Lifeline')}</button>
         </div>
-        <div class="quiz-q-card">
-          <div style="font-size:1.08rem;font-weight:900;">${bi(q.qZh, q.qEn)}</div>
-          <div id="g3HintBox" style="margin-top:8px;color:#92400e;font-weight:700;font-size:0.88rem;"></div>
+        <div class="quiz-spotlight-card">
+          <img src="${q.img}" alt="" class="quiz-spot-img" />
+          <div>
+            <div style="font-size:1.06rem;font-weight:900;">${bi(q.qZh, q.qEn)}</div>
+            <div id="g3HintBox" style="margin-top:8px;color:#92400e;font-weight:800;font-size:0.86rem;"></div>
+          </div>
         </div>
-        <div class="quiz-options-grid" id="g3Opts">
-          ${q.opts.map((o, i) => `<button class="quiz-opt-btn" data-opt="${i}" type="button">${String.fromCharCode(65 + i)}. ${o}</button>`).join('')}
+        <div class="quiz-options-grid">
+          ${q.opts.map((o, i) => `
+            <button class="quiz-opt-btn" data-opt="${i}" type="button">
+              <span class="buzzer-gem gem-${i}">${String.fromCharCode(65 + i)}</span>
+              ${bi(o.zh, o.en)}
+            </button>`).join('')}
         </div>
         <div id="g3Feedback" style="margin-top:14px;"></div>`;
 
       $('btn5050').addEventListener('click', () => {
         if (used5050 || answered) return;
-        used5050 = true;
-        $('btn5050').disabled = true;
-        const wrongs = [0, 1, 2, 3].filter(i => i !== q.ans);
-        shuffle(wrongs).slice(0, 2).forEach(w => {
+        used5050 = true; $('btn5050').disabled = true;
+        shuffle([0, 1, 2, 3].filter(i => i !== q.ans)).slice(0, 2).forEach(w => {
           const b = mount.querySelector(`[data-opt="${w}"]`);
           if (b) b.classList.add('eliminated');
         });
@@ -1550,15 +1685,12 @@
 
       $('btnHint').addEventListener('click', () => {
         if (usedHint || answered) return;
-        usedHint = true;
-        $('btnHint').disabled = true;
+        usedHint = true; $('btnHint').disabled = true;
         $('g3HintBox').innerHTML = `💡 ${bi(q.hintZh, q.hintEn)}`;
         if (window.JuniorAudio) window.JuniorAudio.sfx.scrollUnfurl();
       });
 
-      mount.querySelectorAll('[data-opt]').forEach(btn => {
-        btn.addEventListener('click', () => handleAnswer(Number(btn.dataset.opt)));
-      });
+      mount.querySelectorAll('[data-opt]').forEach(btn => btn.addEventListener('click', () => handleAnswer(Number(btn.dataset.opt))));
       startQTimer();
     }
 
@@ -1576,8 +1708,7 @@
       });
 
       if (ok) {
-        combo++;
-        score += 100 + combo * 20;
+        combo++; score += 100 + combo * 25;
         if (window.JuniorAudio) window.JuniorAudio.sfx.correct(combo);
       } else {
         combo = 0;
@@ -1586,31 +1717,28 @@
 
       const pkOpen = !$('teamPkDrawer').classList.contains('hidden');
       const pkQuick = pkOpen && ok ? `
-        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-          <span style="font-size:0.82rem;color:#bae6fd;font-weight:700;">⚔️ ${bi('给答对小组加分：', 'Award Team PK:')}</span>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <span style="font-size:0.82rem;color:#bae6fd;font-weight:800;">⚔️ ${bi('奖励答对小组：', 'Award Team PK:')}</span>
           ${state.teams.slice(0, state.pkTeamCount).map((t, ti) => `<button class="pk-mini-btn" data-award-team="${ti}" type="button">+20 ${t.name}</button>`).join('')}
         </div>` : '';
 
       $('g3Feedback').innerHTML = `
         <div class="glass-card" style="padding:14px;">
-          <div style="font-weight:800;color:${ok ? '#6ee7b7' : '#fca5a5'};margin-bottom:6px;">
-            ${ok ? bi('✅ 答对了！精彩！', '✅ Correct! Awesome!') : bi('❌ 差一点点！正确线索如下：', '❌ Almost! Here is the Bible clue:')}
+          <div style="font-weight:900;color:${ok ? '#6ee7b7' : '#fca5a5'};margin-bottom:6px;">
+            ${ok ? bi('🎉 回答正确！聚光灯为你闪耀！', 'Correct! Spotlight Victory!') : bi('💡 别气馁！看看圣经答案解析：', 'Good try! Here is the Scripture clue:')}
           </div>
           <div style="font-size:0.88rem;color:#e2e8f0;">📖 ${bi(q.hintZh, q.hintEn)}</div>
           ${pkQuick}
           <div style="margin-top:12px;">
-            <button class="btn-gold-primary" id="btnNextG3" type="button">${idx + 1 < total ? bi('下一题 →', 'Next Question →') : bi('查看总成绩 🏆', 'See Results 🏆')}</button>
+            <button class="btn-gold-primary" id="btnNextG3" type="button">${idx + 1 < total ? bi('下一关挑战 →', 'Next Stage →') : bi('登上冠军领奖台 🏆', 'Claim Trophy 🏆')}</button>
           </div>
         </div>`;
 
       mount.querySelectorAll('[data-award-team]').forEach(b => {
         b.addEventListener('click', () => {
           const ti = Number(b.dataset.awardTeam);
-          state.teams[ti].score += 20;
-          saveState();
-          renderTeamPk();
-          b.disabled = true;
-          b.textContent = '✅ +20';
+          state.teams[ti].score += 20; saveState(); renderTeamPk();
+          b.disabled = true; b.textContent = '✅ +20';
           if (window.JuniorAudio) window.JuniorAudio.sfx.stampVerified();
         });
       });
@@ -1618,116 +1746,216 @@
       $('btnNextG3').addEventListener('click', () => {
         idx++;
         if (idx < total) drawQ();
-        else renderVictory(mount, 'g3', '圣经百万大闯关通关！', 'Quiz Show Champion!',
-          `恭喜获得 ${score} 分！你的圣经知识超扎实！`,
-          `You scored ${score} points! Outstanding Bible knowledge!`,
-          diff === 'hard' ? 120 : 90);
+        else renderVictory(mount, 'g3', '圣经百万大闯关总冠军！', 'Millionaire Quiz Champion!',
+          `总积分 ${score} 分！你的圣经敏锐度太棒了！`,
+          `Final Score: ${score}! Brilliant Scripture mastery!`,
+          diff === 'hard' ? 125 : 95);
       });
     }
     drawQ();
   }
 
-  /* ==================== GAME 4: 救恩密室逃脱 ==================== */
-  const G4_LOCKS = [
-    {
-      code: ['30'],
-      labelZh: '第 1 锁 · 银币密室',
-      labelEn: 'Lock 1 · Silver Vault',
-      clueZh: '线索（撒迦利亚书 11:12 / 马太福音 26:15）：门徒犹大为了多少块银子出卖了耶稣？（请输入数字）',
-      clueEn: 'Clue (Zechariah 11:12 / Matt 26:15): How many pieces of silver was Jesus betrayed for? (Enter number)',
-      choices: ['12', '30', '40', '70']
-    },
-    {
-      code: ['3'],
-      labelZh: '第 2 锁 · 复活密室',
-      labelEn: 'Lock 2 · Dawn Vault',
-      clueZh: '线索（马太福音 2:11 & 28:6）：东方博士献上几样礼物？耶稣也在死后第几天清晨复活？（请输入个位数字）',
-      clueEn: 'Clue (Matt 2:11 & 28:6): How many gifts did the Magi bring—and on which day did Jesus rise? (Single digit)',
-      choices: ['1', '3', '7', '12']
-    },
-    {
-      code: ['700'],
-      labelZh: '第 3 锁 · 千年时光锁',
-      labelEn: 'Lock 3 · Century Cipher',
-      clueZh: '线索（以赛亚书 & 弥迦书）：先知以赛亚和弥迦大约在耶稣降生前多少年写下救主诞生预言？（请输入整百数字）',
-      clueEn: 'Clue (Isaiah & Micah): About how many years BEFORE Jesus’ birth did Isaiah and Micah prophesy? (Round hundred)',
-      choices: ['100', '300', '700', '2000']
-    },
-    {
-      code: ['伯利恒', 'BETHLEHEM'],
-      labelZh: '终极锁 · 大卫之城金库',
-      labelEn: 'Final Lock · Town of David',
-      clueZh: '线索（弥迦书 5:2 / 路加福音 2:4）：主耶稣诞生的犹大小城叫什么名字？（可输入「伯利恒」或「Bethlehem」）',
-      clueEn: 'Clue (Micah 5:2 / Luke 2:4): What is the name of the Judean town where Jesus was born? (Type Bethlehem or 伯利恒)',
-      choices: ['拿撒勒 Nazareth', '耶路撒冷 Jerusalem', '伯利恒 Bethlehem', '迦百农 Capernaum']
-    }
-  ];
-
+  /* ==================== GAME 4: 救恩密室逃脱 (3D VAULT + 4 TACTILE MECHANISMS!) ==================== */
   function startG4(mount, diff) {
     let lockIdx = 0;
 
-    function drawLock() {
-      const lk = G4_LOCKS[lockIdx];
+    function renderVaultShell(mechHtml, titleZh, titleEn, clueZh, clueEn) {
       mount.innerHTML = `
-        <div class="escape-locks-row">
-          ${G4_LOCKS.map((l, i) => `
-            <div class="escape-lock-pill ${i < lockIdx ? 'unlocked' : i === lockIdx ? 'active' : ''}">
-              ${i < lockIdx ? '🔓' : '🔐'} ${bi(`锁 ${i + 1}`, `Lock ${i + 1}`)}
-            </div>`).join('')}
+        <div class="game-hud-strip">
+          <span class="hud-stat">🔐 ${bi(`金库进度：已解开 ${lockIdx} / 4 道机关锁`, `Vault Locks Cracked: ${lockIdx} / 4`)}</span>
+          <span class="hud-stat">✨ ${diff.toUpperCase()}</span>
         </div>
-        <div class="parchment-card" style="margin-top:0;">
-          <div class="mission-box-header">🔑 ${bi(lk.labelZh, lk.labelEn)}</div>
-          <p style="margin:0 0 12px;font-weight:700;">${bi(lk.clueZh, lk.clueEn)}</p>
-          ${diff === 'easy' ? `
-            <div class="ix-btn-row">
-              ${lk.choices.map(ch => `<button class="ix-chip-btn" data-pick="${ch}" type="button">${ch}</button>`).join('')}
-            </div>` : `
-            <div class="cipher-input-row">
-              <input type="text" id="cipherInput" class="cipher-input" placeholder="${biText('输入解密密码…', 'Enter cipher code...')}" autocomplete="off" />
-              <button class="btn-gold-primary" id="btnUnlockCipher" type="button">🔓 ${bi('尝试解锁', 'Unlock')}</button>
+        <div class="vault-arena">
+          <div class="vault-door-visual">
+            ${[0, 1, 2, 3].map(i => `<div class="vault-bolt b${i} ${i < lockIdx ? 'unlocked' : ''}">${i < lockIdx ? '🔓' : '🔒'}</div>`).join('')}
+            <div class="vault-core-hub" style="transform:rotate(${lockIdx * 90}deg)">
+              <span style="font-size:1.5rem;">⚙️</span>
+              <span>${lockIdx}/4</span>
             </div>
-            ${diff === 'normal' ? `<div style="margin-top:8px;font-size:0.82rem;color:#78350f;">💡 ${bi('提示：可参考经文中的关键数字或地名。', 'Hint: Use the key number or town name from the verse.')}</div>` : ''}`}
-          <div id="g4Msg" style="margin-top:10px;font-weight:800;"></div>
+          </div>
+          <div class="parchment-card" style="margin-top:0;">
+            <div class="mission-box-header"><span>🗝️</span> ${bi(titleZh, titleEn)}</div>
+            <div style="margin-bottom:14px;font-weight:700;font-size:0.9rem;">${bi(clueZh, clueEn)}</div>
+            ${mechHtml}
+            <div id="g4Msg" style="margin-top:10px;font-weight:800;"></div>
+          </div>
         </div>`;
+    }
 
-      function checkCode(raw) {
-        const cleaned = raw.trim().toUpperCase();
-        const ok = lk.code.some(c => cleaned === c.toUpperCase() || cleaned.includes(c.toUpperCase()));
-        if (ok) {
-          if (window.JuniorAudio) window.JuniorAudio.sfx.lockUnlock();
-          lockIdx++;
-          if (lockIdx >= G4_LOCKS.length) {
-            renderVictory(mount, 'g4', '复活清晨时光宝箱已开启！', 'Resurrection Vault Unlocked!',
-              '四道圣经密码锁全部破解！你用神的话语打开了救赎真理之门！',
-              'All 4 Bible cipher locks cracked! Scripture unlocked the Resurrection Vault!',
-              diff === 'hard' ? 130 : 95);
-          } else {
-            showToast(`🔓 第 ${lockIdx} 道锁已解开！`, `🔓 Lock ${lockIdx} Unlocked!`);
-            drawLock();
-          }
-        } else {
-          if (window.JuniorAudio) window.JuniorAudio.sfx.wrong();
-          $('g4Msg').innerHTML = `<span style="color:#b91c1c;">❌ ${bi('密码错误！再仔细读读经文线索哦！', 'Wrong cipher! Re-read the Bible clue carefully!')}</span>`;
-        }
-      }
-
-      if (diff === 'easy') {
-        mount.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => checkCode(b.dataset.pick)));
+    function advanceLock() {
+      if (window.JuniorAudio) window.JuniorAudio.sfx.lockUnlock();
+      lockIdx++;
+      if (lockIdx >= 4) {
+        renderVictory(mount, 'g4', '复活清晨金库大门轰然开启！', 'Resurrection Vault Unlocked!',
+          '你连破石刻键盘、圣殿星珠、三轮密码筒与伯利恒拱心石 4 大机关！',
+          'You solved all 4 ancient tactile locks and opened the Resurrection Vault!',
+          diff === 'hard' ? 135 : 100);
       } else {
-        $('btnUnlockCipher').addEventListener('click', () => checkCode($('cipherInput').value));
-        $('cipherInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') checkCode($('cipherInput').value); });
+        showToast(`🔓 第 ${lockIdx} 道机械锁已弹开！`, `Mechanism #${lockIdx} Unlocked!`);
+        drawCurrentLock();
       }
     }
-    drawLock();
+
+    function failLock(zh, en) {
+      if (window.JuniorAudio) window.JuniorAudio.sfx.wrong();
+      const m = $('g4Msg');
+      if (m) m.innerHTML = `<div style="color:#b91c1c;">❌ ${bi(zh, en)}</div>`;
+    }
+
+    function drawCurrentLock() {
+      if (lockIdx === 0) {
+        // Lock 1: Tactile Stone Keypad -> 30
+        let val = '';
+        function paint1() {
+          const hint = diff === 'easy' ? '（提示：3 开头的两位数）' : '';
+          renderVaultShell(`
+            <div class="led-screen" id="g4Led">${val || '_ _'}</div>
+            <div class="stone-keypad">
+              ${['1','2','3','⌫','4','5','6','C','7','8','9','0'].map(k => `<button class="stone-key" data-k="${k}" type="button">${k}</button>`).join('')}
+              <button class="stone-key action-ok" id="btnG4Ok1" style="grid-column:span 4;" type="button">🔓 确认密码 · UNLOCK</button>
+            </div>
+          `, '第一重机关 · 银币石刻键盘', 'Lock 1 · Silver Coin Keypad',
+          `撒迦利亚书 11:12 与马太福音 26:15：犹大为了多少块银子出卖耶稣？${hint}`,
+          'Zechariah 11:12 & Matt 26:15: For how many pieces of silver was Jesus betrayed?');
+
+          mount.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => {
+            const k = b.dataset.k;
+            if (window.JuniorAudio) window.JuniorAudio.sfx.lockClick();
+            if (k === 'C') val = '';
+            else if (k === '⌫') val = val.slice(0, -1);
+            else if (val.length < 3) val += k;
+            $('g4Led').textContent = val || '_ _';
+          }));
+          $('btnG4Ok1').addEventListener('click', () => {
+            if (val === '30') advanceLock();
+            else failLock('数字不对哦！再想想犹大收下的银币数目！', 'Not that number—check Judas’ silver coins!');
+          });
+        }
+        paint1();
+
+      } else if (lockIdx === 1) {
+        // Lock 2: Interactive Crystal Star Altar -> Light up exactly 3 orbs!
+        let litCount = 0;
+        function paint2() {
+          renderVaultShell(`
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0 14px;">
+              ${Array.from({ length: 7 }, (_, i) => `
+                <button class="stone-key" data-orb="${i + 1}" type="button"
+                  style="width:48px;height:48px;border-radius:50%;padding:0;background:${i < litCount ? 'radial-gradient(circle,#fef08a,#f59e0b)' : '#1e293b'};color:${i < litCount ? '#451a03' : '#94a3b8'};">
+                  ${i < litCount ? '⭐' : i + 1}
+                </button>`).join('')}
+            </div>
+            <div style="text-align:center;">
+              <button class="btn-gold-primary" id="btnG4Ok2" type="button"><span>🔓</span> ${bi(`已点亮 ${litCount} 颗星珠 · 确认启动`, `${litCount} Orbs Lit · Activate`)}</button>
+            </div>
+          `, '第二重机关 · 伯利恒星珠祭坛', 'Lock 2 · Star Orb Altar',
+          '博士献上几样宝贵礼物？主耶稣又在受难后第几天清晨复活？请点亮对应数量的星珠！',
+          'How many gifts did the Magi bring—and on which day did Jesus rise? Light that exact number of orbs!');
+
+          mount.querySelectorAll('[data-orb]').forEach(b => b.addEventListener('click', () => {
+            litCount = Number(b.dataset.orb);
+            if (window.JuniorAudio) window.JuniorAudio.sfx.pianoKey(litCount + 3);
+            paint2();
+          }));
+          $('btnG4Ok2').addEventListener('click', () => {
+            if (litCount === 3) advanceLock();
+            else failLock('星珠数量不对！想想黄金、乳香、没药共有几样？', 'Count again: Gold, Frankincense, and Myrrh = how many?');
+          });
+        }
+        paint2();
+
+      } else if (lockIdx === 2) {
+        // Lock 3: 3-Reel Mechanical Cryptex -> [7][0][0]
+        let digits = diff === 'easy' ? [5, 0, 0] : [0, 0, 0];
+        function paint3() {
+          renderVaultShell(`
+            <div class="cryptex-reels">
+              ${digits.map((d, i) => `
+                <div class="cryptex-reel">
+                  <button class="reel-arrow" data-r="${i}" data-dir="1" type="button">▲</button>
+                  <div class="reel-digit">${d}</div>
+                  <button class="reel-arrow" data-r="${i}" data-dir="-1" type="button">▼</button>
+                </div>`).join('')}
+            </div>
+            <div style="text-align:center;">
+              <button class="btn-gold-primary" id="btnG4Ok3" type="button"><span>🔓</span> ${bi('旋转对齐 · 解开千年密码筒', 'Align Cryptex & Unlock')}</button>
+            </div>
+          `, '第三重机关 · 三轮机械密码筒', 'Lock 3 · 3-Reel Century Cryptex',
+          '先知以赛亚与弥迦，大约在耶稣降生前多少年写下预言？请拨动三轮密码筒拼出这个三位数！',
+          'About how many years BEFORE Jesus’ birth did Isaiah & Micah prophesy? Dial the 3-digit number!');
+
+          mount.querySelectorAll('.reel-arrow').forEach(b => b.addEventListener('click', () => {
+            const r = Number(b.dataset.r);
+            const dir = Number(b.dataset.dir);
+            digits[r] = (digits[r] + dir + 10) % 10;
+            if (window.JuniorAudio) window.JuniorAudio.sfx.lockClick();
+            paint3();
+          }));
+          $('btnG4Ok3').addEventListener('click', () => {
+            if (digits.join('') === '700') advanceLock();
+            else failLock('年份不对哦！是在耶稣诞生前整整七百年（_ 0 0）！', 'Not quite—it was seven hundred years before Jesus!');
+          });
+        }
+        paint3();
+
+      } else {
+        // Lock 4: Keystone Stone Character/Letter Tiles -> 伯利恒 / BETHLEHEM
+        const useEn = state.lang === 'en';
+        const answer = useEn ? ['B','E','T','H','L','E','H','E','M'] : ['伯', '利', '恒'];
+        const decoys = diff === 'hard'
+          ? (useEn ? ['N','A','Z'] : ['拿', '撒', '勒', '耶', '路'])
+          : (useEn ? ['N','Z'] : ['拿', '耶']);
+        let pool = shuffle([...answer, ...decoys].map((ch, idx) => ({ id: `${idx}_${ch}`, ch })));
+        let picked = [];
+
+        function paint4() {
+          renderVaultShell(`
+            <div class="led-screen" style="letter-spacing:0.25em;">
+              ${picked.length ? picked.map(p => p.ch).join(' ') : '_ '.repeat(answer.length)}
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px;">
+              ${pool.map(p => `<button class="stone-key" style="min-width:52px;" data-tile="${p.id}" type="button">${p.ch}</button>`).join('')}
+            </div>
+            <div style="display:flex;justify-content:center;gap:10px;">
+              <button class="ix-chip-btn" id="btnG4Clear4" type="button">↩️ ${bi('重置石砖', 'Clear Tiles')}</button>
+            </div>
+          `, '终极机关 · 大卫之城拱心石砖', 'Final Lock · Keystone of David’s Town',
+          '弥迦书 5:2 预言救主降生的犹大小城叫什么？依次点击石砖嵌入拱门！',
+          'Tap the carved stone tiles in order to spell Jesus’ birthplace (Micah 5:2)!');
+
+          $('btnG4Clear4').addEventListener('click', () => {
+            pool = shuffle([...pool, ...picked]); picked = []; paint4();
+          });
+          mount.querySelectorAll('[data-tile]').forEach(b => b.addEventListener('click', () => {
+            const item = pool.find(x => x.id === b.dataset.tile);
+            if (!item) return;
+            picked.push(item);
+            pool = pool.filter(x => x.id !== item.id);
+            if (window.JuniorAudio) window.JuniorAudio.sfx.lockClick();
+            if (picked.length === answer.length) {
+              if (picked.map(x => x.ch).join('') === answer.join('')) advanceLock();
+              else {
+                failLock('石砖顺序不对，已自动弹回重试！', 'Wrong tile spelling—try again!');
+                setTimeout(() => { pool = shuffle([...pool, ...picked]); picked = []; paint4(); }, 650);
+              }
+            } else {
+              paint4();
+            }
+          }));
+        }
+        paint4();
+      }
+    }
+    drawCurrentLock();
   }
 
-  /* ==================== GAME 5: 古卷金句解密 ==================== */
+  /* ==================== GAME 5: 古卷金句解密 (RUNE SCROLL FORGING!) ==================== */
   const G5_VERSES = [
-    { ref: '创世记 3:15 · Genesis 3:15', clip: 'v_gen3_15', zh: ['女人的', '后裔', '要伤', '你的头，', '你要伤', '他的脚跟。'], en: ['He will', 'crush', 'your head,', 'and you', 'will strike', 'his heel.'] },
-    { ref: '以赛亚书 9:6 · Isaiah 9:6', clip: 'v_isa9_6', zh: ['祂名称为', '奇妙策士、', '全能的神、', '永在的父、', '和平的君。'], en: ['He will be', 'called', 'Wonderful Counselor,', 'Mighty God,', 'Prince of Peace.'] },
-    { ref: '路加福音 2:11 · Luke 2:11', clip: 'v_luk2_11', zh: ['因今天', '在大卫的城里，', '为你们', '生了救主，', '就是主基督。'], en: ['Today in', 'the town of David', 'a Savior', 'has been born', 'to you.'] },
-    { ref: '约翰福音 19:30 · John 19:30', clip: 'v_jhn19_30', zh: ['耶稣', '尝了那醋，', '就说：', '「成了！」', '便将灵魂', '交付神了。'], en: ['Jesus said,', '“It is finished!”', 'and bowed', 'His head', 'and gave up', 'His spirit.'] },
-    { ref: '马太福音 28:6 · Matthew 28:6', clip: 'v_mat28_6', zh: ['祂不在这里，', '照祂所说的，', '已经复活了！', '你们来看', '安放主的地方。'], en: ['He is not here;', 'He has risen,', 'just as', 'He said!', 'Come and see.'] }
+    { img: 'images/d1_1_eden_promise.jpg', ref: '创世记 3:15 · Genesis 3:15', clip: 'v_gen3_15', zh: ['女人的', '后裔', '要伤', '你的头，', '你要伤', '他的脚跟。'], en: ['He will', 'crush', 'your head,', 'and you', 'will strike', 'his heel.'] },
+    { img: 'images/d1_2_isaiah_scroll.jpg', ref: '以赛亚书 9:6 · Isaiah 9:6', clip: 'v_isa9_6', zh: ['祂名称为', '奇妙策士、', '全能的神、', '永在的父、', '和平的君。'], en: ['He will be', 'called', 'Wonderful Counselor,', 'Mighty God,', 'Prince of Peace.'] },
+    { img: 'images/d2_3_shepherds_glory.jpg', ref: '路加福音 2:11 · Luke 2:11', clip: 'v_luk2_11', zh: ['因今天', '在大卫的城里，', '为你们', '生了救主，', '就是主基督。'], en: ['Today in', 'the town of David', 'a Savior', 'has been born', 'to you.'] },
+    { img: 'images/d3_2_calvary_cross.jpg', ref: '约翰福音 19:30 · John 19:30', clip: 'v_jhn19_30', zh: ['耶稣', '尝了那醋，', '就说：', '「成了！」', '便将灵魂', '交付神了。'], en: ['Jesus said,', '“It is finished!”', 'and bowed', 'His head', 'and gave up', 'His spirit.'] },
+    { img: 'images/d3_3_empty_tomb.jpg', ref: '马太福音 28:6 · Matthew 28:6', clip: 'v_mat28_6', zh: ['祂不在这里，', '照祂所说的，', '已经复活了！', '你们来看', '安放主的地方。'], en: ['He is not here;', 'He has risen,', 'just as', 'He said!', 'Come and see.'] }
   ];
 
   function startG5(mount, diff) {
@@ -1746,11 +1974,20 @@
       function draw() {
         mount.innerHTML = `
           <div class="game-hud-strip">
-            <span class="hud-stat">📜 ${bi(`古卷 ${rIdx + 1} / ${count}`, `Scroll ${rIdx + 1} / ${count}`)} · ${v.ref}</span>
-            <button class="btn-glass-secondary" id="btnResetVerse" type="button">↩️ ${bi('清空重拼', 'Clear')}</button>
+            <span class="hud-stat">📜 ${bi(`古卷复原 ${rIdx + 1} / ${count}`, `Scroll ${rIdx + 1} / ${count}`)}</span>
+            <button class="btn-glass-secondary" id="btnResetVerse" type="button"><span>↩️</span> ${bi('清空重排', 'Reset')}</button>
+          </div>
+          <div class="scroll-banner-head">
+            <img src="${v.img}" alt="" class="scroll-banner-img" />
+            <div>
+              <div style="color:var(--gold);font-weight:900;font-size:0.9rem;">📖 ${v.ref}</div>
+              <div style="font-size:0.82rem;color:#cbd5e1;">${bi('依次点击下方蓝色符文石，镶嵌成完整经文（拼成即播放语音）！', 'Tap the glowing rune stones in order to forge the verse!')}</div>
+            </div>
           </div>
           <div class="verse-answer-tray" id="verseTray">
-            ${chosen.length ? chosen.map((c, i) => `<button class="word-block placed" data-rem="${i}" type="button">${c.text}</button>`).join('') : `<span style="color:#78350f;font-weight:700;">${bi('点击下方词块按顺序拼出金句…', 'Tap word blocks below in order...')}</span>`}
+            ${chosen.length
+              ? chosen.map((c, i) => `<button class="word-block placed" data-rem="${i}" type="button">${c.text}</button>`).join('')
+              : `<span style="color:#78350f;font-weight:800;">✨ ${bi('请点击下方符文词块嵌入古卷槽位…', 'Tap rune blocks below to place on the scroll...')}</span>`}
           </div>
           <div class="verse-word-pool">
             ${pool.map(p => `<button class="word-block" data-add="${p.id}" type="button">${p.text}</button>`).join('')}
@@ -1758,16 +1995,13 @@
           <div id="g5Out" style="margin-top:14px;"></div>`;
 
         $('btnResetVerse').addEventListener('click', () => {
-          pool = shuffle([...pool, ...chosen]);
-          chosen = [];
-          draw();
+          pool = shuffle([...pool, ...chosen]); chosen = []; draw();
         });
 
         mount.querySelectorAll('[data-rem]').forEach(b => {
           b.addEventListener('click', () => {
             const i = Number(b.dataset.rem);
-            pool.push(chosen[i]);
-            chosen.splice(i, 1);
+            pool.push(chosen[i]); chosen.splice(i, 1);
             if (window.JuniorAudio) window.JuniorAudio.sfx.click();
             draw();
           });
@@ -1779,7 +2013,7 @@
             if (!item) return;
             chosen.push(item);
             pool = pool.filter(x => x.id !== item.id);
-            if (window.JuniorAudio) window.JuniorAudio.sfx.click();
+            if (window.JuniorAudio) window.JuniorAudio.sfx.pianoKey(chosen.length + 2);
 
             if (chosen.length === target.length) {
               const ok = chosen.every((c, i) => c.text === target[i]);
@@ -1789,22 +2023,22 @@
                 draw();
                 $('g5Out').innerHTML = `
                   <div class="ix-result-banner" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-                    <span>🎉 ${bi('金句拼写完美！正在为你朗读这段神的话语…', 'Perfect! Playing Scripture narration...')}</span>
-                    <button class="btn-gold-primary" id="btnNextG5" type="button">${rIdx + 1 < count ? bi('下一卷金句 →', 'Next Verse →') : bi('领取抄写员勋章 🏆', 'Claim Badge 🏆')}</button>
+                    <span>🎉 ${bi('古卷金印已加盖！正在为你朗读这段神的话语…', 'Sealed in gold! Playing Scripture narration...')}</span>
+                    <button class="btn-gold-primary" id="btnNextG5" type="button">${rIdx + 1 < count ? bi('锻造下一卷 →', 'Next Scroll →') : bi('领取抄写员勋章 🏆', 'Claim Badge 🏆')}</button>
                   </div>`;
                 $('btnNextG5').addEventListener('click', () => {
                   VoicePlayer.stop();
                   rIdx++;
                   if (rIdx < count) loadRound();
-                  else renderVictory(mount, 'g5', '古卷金句解密大师！', 'Scroll Decoder Master!',
-                    `你亲手复原了 ${count} 段核心救赎金句，愿神的话语铭刻在心！`,
-                    `You restored ${count} core Scripture verses!`,
+                  else renderVictory(mount, 'g5', '古卷金句解密大师！', 'Rune Scroll Master!',
+                    `你成功复原了 ${count} 卷核心救赎经文！`,
+                    `You forged and restored ${count} core Scripture scrolls!`,
                     diff === 'hard' ? 115 : 85);
                 });
               } else {
                 if (window.JuniorAudio) window.JuniorAudio.sfx.wrong();
                 draw();
-                $('g5Out').innerHTML = `<div style="color:#fca5a5;font-weight:800;">❌ ${bi('语序还有一点小偏差哦，点击词块可调整位置！', 'Order is slightly off—tap blocks to rearrange!')}</div>`;
+                $('g5Out').innerHTML = `<div style="color:#fca5a5;font-weight:800;">❌ ${bi('词块顺序还有小偏差，点击棕色词块可取下重排！', 'Order slightly off—tap placed blocks to adjust!')}</div>`;
               }
             } else {
               draw();
@@ -1817,65 +2051,85 @@
     loadRound();
   }
 
-  /* ==================== GAME 6: 圣地地理大寻迹 ==================== */
+  /* ==================== GAME 6: 圣地地理大寻迹 (HAND-DRAWN ATLAS + TRAIL + POSTCARD!) ==================== */
   const G6_PLACES = [
-    { id: 'naz', x: 49.5, y: 25.5, zh: '拿撒勒', en: 'Nazareth', clueZh: '天使加百列在这里向马利亚报喜，也是约瑟一家原本居住的北方小城！', clueEn: 'Angel Gabriel visited Mary here; Joseph and Mary lived in this northern town!' },
-    { id: 'gal', x: 71.0, y: 23.0, zh: '加利利海', en: 'Sea of Galilee', clueZh: '耶稣在北方事奉时经常渡海、平静风浪、呼召渔夫门徒的淡水湖！', clueEn: 'The northern lake where Jesus calmed the storm and called His fishermen disciples!' },
-    { id: 'gol', x: 45.6, y: 56.5, zh: '各各他与空坟墓', en: 'Golgotha & Tomb', clueZh: '耶路撒冷城外的山丘，主耶稣在这里被钉十字架，第三天从附近园墓复活！', clueEn: 'Just outside Jerusalem where Jesus was crucified and rose from the nearby tomb!' },
-    { id: 'jer', x: 53.3, y: 62.5, zh: '耶路撒冷圣殿', en: 'Jerusalem Temple', clueZh: '以色列首都！耶稣在十架宣告「成了」时，这里圣殿的幔子从上到下裂开！', clueEn: 'Capital city where the Temple curtain tore in two from top to bottom!' },
-    { id: 'get', x: 60.6, y: 63.3, zh: '客西马尼园', en: 'Gethsemane', clueZh: '耶路撒冷东面橄榄山上的古老橄榄园，耶稣在这里祷告顺服天父旨意！', clueEn: 'Ancient olive grove east of Jerusalem where Jesus prayed in obedience!' },
-    { id: 'bet', x: 49.8, y: 80.0, zh: '伯利恒', en: 'Bethlehem', clueZh: '弥迦书 5:2 提前 700 年精准预言的南方犹大小城——救主耶稣诞生地！', clueEn: 'Small Judean town south of Jerusalem foretold by Micah 5:2 as Jesus’ birthplace!' }
+    { id: 'naz', x: 56.0, y: 14.0, img: 'images/d2_1_annunciation.jpg', zh: '拿撒勒', en: 'Nazareth', clueZh: '北方加利利山地小城：天使加百列在这里向马利亚报喜！', clueEn: 'Northern Galilean hill village where Gabriel visited Mary!' },
+    { id: 'gal', x: 73.5, y: 12.0, img: 'images/d2_2_journey_bethlehem.jpg', zh: '加利利海', en: 'Sea of Galilee', clueZh: '北方的竖琴形淡水湖，约旦河从这里蜿蜒向南流出！', clueEn: 'Northern freshwater lake feeding the winding Jordan River!' },
+    { id: 'gol', x: 51.5, y: 39.5, img: 'images/d3_2_calvary_cross.jpg', zh: '各各他与空坟墓', en: 'Golgotha & Tomb', clueZh: '耶路撒冷城西北侧山丘：耶稣在此钉十架并从园墓复活！', clueEn: 'Hillside just outside Jerusalem of the Cross & Empty Tomb!' },
+    { id: 'jer', x: 60.8, y: 43.5, img: 'images/d1_2_isaiah_scroll.jpg', zh: '耶路撒冷圣殿', en: 'Jerusalem Temple', clueZh: '中央山地金色圣殿城池！耶稣说「成了」时殿幔裂开！', clueEn: 'Walled capital with the Golden Temple whose curtain tore!' },
+    { id: 'get', x: 67.8, y: 50.5, img: 'images/d3_1_gethsemane.jpg', zh: '客西马尼园', en: 'Gethsemane', clueZh: '耶路撒冷东侧橄榄山麓，耶稣在此月下顺服祷告！', clueEn: 'Olive grove east of Jerusalem where Jesus prayed in obedience!' },
+    { id: 'bet', x: 54.5, y: 78.5, img: 'images/d1_3_bethlehem_hills.jpg', zh: '伯利恒', en: 'Bethlehem', clueZh: '耶路撒冷以南的梯田牧羊小城——弥迦预言的救主诞生地！', clueEn: 'Terraced Judean town south of Jerusalem where Jesus was born!' }
   ];
 
   function startG6(mount, diff) {
     const queue = shuffle(G6_PLACES);
     let qIdx = 0;
-    let found = new Set();
+    let foundList = [];
+    let lastCard = null;
 
     function draw() {
       const target = queue[qIdx];
+      const foundIds = new Set(foundList.map(f => f.id));
+      const trailPoints = foundList.map(p => `${p.x * 9.6},${p.y * 5.4}`).join(' ');
+
       mount.innerHTML = `
         <div class="game-hud-strip">
-          <span class="hud-stat">🗺️ ${bi(`已探索坐标：${found.size} / ${G6_PLACES.length}`, `Discovered: ${found.size} / ${G6_PLACES.length}`)}</span>
-          <span class="hud-stat">${diff === 'easy' ? '🟢 显示地名' : diff === 'normal' ? '🟡 首字提示' : '🔴 盲图探险'}</span>
+          <span class="hud-stat">🧭 ${bi(`已点亮圣地地标：${foundList.length} / ${G6_PLACES.length}`, `Landmarks Found: ${foundList.length} / ${G6_PLACES.length}`)}</span>
+          <span class="hud-stat">${diff === 'easy' ? '🟢 完整地标名' : diff === 'normal' ? '🟡 首字线索' : '🔴 盲图探险家'}</span>
         </div>
-        <div class="parchment-card" style="margin-top:0;margin-bottom:14px;">
-          <div class="mission-box-header">🧭 ${bi('请根据线索在地图上点击正确地标：', 'Tap the matching landmark on the map:')}</div>
-          <div style="font-weight:800;font-size:0.98rem;">${bi(target.clueZh, target.clueEn)}</div>
-        </div>
-        <div class="map-quest-wrap">
-          <img src="images/map_holy_land.svg" alt="圣地古羊皮纸地图" class="map-quest-img" />
-          ${G6_PLACES.map((p, i) => {
-            const isFound = found.has(p.id);
-            const label = isFound || diff === 'easy'
-              ? bi(p.zh, p.en)
-              : diff === 'normal'
-              ? `${p.zh[0]}…`
-              : `? ${i + 1}`;
-            return `<button class="map-pin-btn ${isFound ? 'found' : ''}" style="left:${p.x}%;top:${p.y}%;" data-pid="${p.id}" type="button">📍 ${label}</button>`;
-          }).join('')}
+        <div class="map-explorer-layout">
+          <div class="map-quest-wrap">
+            <img src="images/map_holy_land_atlas.jpg" alt="手绘圣地山川古地图" class="map-quest-img" />
+            <svg viewBox="0 0 960 540" class="map-trail-svg">
+              ${foundList.length > 1 ? `<polyline points="${trailPoints}" fill="none" stroke="#fde047" stroke-width="4" stroke-dasharray="9 6" stroke-linecap="round"/>` : ''}
+            </svg>
+            ${G6_PLACES.map((p, i) => {
+              const isFound = foundIds.has(p.id);
+              const label = isFound || diff === 'easy'
+                ? bi(p.zh, p.en)
+                : diff === 'normal'
+                ? `${p.zh[0]}…`
+                : `? #${i + 1}`;
+              return `<button class="map-pin-btn ${isFound ? 'found' : ''}" style="left:${p.x}%;top:${p.y}%;" data-pid="${p.id}" type="button"><span>${isFound ? '⭐' : '📍'}</span> ${label}</button>`;
+            }).join('')}
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="parchment-card" style="margin-top:0;">
+              <div class="mission-box-header"><span>🔭</span> ${bi('探险望远镜当前任务：', 'Spyglass Target Clue:')}</div>
+              <div style="font-weight:800;font-size:0.92rem;">${bi(target.clueZh, target.clueEn)}</div>
+            </div>
+            ${lastCard ? `
+              <div class="map-postcard">
+                <img src="${lastCard.img}" alt="${lastCard.zh}" />
+                <div class="map-postcard-body">
+                  <div style="font-weight:900;color:#7c2d12;margin-bottom:4px;">✅ ${bi(`已收集明信片：${lastCard.zh}`, `Postcard Collected: ${lastCard.en}`)}</div>
+                  <div style="font-size:0.8rem;color:#3f2f19;">${bi(lastCard.clueZh, lastCard.clueEn)}</div>
+                </div>
+              </div>` : ''}
+          </div>
         </div>`;
 
       mount.querySelectorAll('.map-pin-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const pid = btn.dataset.pid;
           if (pid === target.id) {
-            found.add(pid);
-            if (window.JuniorAudio) window.JuniorAudio.sfx.correct(found.size);
-            showToast(`🎯 精准定位：${target.zh}！`, `🎯 Pinpointed: ${target.en}!`);
+            if (!foundIds.has(pid)) foundList.push(target);
+            lastCard = target;
+            if (window.JuniorAudio) window.JuniorAudio.sfx.correct(foundList.length);
             qIdx++;
             if (qIdx >= queue.length) {
-              renderVictory(mount, 'g6', '圣地地理大探险完成！', 'Holy Land Map Mastered!',
-                '你已熟知从北方拿撒勒、耶路撒冷、客西马尼园到伯利恒的救赎足迹！',
-                'You navigated every key location from Nazareth and Jerusalem to Bethlehem!',
-                diff === 'hard' ? 125 : 90);
+              renderVictory(mount, 'g6', '圣地地理大探险满贯通关！', 'Holy Land Atlas Mastered!',
+                '你走遍加利利海、拿撒勒、耶路撒冷、客西马尼、各各他与伯利恒，集齐全部 6 张圣地明信片！',
+                'You pinpointed all 6 biblical landmarks and collected every Holy Land postcard!',
+                diff === 'hard' ? 130 : 95);
             } else {
               draw();
             }
           } else {
             btn.classList.add('wrong');
             if (window.JuniorAudio) window.JuniorAudio.sfx.wrong();
-            showToast('这个坐标不是线索描述的地方，再看看地图方位哦！', 'Not that spot—check the geographical clue again!');
+            showToast('方位不对哦！留意线索里的「北方/湖泊/圣殿/南方」地形特征！', 'Check north/south, lake, or golden Temple walls on the atlas!');
             setTimeout(() => btn.classList.remove('wrong'), 420);
           }
         });
@@ -1884,41 +2138,53 @@
     draw();
   }
 
-  /* ==================== GAME 7: 圣经真假大辨别 ==================== */
+  /* ==================== GAME 7: 圣经真假大辨别 (SHIELD VS MYTH HAMMER ARCADE!) ==================== */
   const G7_ITEMS = [
-    { ans: false, zh: '圣经明确记载了「有三位东方博士」骑着骆驼来看小耶稣。', en: 'The Bible explicitly says there were exactly “three Wise Men.”', expZh: '❌ 常见误区！马太福音 2:11 只记载了「三样礼物」（黄金、乳香、没药），并没有说博士只有三个人！', expEn: '❌ Myth! Matthew 2:11 lists 3 gifts, not how many wise men came!' },
-    { ans: true,  zh: '先知弥迦在耶稣降生前约 700 年，就已经准确预言祂要生在伯利恒。', en: 'Prophet Micah predicted Bethlehem as Jesus’ birthplace ~700 years beforehand.', expZh: '✅ 真实！弥迦书 5:2 提前七百年精准点名伯利恒。', expEn: '✅ True! Micah 5:2 named Bethlehem 700 years in advance.' },
-    { ans: false, zh: '耶稣是出生在耶路撒冷最豪华的王宫里的。', en: 'Jesus was born in a grand royal palace in Jerusalem.', expZh: '❌ 假！万王之王谦卑降生在伯利恒，被放在马槽里（路加福音 2:7）。', expEn: '❌ Fiction! He was born humbly in Bethlehem and laid in a manger.' },
-    { ans: true,  zh: '「以马内利」的意思就是「神与我们同在」。', en: 'The name “Immanuel” means “God with us.”', expZh: '✅ 真实！出自以赛亚书 7:14 与马太福音 1:23。', expEn: '✅ True! Isaiah 7:14 & Matthew 1:23.' },
-    { ans: true,  zh: '博士送给小耶稣的「没药」是古代安葬用的香料，预告了祂的受苦代赎。', en: 'The Magi’s gift of Myrrh was a burial spice pointing to Jesus’ sacrifice.', expZh: '✅ 真实！没药在圣诞节就悄悄埋下了第三天十字架救赎的伏笔。', expEn: '✅ True! Myrrh foreshadowed Jesus’ sacrifice on the Cross.' },
-    { ans: false, zh: '犹大是为了 100 块金币出卖主耶稣的。', en: 'Judas betrayed Jesus for 100 gold coins.', expZh: '❌ 假！是 30 块银子，正好应验旧约撒迦利亚书 11:12！', expEn: '❌ Fiction! It was 30 pieces of silver, fulfilling Zechariah 11:12.' },
-    { ans: true,  zh: '耶稣在十字架上说「成了！」那一刻，圣殿的幔子从上到下裂为两半。', en: 'When Jesus cried “It is finished!”, the Temple veil tore from top to bottom.', expZh: '✅ 真实！马太福音 27:51 记载是神亲自「从上到下」裂开幔子！', expEn: '✅ True! God tore it from TOP to bottom (Matthew 27:51).' },
-    { ans: false, zh: '旧约圣经里只有不到 5 处关于弥赛亚救主的预言。', en: 'There are fewer than 5 prophecies about the Messiah in the Old Testament.', expZh: '❌ 假！整本旧约圣经共有超过 300 处关于弥赛亚的预言！', expEn: '❌ Fiction! There are over 300 Messianic prophecies in the Old Testament!' },
-    { ans: true,  zh: '耶稣在受难后第三天清晨荣耀复活，空坟墓见证祂胜过了死亡。', en: 'Jesus rose alive on the third morning, defeating death forever.', expZh: '✅ 真实！马太福音 28:6：「祂不在这里，照祂所说的，已经复活了！」', expEn: '✅ True! Matthew 28:6: “He has risen, just as He said!”' },
-    { ans: false, zh: '天使最先把耶稣降生的喜讯告诉了希律王和文士。', en: 'Angels first announced Jesus’ birth to King Herod.', expZh: '❌ 假！天使先向伯利恒野地卑微的牧羊人报喜（路加福音 2:8–14）。', expEn: '❌ Fiction! The angels appeared first to humble shepherds in the fields.' }
+    { img: 'images/d2_4_magi_star.jpg', ans: false, zh: '圣经明确写着「有三位东方博士」骑骆驼来看小耶稣。', en: 'The Bible explicitly states there were “three Wise Men.”', expZh: '💥 误区击破！马太福音 2:11 只记载了「三样礼物」（黄金、乳香、没药），没说博士有几个人！', expEn: 'Myth Busted! Matthew 2:11 lists 3 gifts, not how many Magi came!' },
+    { img: 'images/d1_3_bethlehem_hills.jpg', ans: true, zh: '先知弥迦在耶稣降生前约 700 年就精准点名伯利恒。', en: 'Prophet Micah named Bethlehem ~700 years before Jesus was born.', expZh: '🛡️ 圣经属实！弥迦书 5:2 提前七百年精准预言救主出生地。', expEn: 'Verified Fact! Micah 5:2 named Bethlehem 700 years early.' },
+    { img: 'images/d2_2_journey_bethlehem.jpg', ans: false, zh: '耶稣出生在耶路撒冷最金碧辉煌的王宫里。', en: 'Jesus was born inside a royal palace in Jerusalem.', expZh: '💥 误区击破！万王之王谦卑降生在伯利恒，睡在马槽里（路加福音 2:7）。', expEn: 'Myth Busted! Jesus was born humbly in Bethlehem and laid in a manger.' },
+    { img: 'images/d1_2_isaiah_scroll.jpg', ans: true, zh: '「以马内利」翻出来的意思就是「神与我们同在」。', en: 'The name “Immanuel” translates to “God with us.”', expZh: '🛡️ 圣经属实！出自以赛亚书 7:14 与马太福音 1:23。', expEn: 'Verified Fact! Recorded in Isaiah 7:14 and Matthew 1:23.' },
+    { img: 'images/d2_4_magi_star.jpg', ans: true, zh: '博士献上的「没药」是古代安葬香料，悄悄预告耶稣为罪受死。', en: 'Myrrh was an ancient burial spice foreshadowing Jesus’ sacrifice.', expZh: '🛡️ 圣经属实！没药在圣诞节就埋下了第三天十字架代赎的伏笔。', expEn: 'Verified Fact! Myrrh pointed ahead to Jesus’ sacrificial death.' },
+    { img: 'images/d3_1_gethsemane.jpg', ans: false, zh: '门徒犹大是为了 100 块金币出卖主耶稣的。', en: 'Judas betrayed Jesus in exchange for 100 gold coins.', expZh: '💥 误区击破！是 30 块银子，分毫不差应验撒迦利亚书 11:12！', expEn: 'Myth Busted! It was 30 pieces of silver, fulfilling Zechariah 11:12.' },
+    { img: 'images/d3_2_calvary_cross.jpg', ans: true, zh: '耶稣说「成了！」那一刻，圣殿幔子是从上到下裂为两半的。', en: 'When Jesus cried “It is finished!”, the Temple veil tore top-to-bottom.', expZh: '🛡️ 圣经属实！马太福音 27:51 证明是神亲自从上往下裂开幔子！', expEn: 'Verified Fact! God tore the curtain from TOP to bottom!' },
+    { img: 'images/00_hero_chronicles.jpg', ans: false, zh: '整本旧约圣经只有不到 5 处关于救主弥赛亚的预言。', en: 'There are fewer than 5 Messianic prophecies in the Old Testament.', expZh: '💥 误区击破！旧约共有超过 300 处指向弥赛亚的预言！', expEn: 'Myth Busted! Over 300 Old Testament prophecies point to the Messiah!' },
+    { img: 'images/d3_3_empty_tomb.jpg', ans: true, zh: '主耶稣在第三天清晨从死里复活，空坟墓证明祂胜过死亡。', en: 'Jesus rose bodily on the third morning, leaving an empty tomb.', expZh: '🛡️ 圣经属实！马太福音 28:6：「祂不在这里，已经复活了！」', expEn: 'Verified Fact! Matthew 28:6 — He has risen, just as He said!' },
+    { img: 'images/d2_3_shepherds_glory.jpg', ans: false, zh: '天使最先把耶稣降生的好消息报告给了希律王。', en: 'Angels first announced Jesus’ birth to King Herod.', expZh: '💥 误区击破！天使最先向伯利恒野地卑微的牧羊人报喜讯！', expEn: 'Myth Busted! Angels appeared first to humble shepherds in the fields!' }
   ];
 
   function startG7(mount, diff) {
     const count = diff === 'easy' ? 5 : diff === 'normal' ? 8 : 10;
     const deck = shuffle(G7_ITEMS).slice(0, count);
-    let idx = 0, correctCount = 0, lives = diff === 'hard' ? 2 : diff === 'normal' ? 3 : 99;
+    let idx = 0, correctCount = 0, streak = 0, lives = diff === 'hard' ? 2 : diff === 'normal' ? 3 : 99;
 
     function drawCard() {
       const item = deck[idx];
       mount.innerHTML = `
         <div class="game-hud-strip">
-          <span class="hud-stat">⚖️ ${bi(`第 ${idx + 1} / ${count} 题`, `Card ${idx + 1} / ${count}`)}</span>
-          <span class="hud-stat">✅ ${bi('答对', 'Correct')}: ${correctCount}</span>
-          ${diff !== 'easy' ? `<span class="hud-stat">❤️ ${bi('机会', 'Lives')}: ${'❤️'.repeat(lives)}</span>` : ''}
+          <span class="hud-stat">🃏 ${bi(`卡牌 ${idx + 1} / ${count}`, `Card ${idx + 1} / ${count}`)}</span>
+          <span class="hud-stat">🔥 Streak ×${streak}</span>
+          ${diff !== 'easy' ? `<span class="hud-stat">${'❤️'.repeat(lives)}</span>` : `<span class="hud-stat">✅ ${correctCount}</span>`}
         </div>
-        <div class="tf-card">
-          <div style="font-size:0.82rem;font-weight:800;color:#92400e;">${bi('请判断这句话是「圣经真理」还是「常见误区」：', 'Is this Bible Fact or Common Fiction?')}</div>
-          <div class="tf-statement">“${bi(item.zh, item.en)}”</div>
-          <div class="tf-btn-row" id="tfBtns">
-            <button class="tf-btn true-btn" data-val="true" type="button">✅ ${bi('真 · Fact', 'TRUE · Fact')}</button>
-            <button class="tf-btn false-btn" data-val="false" type="button">❌ ${bi('假 · Myth', 'FALSE · Myth')}</button>
+        <div class="tf-arcade-card">
+          <div class="tf-card-hero">
+            <img src="${item.img}" alt="" />
+            <div class="tf-stamp-overlay hidden" id="tfStampBox"></div>
           </div>
-          <div id="tfExp" style="margin-top:14px;"></div>
+          <div class="tf-arcade-body">
+            <div style="font-size:0.8rem;font-weight:900;color:#92400e;">⚡ ${bi('举起真理之盾，或挥动破谣重锤！', 'Raise the Truth Shield or swing the Myth Hammer!')}</div>
+            <div class="tf-statement">${bi(item.zh, item.en)}</div>
+            <div class="tf-btn-row">
+              <button class="tf-btn true-btn" data-val="true" type="button">
+                <span style="font-size:1.5rem;">🛡️</span>
+                ${bi('真理属实', 'TRUE · Fact')}
+              </button>
+              <button class="tf-btn false-btn" data-val="false" type="button">
+                <span style="font-size:1.5rem;">🔨</span>
+                ${bi('击破误区', 'FALSE · Myth')}
+              </button>
+            </div>
+            <div id="tfExp" style="margin-top:16px;"></div>
+          </div>
         </div>`;
 
       mount.querySelectorAll('.tf-btn').forEach(btn => {
@@ -1926,11 +2192,16 @@
           const picked = btn.dataset.val === 'true';
           const ok = picked === item.ans;
           mount.querySelectorAll('.tf-btn').forEach(b => b.disabled = true);
+
+          const stamp = $('tfStampBox');
+          stamp.classList.remove('hidden');
+          stamp.innerHTML = `<div class="fx-image-stamp" style="position:static;">${item.ans ? '🛡️ 圣经属实 · VERIFIED' : '💥 误区击破 · MYTH BUSTED!'}</div>`;
+
           if (ok) {
-            correctCount++;
-            if (window.JuniorAudio) window.JuniorAudio.sfx.correct(correctCount);
+            correctCount++; streak++;
+            if (window.JuniorAudio) window.JuniorAudio.sfx.correct(streak);
           } else {
-            lives--;
+            streak = 0; lives--;
             if (window.JuniorAudio) window.JuniorAudio.sfx.wrong();
           }
 
@@ -1941,17 +2212,17 @@
             </div>
             <div style="margin-top:12px;">
               <button class="btn-gold-primary" id="btnNextG7" type="button">
-                ${gameOver ? bi('重新挑战 🔄', 'Retry 🔄') : idx + 1 < count ? bi('下一张卡片 →', 'Next Card →') : bi('完成辨别 🏆', 'Finish 🏆')}
+                ${gameOver ? bi('重新挑战 🔄', 'Retry Quest 🔄') : idx + 1 < count ? bi('下一张卡牌 →', 'Next Card →') : bi('查看战绩 🏆', 'See Score 🏆')}
               </button>
             </div>`;
           $('btnNextG7').addEventListener('click', () => {
             if (gameOver) return launchGame('g7');
             idx++;
             if (idx < count) drawCard();
-            else renderVictory(mount, 'g7', '真理辨明者通关！', 'Truth Discerner Cleared!',
-              `你成功辨别了 ${count} 题（答对 ${correctCount} 题），火眼金睛识破误区！`,
-              `You judged ${correctCount} / ${count} Bible facts accurately!`,
-              diff === 'hard' ? 115 : 85);
+            else renderVictory(mount, 'g7', '真理辨明大师通关！', 'Truth Discerner Champion!',
+              `共完成 ${count} 张圣经辨析卡（精准命中的有 ${correctCount} 张）！`,
+              `You judged ${correctCount} of ${count} cards accurately!`,
+              diff === 'hard' ? 120 : 85);
           });
         });
       });
@@ -1959,13 +2230,15 @@
     drawCard();
   }
 
-  /* ==================== GAME 8: 敬拜旋律挑战琴 (15-KEY DUAL OCTAVE) ==================== */
+  /* ==================== GAME 8: 敬拜旋律挑战琴 (RHYTHM HIGHWAY + FLOATING NOTES!) ==================== */
+  const PIANO_HOTKEYS = ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', ';', '\'', 'q', 'w', 'e', 'r'];
+
   function startG8(mount, diff) {
     const keys = window.JuniorAudio.PIANO_KEYS;
     const songs = window.JuniorAudio.WORSHIP_SONGS;
     let activeSong = songs[0];
     let freePlay = false;
-    let step = 0;
+    let step = 0, combo = 0;
 
     function getSeq() {
       return activeSong[diff] || activeSong.normal;
@@ -1977,62 +2250,83 @@
 
       mount.innerHTML = `
         <div class="game-hud-strip">
-          <span class="hud-stat">🎹 ${freePlay ? bi('自由弹奏模式（双八度 C4–C6）', 'Free Play Mode (C4–C6)') : `${bi(activeSong.zh, activeSong.en)} · ${step} / ${seq.length}`}</span>
-          <span class="hud-stat">${!freePlay ? bi('点击金色发光琴键跟弹！', 'Tap the glowing gold key!') : bi('也可按电脑键盘 A–L 弹奏', 'Tap or use keys A–L')}</span>
+          <span class="hud-stat">🎹 ${freePlay ? bi('双八度自由演奏台', 'Dual-Octave Free Studio') : `${bi(activeSong.zh, activeSong.en)} · ${step}/${seq.length}`}</span>
+          <span class="hud-stat">🔥 Combo ×${combo}</span>
+          <span class="hud-stat">⭐⭐⭐</span>
         </div>
         <div class="piano-songs-row">
-          <button class="piano-song-btn ${freePlay ? 'active' : ''}" data-song="free" type="button">✨ ${bi('自由演奏', 'Free Play')}</button>
-          ${songs.map(s => `<button class="piano-song-btn ${!freePlay && activeSong.id === s.id ? 'active' : ''}" data-song="${s.id}" type="button">🎵 ${bi(s.zh, s.en)}</button>`).join('')}
+          <button class="piano-song-btn ${freePlay ? 'active' : ''}" data-song="free" type="button"><span>✨</span> ${bi('自由弹奏', 'Free Play')}</button>
+          ${songs.map(s => `<button class="piano-song-btn ${!freePlay && activeSong.id === s.id ? 'active' : ''}" data-song="${s.id}" type="button"><span>🎵</span> ${bi(s.zh, s.en)}</button>`).join('')}
         </div>
+
+        ${!freePlay ? `
+          <div class="rhythm-highway">
+            <span style="font-size:0.78rem;font-weight:900;color:#fde047;flex-shrink:0;">🎶 乐谱轨道：</span>
+            ${seq.map((kIdx, i) => {
+              const k = keys[kIdx];
+              const cls = i < step ? 'done' : i === step ? 'current' : '';
+              return `<span class="note-gem ${cls}">${k.solfege} (${k.label})</span>`;
+            }).join('')}
+          </div>` : ''}
+
         <div class="piano-scroll-wrap">
           <div class="piano-keyboard">
             ${keys.map((k, idx) => `
               <button class="piano-key ${idx === targetKeyIdx ? 'target-glow' : ''}" data-kidx="${idx}" type="button">
+                <span class="key-hot">[${PIANO_HOTKEYS[idx]}]</span>
                 <span class="key-solfege">${k.solfege}</span>
                 <span class="key-note">${k.label}</span>
               </button>`).join('')}
           </div>
         </div>
-        <div style="margin-top:12px;font-size:0.86rem;color:#cbd5e1;text-align:center;">
-          📖 ${freePlay ? bi('「你们要向耶和华唱新歌！」——诗篇 96:1', '“Sing to the Lord a new song!” — Psalm 96:1') : `${bi(activeSong.ref, activeSong.refEn)}`}
+        <div style="margin-top:10px;font-size:0.84rem;color:#cbd5e1;text-align:center;">
+          📖 ${freePlay ? bi('「你们要向耶和华唱新歌！」——诗篇 96:1', '“Sing to the Lord a new song!” — Psalm 96:1') : bi(activeSong.ref, activeSong.refEn)}
         </div>`;
 
       mount.querySelectorAll('.piano-song-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const sid = btn.dataset.song;
-          step = 0;
-          if (sid === 'free') {
-            freePlay = true;
-          } else {
-            freePlay = false;
-            activeSong = songs.find(s => s.id === sid) || songs[0];
-          }
+          step = 0; combo = 0;
+          if (sid === 'free') freePlay = true;
+          else { freePlay = false; activeSong = songs.find(s => s.id === sid) || songs[0]; }
           if (window.JuniorAudio) window.JuniorAudio.sfx.click();
           draw();
         });
       });
 
       mount.querySelectorAll('.piano-key').forEach(btn => {
-        const hit = () => {
+        btn.addEventListener('pointerdown', () => {
           const kIdx = Number(btn.dataset.kidx);
           window.JuniorAudio.sfx.pianoKey(kIdx);
           btn.classList.add('pressed');
-          setTimeout(() => btn.classList.remove('pressed'), 160);
+
+          // Spawn floating golden musical note!
+          const fl = document.createElement('span');
+          fl.className = 'floating-note';
+          fl.textContent = ['♪', '♫', '♬', '✨'][kIdx % 4];
+          btn.appendChild(fl);
+          setTimeout(() => { btn.classList.remove('pressed'); fl.remove(); }, 750);
+
           if (!freePlay) {
             if (kIdx === seq[step]) {
-              step++;
+              step++; combo++;
               if (step >= seq.length) {
-                renderVictory(mount, 'g8', `精彩演奏 ${activeSong.zh}！`, `Played ${activeSong.en}!`,
-                  '美妙的敬拜旋律献给我们的救主耶稣！你可以切换难度或弹奏其他经典诗歌！',
-                  'What a joyful melody of worship! Try another hymn or higher difficulty!',
-                  diff === 'hard' ? 110 : 80);
+                setTimeout(() => {
+                  renderVictory(mount, 'g8', `完美演奏 ${activeSong.zh}！`, `Mastered ${activeSong.en}!`,
+                    `最高连击 ×${combo}！用琴声赞美为我们降生又复活的主耶稣！`,
+                    `Max Combo ×${combo}! What a joyful hymn of praise to Jesus!`,
+                    diff === 'hard' ? 115 : 85);
+                }, 320);
               } else {
-                draw();
+                setTimeout(draw, 110);
               }
+            } else {
+              combo = 0;
             }
+          } else {
+            combo++;
           }
-        };
-        btn.addEventListener('pointerdown', hit);
+        });
       });
     }
     draw();
@@ -2094,7 +2388,6 @@
       });
     });
 
-    // Language toggle
     document.querySelectorAll('.seg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         if (window.JuniorAudio) window.JuniorAudio.sfx.click();
@@ -2102,18 +2395,15 @@
       });
     });
 
-    // Speed toggle
     const speeds = [0.85, 1.0, 1.15];
     $('btnSpeedToggle').addEventListener('click', () => {
       const next = speeds[(speeds.indexOf(state.speed) + 1) % speeds.length];
-      state.speed = next;
-      saveState();
+      state.speed = next; saveState();
       $('hudSpeedLabel').textContent = `${next.toFixed(next === 1 ? 1 : 2)}×`;
       VoicePlayer.applySpeed(next);
       if (window.JuniorAudio) window.JuniorAudio.sfx.click();
     });
 
-    // BGM & SFX
     $('btnBgmToggle').addEventListener('click', () => {
       const on = window.JuniorAudio.setBgm(!window.JuniorAudio.getBgm());
       $('btnBgmToggle').classList.toggle('active', on);
@@ -2125,7 +2415,6 @@
       $('hudSfxIcon').textContent = on ? '🔊' : '🔈';
     });
 
-    // Team PK Drawer
     $('btnTogglePk').addEventListener('click', () => {
       const drawer = $('teamPkDrawer');
       const hidden = drawer.classList.toggle('hidden');
@@ -2140,12 +2429,10 @@
     $('btnPkCount4').addEventListener('click', () => { state.pkTeamCount = 4; saveState(); renderTeamPk(); });
     $('btnPkReset').addEventListener('click', () => {
       state.teams.forEach(t => { t.score = 0; });
-      saveState();
-      renderTeamPk();
+      saveState(); renderTeamPk();
       showToast('小组积分已清零！', 'Team scores reset!');
     });
 
-    // Story Narration & Navigation
     VoicePlayer.setListener((speaking) => {
       const btn = $('btnSceneVoice');
       const ico = $('sceneVoiceIcon');
@@ -2172,7 +2459,6 @@
       else { switchView('games'); }
     });
 
-    // Games Difficulty & Stage controls
     document.querySelectorAll('.diff-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.difficulty = btn.dataset.diff;
@@ -2188,7 +2474,6 @@
       if (meta) VoicePlayer.play(meta.introClip);
     });
 
-    // Badge Modal & Certificate
     $('btnOpenBadges').addEventListener('click', openBadgeModal);
     $('btnCloseBadgeModal').addEventListener('click', () => $('badgeModal').classList.add('hidden'));
     $('badgeModal').addEventListener('click', (e) => { if (e.target.id === 'badgeModal') $('badgeModal').classList.add('hidden'); });
@@ -2197,15 +2482,10 @@
     $('btnResetProgress').addEventListener('click', () => {
       if (!confirm('确定要清除你的个人勋章与经验值进度吗？/ Reset your personal badges and XP?')) return;
       state.xp = 0; state.completedScenes = []; state.clearedGames = []; state.badges = []; state.faithResponse = '';
-      saveState();
-      updateHudProgress();
-      renderGamesHub();
-      openBadgeModal();
+      saveState(); updateHudProgress(); renderGamesHub(); openBadgeModal();
       showToast('进度已重置！', 'Progress reset!');
     });
 
-    // Physical keyboard support for Game 8 Worship Piano (A S D F G H J K L ; ')
-    const PIANO_HOTKEYS = ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', ';', '\'', 'q', 'w', 'e', 'r'];
     window.addEventListener('keydown', (e) => {
       if (activeGameId !== 'g8' || e.repeat) return;
       const tag = (e.target && e.target.tagName) || '';
