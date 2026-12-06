@@ -531,16 +531,38 @@ body.lang-both .scene-heading .t-en {
   aspect-ratio: 16 / 9;
   background: #0a142d;
 }
+.scene-visual-frame.quake {
+  animation: tombQuake 0.55s ease;
+}
+@keyframes tombQuake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-5px, 3px); }
+  40% { transform: translate(5px, -3px); }
+  60% { transform: translate(-4px, -2px); }
+  80% { transform: translate(4px, 2px); }
+}
 .scene-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transform: scale(1.04); /* hides any subtle paper border edge */
-  transition: transform 0.5s ease;
+  transition: transform 0.65s ease, filter 0.65s ease;
+}
+.scene-fx-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+.scene-fx-overlay [data-fx-click] {
+  pointer-events: auto;
+  cursor: pointer;
 }
 .scene-img-vignette {
   position: absolute;
   inset: 0;
+  z-index: 2;
   background: linear-gradient(180deg, rgba(6, 12, 28, 0.18) 0%, rgba(6, 12, 28, 0) 55%, rgba(6, 12, 28, 0.68) 100%);
   pointer-events: none;
 }
@@ -548,6 +570,7 @@ body.lang-both .scene-heading .t-en {
   position: absolute;
   bottom: 12px;
   left: 12px;
+  z-index: 6;
   padding: 5px 12px;
   border-radius: 999px;
   background: rgba(8, 16, 36, 0.88);
@@ -560,12 +583,251 @@ body.lang-both .scene-heading .t-en {
   position: absolute;
   top: 12px;
   right: 12px;
+  z-index: 6;
   padding: 5px 12px;
   border-radius: 999px;
   background: rgba(16, 185, 129, 0.94);
   color: #052e16;
   font-size: 0.78rem;
   font-weight: 900;
+}
+
+/* ==================== IN-IMAGE LAYERED VISUAL FX ==================== */
+.fx-god-rays {
+  position: absolute;
+  inset: -20%;
+  background: conic-gradient(from 195deg at 62% 8%, rgba(254, 240, 138, 0) 0deg, rgba(254, 240, 138, 0.44) 16deg, rgba(245, 184, 65, 0.08) 30deg, rgba(254, 240, 138, 0.36) 44deg, rgba(254, 240, 138, 0) 64deg);
+  mix-blend-mode: screen;
+  transition: opacity 0.6s ease;
+  animation: rayBreathe 4s ease-in-out infinite alternate;
+}
+@keyframes rayBreathe {
+  from { transform: scale(1) rotate(-1.5deg); }
+  to { transform: scale(1.05) rotate(1.5deg); }
+}
+
+.fx-dark-seal {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(30, 18, 56, 0.92), rgba(9, 13, 28, 0.96));
+  border: 1.5px solid rgba(168, 85, 247, 0.65);
+  color: #e9d5ff;
+  font-weight: 800;
+  font-size: 0.78rem;
+  box-shadow: 0 0 28px 16px rgba(15, 10, 34, 0.82);
+  transition: transform 0.55s ease, opacity 0.55s ease, filter 0.55s ease;
+  white-space: nowrap;
+}
+.fx-dark-seal:hover { transform: translate(-50%, -50%) scale(1.08); border-color: var(--gold); }
+.fx-dark-seal.cleared {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.65);
+  filter: blur(8px);
+  pointer-events: none !important;
+}
+
+.fx-sky-crest {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.9), rgba(180, 83, 9, 0.88));
+  border: 1.5px solid #fde047;
+  color: #fef9c3;
+  font-weight: 900;
+  font-size: 0.82rem;
+  box-shadow: 0 0 24px rgba(251, 191, 36, 0.75);
+  white-space: nowrap;
+  animation: fadePopIn 0.45s cubic-bezier(0.22, 1.3, 0.36, 1);
+}
+@keyframes fadePopIn {
+  from { opacity: 0; transform: translateX(-50%) scale(0.72); }
+  to { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
+.fx-medallion {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(15, 29, 60, 0.9), rgba(120, 53, 15, 0.9));
+  border: 1.5px solid #fde047;
+  color: #fef08a;
+  font-weight: 800;
+  font-size: 0.76rem;
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.65);
+  white-space: nowrap;
+  animation: medallionAppear 0.4s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+@keyframes medallionAppear {
+  from { opacity: 0; transform: translate(-50%, -30%) scale(0.6); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.fx-scroll-inscription {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: radial-gradient(circle, rgba(254, 243, 199, 0.95), rgba(245, 222, 163, 0.88));
+  border: 1.5px solid #b45309;
+  color: #7c2d12;
+  font-weight: 900;
+  font-size: 0.84rem;
+  text-align: center;
+  box-shadow: 0 0 24px rgba(251, 191, 36, 0.85);
+  animation: medallionAppear 0.4s ease;
+}
+
+.fx-star-burst {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(253,224,71,0.72) 28%, rgba(245,158,11,0) 70%);
+  mix-blend-mode: screen;
+  animation: pulseStar 1.6s ease-in-out infinite alternate;
+}
+@keyframes pulseStar {
+  from { transform: translate(-50%, -50%) scale(0.88); opacity: 0.82; }
+  to { transform: translate(-50%, -50%) scale(1.22); opacity: 1; }
+}
+
+/* Radar Reticle (D1-3) */
+.fx-radar-hud {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(8, 20, 44, 0.84);
+  border: 1px solid rgba(250, 204, 21, 0.6);
+  color: #fde047;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.fx-radar-target {
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid #fde047;
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.65), inset 0 0 14px rgba(250, 204, 21, 0.35);
+  transition: left 0.5s cubic-bezier(0.22, 1, 0.36, 1), top 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s;
+}
+.fx-radar-target::before, .fx-radar-target::after {
+  content: '';
+  position: absolute;
+  background: rgba(253, 224, 71, 0.75);
+}
+.fx-radar-target::before { left: 50%; top: -8px; bottom: -8px; width: 1.5px; transform: translateX(-50%); }
+.fx-radar-target::after { top: 50%; left: -8px; right: -8px; height: 1.5px; transform: translateY(-50%); }
+.fx-radar-target.wrong-lock {
+  border-color: #ef4444;
+  box-shadow: 0 0 24px rgba(239, 68, 68, 0.85);
+}
+.fx-radar-target.true-lock {
+  border-color: #34d399;
+  box-shadow: 0 0 30px rgba(52, 211, 153, 0.95), 0 0 0 12px rgba(250, 204, 21, 0.22);
+}
+.fx-radar-label {
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(6, 16, 36, 0.92);
+  border: 1px solid #fde047;
+  color: #fef08a;
+  font-size: 0.73rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Wax / Royal Stamp Overlay on Image (D2-1, D3-2) */
+.fx-image-stamp {
+  position: absolute;
+  right: 6%;
+  bottom: 14%;
+  padding: 8px 18px;
+  border: 3.5px solid #fef08a;
+  outline: 3px solid #b91c1c;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(185, 28, 28, 0.92), rgba(127, 29, 29, 0.92));
+  color: #fef08a;
+  font-weight: 900;
+  font-size: clamp(0.85rem, 1.8vw, 1.12rem);
+  letter-spacing: 0.08em;
+  transform: rotate(-7deg);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 26px rgba(251, 191, 36, 0.65);
+  animation: stampPop 0.38s cubic-bezier(0.22, 1.45, 0.36, 1);
+}
+
+/* Full-Frame Temple Veil Overlay on Image (D3-2) */
+.fx-full-veil-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(245, 184, 65, 0.18), transparent 65%),
+    repeating-linear-gradient(90deg, rgba(76, 29, 149, 0.86) 0px, rgba(59, 7, 100, 0.9) 18px, rgba(88, 28, 135, 0.86) 36px);
+  border-bottom: 4px solid var(--gold);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+}
+.fx-full-veil-left { left: 0; border-right: 2px dashed rgba(253, 224, 71, 0.7); }
+.fx-full-veil-right { right: 0; border-left: 2px dashed rgba(253, 224, 71, 0.7); }
+.fx-veil-torn .fx-full-veil-left { transform: translateX(-92%) skewY(-4deg); opacity: 0.55; }
+.fx-veil-torn .fx-full-veil-right { transform: translateX(92%) skewY(4deg); opacity: 0.55; }
+
+/* Full-Frame Rolling Tomb Boulder on Image (D3-3) */
+.fx-tomb-boulder {
+  position: absolute;
+  left: 44%;
+  top: 52%;
+  width: clamp(86px, 19%, 135px);
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #d6d3d1 0%, #78716c 55%, #292524 100%);
+  border: 3px solid #e7e5e4;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fef3c7;
+  font-weight: 900;
+  font-size: 0.76rem;
+  text-align: center;
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+}
+.fx-tomb-boulder.rolled {
+  transform: translate(145%, -42%) rotate(260deg);
+}
+
+/* Floating Golden Motes */
+.fx-mote {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fef08a;
+  box-shadow: 0 0 10px #fbbf24;
+  animation: floatUpMote 2.8s ease-in-out infinite;
+}
+@keyframes floatUpMote {
+  0% { transform: translateY(10px) scale(0.7); opacity: 0; }
+  40% { opacity: 0.95; }
+  100% { transform: translateY(-38px) scale(1.15); opacity: 0; }
 }
 
 /* Antique Parchment Interactive Mission Box */

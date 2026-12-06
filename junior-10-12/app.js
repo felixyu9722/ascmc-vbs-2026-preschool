@@ -727,177 +727,362 @@
     renderSceneInteraction(sc);
   }
 
-  /* Unique Interactive Mini-Experiment for Each of the 12 Scenes */
+  /* Unique Interactive Mini-Experiment + Layered In-Image Visual FX for All 12 Scenes */
+  function spawnMotesHtml(count = 8) {
+    return Array.from({ length: count }, (_, i) => {
+      const left = 14 + ((i * 73) % 74);
+      const top = 28 + ((i * 41) % 56);
+      const delay = ((i * 0.33) % 2.2).toFixed(2);
+      return `<span class="fx-mote" style="left:${left}%;top:${top}%;animation-delay:${delay}s"></span>`;
+    }).join('');
+  }
+
   function renderSceneInteraction(sc) {
     const zone = $('sceneInteractiveZone');
+    const fx = $('sceneFxOverlay');
+    const img = $('sceneImg');
+    const frame = $('sceneVisualFrame');
     zone.innerHTML = '';
+    if (fx) { fx.innerHTML = ''; fx.className = 'scene-fx-overlay'; }
+    if (img) img.style.filter = '';
+    if (frame) frame.classList.remove('quake');
 
     if (sc.id === 'd1_1') {
       const seals = [
-        { zh: '🌑 封印一：罪带来的隔绝', en: '🌑 Seal 1: Brokenness' },
-        { zh: '🌑 封印二：黑暗的权势', en: '🌑 Seal 2: Darkness' },
-        { zh: '🌑 封印三：绝望的咒诅', en: '🌑 Seal 3: Hopelessness' }
+        { zh: '🌑 封印一：罪带来的隔绝', en: '🌑 Seal 1: Brokenness', x: 24, y: 58 },
+        { zh: '🌑 封印二：黑暗的权势', en: '🌑 Seal 2: Darkness', x: 52, y: 36 },
+        { zh: '🌑 封印三：绝望的咒诅', en: '🌑 Seal 3: Hopelessness', x: 76, y: 54 }
       ];
       let opened = new Set();
-      zone.innerHTML = `<div class="ix-btn-row">${seals.map((s, i) => `<button class="ix-chip-btn" data-i="${i}" type="button">${bi(s.zh, s.en)}</button>`).join('')}</div><div id="ixOut"></div>`;
-      zone.querySelectorAll('.ix-chip-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const i = btn.dataset.i;
-          if (opened.has(i)) return;
-          opened.add(i);
-          btn.classList.add('unlocked');
-          btn.innerHTML = `✨ ${bi('曙光已照亮！', 'Light Shines!')}`;
-          if (window.JuniorAudio) window.JuniorAudio.sfx.scrollUnfurl();
-          if (opened.size === 3) {
-            $('ixOut').innerHTML = `<div class="ix-result-banner">🌅 ${bi('创世记 3:15 曙光显现：女人的后裔必胜过黑暗，救赎计划正式启动！', 'Genesis 3:15 Revealed: The Promised Offspring will defeat darkness!')}</div>`;
-            markSceneDone(sc.id);
-          }
+
+      function syncD11() {
+        const n = opened.size;
+        const bright = (0.48 + n * 0.21).toFixed(2);
+        const sat = (0.72 + n * 0.14).toFixed(2);
+        img.style.filter = `brightness(${bright}) saturate(${sat})`;
+
+        fx.innerHTML = `
+          <div class="fx-god-rays" style="opacity:${(n / 3).toFixed(2)}"></div>
+          ${n > 0 ? spawnMotesHtml(n * 4) : ''}
+          ${seals.map((s, i) => `<button class="fx-dark-seal ${opened.has(i) ? 'cleared' : ''}" style="left:${s.x}%;top:${s.y}%" data-fx-click="${i}" type="button">${bi(s.zh, s.en)}</button>`).join('')}
+          ${n === 3 ? `<div class="fx-sky-crest">🌅 ${bi('创世记 3:15 · 女人的后裔要伤蛇的头！', 'Genesis 3:15 · First Light of Redemption!')}</div>` : ''}
+        `;
+        fx.querySelectorAll('[data-fx-click]').forEach(el => {
+          el.addEventListener('click', () => triggerSeal(Number(el.dataset.fxClick)));
         });
-      });
+
+        zone.innerHTML = `
+          <div class="ix-btn-row">
+            ${seals.map((s, i) => `<button class="ix-chip-btn ${opened.has(i) ? 'unlocked' : ''}" data-i="${i}" type="button">${opened.has(i) ? `✨ ${bi('曙光已照亮！', 'Light Shines!')}` : bi(s.zh, s.en)}</button>`).join('')}
+          </div>
+          <div id="ixOut">${n === 3 ? `<div class="ix-result-banner">🌅 ${bi('创世记 3:15 曙光显现：女人的后裔必胜过黑暗，救赎计划正式启动！', 'Genesis 3:15 Revealed: The Promised Offspring will defeat darkness!')}</div>` : ''}</div>`;
+        zone.querySelectorAll('.ix-chip-btn').forEach(btn => {
+          btn.addEventListener('click', () => triggerSeal(Number(btn.dataset.i)));
+        });
+      }
+
+      function triggerSeal(i) {
+        if (opened.has(i)) return;
+        opened.add(i);
+        if (window.JuniorAudio) window.JuniorAudio.sfx.scrollUnfurl();
+        syncD11();
+        if (opened.size === 3) markSceneDone(sc.id);
+      }
+      syncD11();
+
     } else if (sc.id === 'd1_2') {
       const titles = [
-        { zh: '奇妙策士', en: 'Wonderful Counselor' },
-        { zh: '全能的神', en: 'Mighty God' },
-        { zh: '永在的父', en: 'Everlasting Father' },
-        { zh: '和平的君', en: 'Prince of Peace' },
-        { zh: '以马内利（神与我们同在）', en: 'Immanuel (God With Us)' }
+        { zh: '奇妙策士', en: 'Wonderful Counselor', x: 25, y: 20 },
+        { zh: '全能的神', en: 'Mighty God', x: 75, y: 20 },
+        { zh: '永在的父', en: 'Everlasting Father', x: 25, y: 38 },
+        { zh: '和平的君', en: 'Prince of Peace', x: 75, y: 38 },
+        { zh: '以马内利（神与我们同在）', en: 'Immanuel (God With Us)', isScroll: true }
       ];
       let unlocked = new Set();
-      zone.innerHTML = `<div class="ix-btn-row">${titles.map((t, i) => `<button class="ix-chip-btn" data-i="${i}" type="button">🔒 ${bi(`尊称 ${i + 1}`, `Title ${i + 1}`)}</button>`).join('')}</div><div id="ixOut"></div>`;
-      zone.querySelectorAll('.ix-chip-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const i = Number(btn.dataset.i);
-          if (unlocked.has(i)) return;
-          unlocked.add(i);
-          btn.classList.add('unlocked');
-          btn.innerHTML = `👑 ${bi(titles[i].zh, titles[i].en)}`;
-          if (window.JuniorAudio) window.JuniorAudio.sfx.correct(unlocked.size);
-          if (unlocked.size === titles.length) {
-            $('ixOut').innerHTML = `<div class="ix-result-banner">📜 ${bi('以赛亚书全部尊称已解锁！耶稣既是完全的人，也是全能真神！', 'All Isaiah titles unlocked! Jesus is both fully human and Mighty God!')}</div>`;
-            markSceneDone(sc.id);
-          }
+
+      function syncD12() {
+        img.style.filter = `brightness(${(0.92 + unlocked.size * 0.04).toFixed(2)}) contrast(1.04)`;
+        fx.innerHTML = `
+          ${unlocked.size > 0 ? spawnMotesHtml(unlocked.size * 3) : ''}
+          ${unlocked.has(4) ? `<div class="fx-star-burst" style="left:50%;top:26%"></div>` : ''}
+          ${titles.map((t, i) => {
+            if (!unlocked.has(i)) return '';
+            if (t.isScroll) {
+              return `<div class="fx-scroll-inscription" style="left:49%;top:74%">✨ ${bi('以马内利 · 神与我们同在', 'IMMANUEL · God With Us')}</div>`;
+            }
+            return `<div class="fx-medallion" style="left:${t.x}%;top:${t.y}%">👑 ${bi(t.zh, t.en)}</div>`;
+          }).join('')}
+        `;
+
+        zone.innerHTML = `
+          <div class="ix-btn-row">
+            ${titles.map((t, i) => `<button class="ix-chip-btn ${unlocked.has(i) ? 'unlocked' : ''}" data-i="${i}" type="button">${unlocked.has(i) ? `👑 ${bi(t.zh, t.en)}` : `🔒 ${bi(`尊称 ${i + 1}`, `Title ${i + 1}`)}`}</button>`).join('')}
+          </div>
+          <div id="ixOut">${unlocked.size === titles.length ? `<div class="ix-result-banner">📜 ${bi('以赛亚古卷已全部铭刻点亮！耶稣既是完全的人，也是全能真神！', 'Isaiah’s scroll is illuminated! Jesus is both fully human and Mighty God!')}</div>` : ''}</div>`;
+
+        zone.querySelectorAll('.ix-chip-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const i = Number(btn.dataset.i);
+            if (unlocked.has(i)) return;
+            unlocked.add(i);
+            if (window.JuniorAudio) window.JuniorAudio.sfx.correct(unlocked.size);
+            syncD12();
+            if (unlocked.size === titles.length) markSceneDone(sc.id);
+          });
         });
-      });
+      }
+      syncD12();
+
     } else if (sc.id === 'd1_3') {
       const cities = [
-        { id: 'jer', zh: '🏛️ 耶路撒冷（首都王宫）', en: '🏛️ Jerusalem (Royal Capital)', ok: false, tipZh: '不是这里！虽然是大卫的首都，但弥迦书预言的是更小的地方。', tipEn: 'Not here! Jerusalem was the capital, but Micah named a smaller town.' },
-        { id: 'bab', zh: '🏯 巴比伦（东方帝国）', en: '🏯 Babylon (Eastern Empire)', ok: false, tipZh: '太远了！预言明确指出是在犹大地区。', tipEn: 'Too far! The prophecy points to the land of Judah.' },
-        { id: 'bet', zh: '⭐ 伯利恒（犹大小城）', en: '⭐ Bethlehem (Small Judean Town)', ok: true, tipZh: '🎯 精准锁定！弥迦书 5:2 提前 700 年精准指向伯利恒！', tipEn: '🎯 Target Locked! Micah 5:2 pinpointed Bethlehem 700 years early!' },
-        { id: 'naz', zh: '🏘️ 拿撒勒（北方村庄）', en: '🏘️ Nazareth (Northern Village)', ok: false, tipZh: '那是耶稣长大的地方，但祂出生的预言地点在南方犹大！', tipEn: 'Jesus grew up in Nazareth, but Micah named His southern birthplace!' }
+        { id: 'jer', x: 26, y: 34, zh: '🏛️ 耶路撒冷（首都王宫）', en: '🏛️ Jerusalem (Royal Capital)', ok: false, tipZh: '不是这里！虽然是大卫的首都，但弥迦书预言的是更小的地方。', tipEn: 'Not here! Jerusalem was the capital, but Micah named a smaller town.' },
+        { id: 'bab', x: 84, y: 24, zh: '🏯 巴比伦（东方帝国）', en: '🏯 Babylon (Eastern Empire)', ok: false, tipZh: '太远了！预言明确指出是在犹大地区。', tipEn: 'Too far! The prophecy points to the land of Judah.' },
+        { id: 'bet', x: 62, y: 39, zh: '⭐ 伯利恒（犹大小城）', en: '⭐ Bethlehem (Small Judean Town)', ok: true, tipZh: '🎯 精准锁定！弥迦书 5:2 提前 700 年精准指向伯利恒！', tipEn: '🎯 Target Locked! Micah 5:2 pinpointed Bethlehem 700 years early!' },
+        { id: 'naz', x: 34, y: 22, zh: '🏘️ 拿撒勒（北方村庄）', en: '🏘️ Nazareth (Northern Village)', ok: false, tipZh: '那是耶稣长大的地方，但祂出生的预言地点在南方犹大！', tipEn: 'Jesus grew up in Nazareth, but Micah named His southern birthplace!' }
       ];
+      let curTarget = { x: 48, y: 46, state: 'idle', labelZh: '雷达待命扫描中…', labelEn: 'Radar Ready...' };
+
+      function drawRadar() {
+        const cls = curTarget.state === 'ok' ? 'true-lock' : curTarget.state === 'wrong' ? 'wrong-lock' : '';
+        fx.innerHTML = `
+          <div class="fx-radar-hud">📡 ${bi('先知弥迦坐标雷达 · BC 700', 'MICAH 5:2 PROPHECY RADAR')}</div>
+          ${curTarget.state === 'ok' ? `<div class="fx-star-burst" style="left:60%;top:17%"></div>${spawnMotesHtml(8)}` : ''}
+          <div class="fx-radar-target ${cls}" style="left:${curTarget.x}%;top:${curTarget.y}%">
+            <div class="fx-radar-label">${bi(curTarget.labelZh, curTarget.labelEn)}</div>
+          </div>
+        `;
+      }
+      drawRadar();
+
       zone.innerHTML = `<div class="ix-btn-row">${cities.map(c => `<button class="ix-chip-btn" data-cid="${c.id}" type="button">${bi(c.zh, c.en)}</button>`).join('')}</div><div id="ixOut"></div>`;
       zone.querySelectorAll('.ix-chip-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const c = cities.find(x => x.id === btn.dataset.cid);
           if (c.ok) {
             btn.classList.add('unlocked');
+            curTarget = { x: c.x, y: c.y, state: 'ok', labelZh: '🎯 已锁定：伯利恒 (31.7°N)', labelEn: '🎯 LOCKED: Bethlehem' };
+            img.style.filter = 'brightness(1.1) saturate(1.14)';
+            drawRadar();
             if (window.JuniorAudio) window.JuniorAudio.sfx.stampVerified();
             $('ixOut').innerHTML = `<div class="ix-result-banner">${bi(c.tipZh, c.tipEn)}</div>`;
             markSceneDone(sc.id);
           } else {
             btn.classList.add('wrong');
+            curTarget = { x: c.x, y: c.y, state: 'wrong', labelZh: '❌ 坐标不符', labelEn: '❌ Mismatch' };
+            drawRadar();
             if (window.JuniorAudio) window.JuniorAudio.sfx.wrong();
             $('ixOut').innerHTML = `<div style="color:#991b1b;font-weight:700;font-size:0.88rem;">📡 ${bi(c.tipZh, c.tipEn)}</div>`;
           }
         });
       });
+
     } else if (sc.id === 'd1_4') {
-      const levels = [
-        { n: 1, odds: '1 / 1,000', zh: '应验 1 个预言：像从全校 1,000 人中盲抽 1 人。', en: '1 Prophecy: Like picking 1 person out of 1,000 students.' },
-        { n: 2, odds: '1 / 1,000,000', zh: '应验 2 个预言：一百万分之一，像整个吉打州里盲找 1 人！', en: '2 Prophecies: 1 in a million—like finding 1 person in an entire state!' },
-        { n: 4, odds: '1 / 10¹⁰', zh: '应验 4 个预言：一百亿分之一，比全地球总人口还要多！', en: '4 Prophecies: 1 in 10 billion—more than everyone on Earth!' },
-        { n: 8, odds: '1 / 10¹⁷ (一千万亿亿分之一)', zh: '应验 8 个预言：像把整个马来西亚铺满 60 厘米深的硬币，蒙眼一次就摸到唯一做了记号的那一枚！而耶稣应验了超过 300 个！', en: '8 Prophecies: Like covering an entire country knee-deep in coins and picking the 1 marked coin blindfolded on your first try! Jesus fulfilled 300+!' }
+      const starPts = [
+        [18, 22], [27, 14], [38, 20], [49, 12],
+        [60, 19], [70, 13], [80, 22], [88, 15]
       ];
+      const levels = [
+        { n: 1, rot: 45, odds: '1 / 1,000', scrollZh: '应验1处：1 / 1,000', scrollEn: '1 Prophecy: 1 / 1,000', zh: '应验 1 个预言：像从全校 1,000 人中盲抽 1 人。', en: '1 Prophecy: Like picking 1 person out of 1,000 students.' },
+        { n: 2, rot: 125, odds: '1 / 1,000,000', scrollZh: '应验2处：1 / 100万', scrollEn: '2 Prophecies: 1 in 1M', zh: '应验 2 个预言：一百万分之一，像整个吉打州里盲找 1 人！', en: '2 Prophecies: 1 in a million—like finding 1 person in an entire state!' },
+        { n: 4, rot: 235, odds: '1 / 10¹⁰', scrollZh: '应验4处：1 / 100亿', scrollEn: '4 Prophecies: 1 / 10¹⁰', zh: '应验 4 个预言：一百亿分之一，比全地球总人口还要多！', en: '4 Prophecies: 1 in 10 billion—more than everyone on Earth!' },
+        { n: 8, rot: 360, odds: '1 / 10¹⁷ (一千万亿亿分之一)', scrollZh: '👑 8处：1 / 10¹⁷（耶稣应验300+处！）', scrollEn: '👑 8+: 1 / 10¹⁷ (300+ Fulfilled!)', zh: '应验 8 个预言：像把整个马来西亚铺满 60 厘米深的硬币，蒙眼一次就摸到唯一做了记号的那一枚！而耶稣应验了超过 300 个！', en: '8 Prophecies: Like covering an entire country knee-deep in coins and picking the 1 marked coin blindfolded on your first try! Jesus fulfilled 300+!' }
+      ];
+
+      function drawProbFx(lv) {
+        const pts = starPts.slice(0, lv.n);
+        const poly = pts.map(p => `${p[0] * 9.6},${p[1] * 5.4}`).join(' ');
+        fx.innerHTML = `
+          <svg viewBox="0 0 960 540" style="width:100%;height:100%;position:absolute;inset:0;">
+            ${pts.length > 1 ? `<polyline points="${poly}" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="6 4"/>` : ''}
+            ${pts.map(([x, y], idx) => `
+              <g transform="translate(${x * 9.6},${y * 5.4})">
+                <circle r="11" fill="rgba(253,224,71,0.28)"/>
+                <circle r="5" fill="#fef08a" stroke="#f59e0b" stroke-width="1.5"/>
+                <text y="-14" text-anchor="middle" fill="#fef9c3" font-size="13" font-weight="800">#${idx + 1}</text>
+              </g>`).join('')}
+            <!-- Animated Compass Needle Overlay on the Golden Compass -->
+            <g transform="translate(254,328) rotate(${lv.rot})">
+              <polygon points="0,-28 5,0 0,8 -5,0" fill="#ef4444"/>
+              <polygon points="0,28 5,0 0,-8 -5,0" fill="#fef08a"/>
+              <circle r="4" fill="#78350f"/>
+            </g>
+          </svg>
+          ${lv.n === 8 ? spawnMotesHtml(10) : ''}
+          <div class="fx-scroll-inscription" style="left:53%;top:66%">${bi(lv.scrollZh, lv.scrollEn)}</div>
+        `;
+      }
+
       zone.innerHTML = `<div class="ix-btn-row">${levels.map((lv, i) => `<button class="ix-chip-btn" data-i="${i}" type="button">📊 ${bi(`模拟 ${lv.n} 个预言`, `Test ${lv.n} Prophecies`)}</button>`).join('')}</div><div id="ixOut"></div>`;
       zone.querySelectorAll('.ix-chip-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const lv = levels[Number(btn.dataset.i)];
           zone.querySelectorAll('.ix-chip-btn').forEach(b => b.classList.remove('unlocked'));
           btn.classList.add('unlocked');
+          img.style.filter = lv.n === 8 ? 'brightness(1.12) saturate(1.15)' : 'brightness(1.04)';
+          drawProbFx(lv);
           if (window.JuniorAudio) window.JuniorAudio.sfx.scrollUnfurl();
           $('ixOut').innerHTML = `<div class="ix-result-banner"><strong>${lv.odds}</strong><br>${bi(lv.zh, lv.en)}</div>`;
           if (lv.n === 8) markSceneDone(sc.id);
         });
       });
+
     } else if (sc.id === 'd2_1') {
+      fx.innerHTML = spawnMotesHtml(5);
       zone.innerHTML = `
         <div style="font-size:0.9rem;font-weight:700;">📜 ${bi('旧约以赛亚书 7:14（主前700年） ➔ 新约马太福音 1:21–23（童女马利亚生耶稣）', 'Isaiah 7:14 (700 BC) ➔ Matthew 1:21–23 (Mary gives birth to Jesus)')}</div>
         <div><button class="btn-gold-primary" id="btnStampFulfilled" type="button">🖋️ ${bi('核对无误！盖下「精准应验」印章', 'Verified! Stamp FULFILLED')}</button></div>
         <div id="ixOut"></div>`;
       $('btnStampFulfilled').addEventListener('click', () => {
         if (window.JuniorAudio) window.JuniorAudio.sfx.stampVerified();
-        $('ixOut').innerHTML = `<div class="ix-stamp">✅ 精准应验 · FULFILLED (700 YEARS LATER)</div>`;
+        img.style.filter = 'brightness(1.12) saturate(1.12)';
+        fx.innerHTML = `
+          <div class="fx-god-rays" style="opacity:0.85"></div>
+          ${spawnMotesHtml(12)}
+          <div class="fx-sky-crest">🕊️ ${bi('加百列报喜 · 耶稣＝耶和华拯救', 'Gabriel’s Annunciation · Jesus = The Lord Saves')}</div>
+          <div class="fx-image-stamp">✅ 精准应验 · ISAIAH 7:14 FULFILLED</div>
+        `;
+        $('ixOut').innerHTML = `<div class="ix-result-banner">✨ ${bi('跨越 700 年的童女怀孕预言，在拿撒勒精准应验在马利亚身上！', 'Spoken 700 years earlier, Isaiah 7:14 was fulfilled in Nazareth!')}</div>`;
         markSceneDone(sc.id);
       });
+
     } else if (sc.id === 'd2_2') {
       const stops = [
-        { km: '0 km', zh: '出发：拿撒勒', en: 'Start: Nazareth' },
-        { km: '60 km', zh: '途经：撒玛利亚山路', en: 'Via: Samaria Hills' },
-        { km: '130 km', zh: '经过：耶路撒冷城外', en: 'Pass: Jerusalem' },
-        { km: '140 km', zh: '抵达：伯利恒马槽！', en: 'Arrive: Bethlehem!' }
+        { km: '0 km', x: 18, y: 66, zh: '出发：拿撒勒', en: 'Start: Nazareth' },
+        { km: '60 km', x: 40, y: 54, zh: '途经：撒玛利亚山路', en: 'Via: Samaria Hills' },
+        { km: '130 km', x: 63, y: 45, zh: '经过：耶路撒冷城外', en: 'Pass: Jerusalem' },
+        { km: '140 km', x: 83, y: 34, zh: '抵达：伯利恒马槽！', en: 'Arrive: Bethlehem!' }
       ];
       let step = 0;
+
       function drawStops() {
+        const activePts = stops.slice(0, Math.max(1, step));
+        const poly = activePts.map(p => `${p.x * 9.6},${p.y * 5.4}`).join(' ');
+        fx.innerHTML = `
+          <svg viewBox="0 0 960 540" style="width:100%;height:100%;position:absolute;inset:0;">
+            <polyline points="${stops.map(p => `${p.x * 9.6},${p.y * 5.4}`).join(' ')}" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="3" stroke-dasharray="7 7"/>
+            ${step > 1 ? `<polyline points="${poly}" fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round"/>` : ''}
+          </svg>
+          ${step === 4 ? `<div class="fx-star-burst" style="left:83%;top:18%"></div>${spawnMotesHtml(8)}` : ''}
+          ${stops.map((s, i) => `
+            <button class="fx-medallion" data-fx-click="${i}" type="button"
+              style="left:${s.x}%;top:${s.y}%;opacity:${i <= step ? 1 : 0.55};border-color:${i < step ? '#34d399' : '#fde047'}">
+              ${i < step ? '✅' : '📍'} ${s.km}
+            </button>`).join('')}
+        `;
+        fx.querySelectorAll('[data-fx-click]').forEach(el => {
+          el.addEventListener('click', () => advanceStop(Number(el.dataset.fxClick)));
+        });
+
         zone.innerHTML = `
           <div class="ix-btn-row">${stops.map((s, i) => `<button class="ix-chip-btn ${i < step ? 'unlocked' : ''}" data-i="${i}" type="button">${i < step ? '✅' : '📍'} ${s.km} · ${bi(s.zh, s.en)}</button>`).join('')}</div>
           <div id="ixOut">${step === 4 ? `<div class="ix-result-banner">⭐ ${bi('140 公里翻山越岭抵达伯利恒！罗马帝国的人口普查完美应验了弥迦书 5:2！', '140 km complete! Caesar’s census brought them right to Bethlehem to fulfill Micah 5:2!')}</div>` : ''}</div>`;
         zone.querySelectorAll('.ix-chip-btn').forEach(b => {
-          b.addEventListener('click', () => {
-            const idx = Number(b.dataset.i);
-            if (idx === step) {
-              step++;
-              if (window.JuniorAudio) window.JuniorAudio.sfx.correct(step);
-              drawStops();
-              if (step === 4) markSceneDone(sc.id);
-            } else if (idx > step) {
-              if (window.JuniorAudio) window.JuniorAudio.sfx.click();
-              showToast('请按顺序依次点击下一个路标！', 'Tap the next waypoint in order!');
-            }
-          });
+          b.addEventListener('click', () => advanceStop(Number(b.dataset.i)));
         });
       }
+
+      function advanceStop(idx) {
+        if (idx === step) {
+          step++;
+          if (window.JuniorAudio) window.JuniorAudio.sfx.correct(step);
+          if (step === 4) {
+            img.style.filter = 'brightness(1.1) saturate(1.12)';
+            markSceneDone(sc.id);
+          }
+          drawStops();
+        } else if (idx > step) {
+          if (window.JuniorAudio) window.JuniorAudio.sfx.click();
+          showToast('请按顺序依次点击下一个路标！', 'Tap the next waypoint in order!');
+        }
+      }
       drawStops();
+
     } else if (sc.id === 'd2_3') {
       let lit = new Set();
       const zones = [
-        { zh: '🌌 北侧夜空', en: '🌌 Star Sector 1' },
-        { zh: '🌌 中央星海', en: '🌌 Star Sector 2' },
-        { zh: '🌌 伯利恒山谷', en: '🌌 Star Sector 3' }
+        { zh: '🌌 夜空星域一', en: '🌌 Sky Sector 1', x: 24, y: 24 },
+        { zh: '🌌 中央天军星海', en: '🌌 Sky Sector 2', x: 52, y: 18 },
+        { zh: '🌌 伯利恒山谷星域', en: '🌌 Sky Sector 3', x: 78, y: 26 }
       ];
-      zone.innerHTML = `<div class="ix-btn-row">${zones.map((z, i) => `<button class="ix-chip-btn" data-i="${i}" type="button">${bi(z.zh, z.en)}</button>`).join('')}</div><div id="ixOut"></div>`;
-      zone.querySelectorAll('.ix-chip-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const i = btn.dataset.i;
-          if (lit.has(i)) return;
-          lit.add(i);
-          btn.classList.add('unlocked');
-          btn.innerHTML = `✨ ${bi('天军荣光照耀！', 'Glory Shines!')}`;
-          if (window.JuniorAudio) window.JuniorAudio.sfx.correct(lit.size + 1);
-          if (lit.size === 3) {
-            $('ixOut').innerHTML = `<div class="ix-result-banner">🎺 ${bi('「在至高之处荣耀归与神！在地上平安归与祂所喜悦的人！」（路加福音 2:14）', '“Glory to God in the highest heaven, and on earth peace!” (Luke 2:14)')}</div>`;
-            markSceneDone(sc.id);
-          }
+
+      function syncD23() {
+        const n = lit.size;
+        img.style.filter = `brightness(${(0.55 + n * 0.2).toFixed(2)}) saturate(${(0.82 + n * 0.12).toFixed(2)})`;
+        fx.innerHTML = `
+          <div class="fx-god-rays" style="opacity:${(n / 3).toFixed(2)}"></div>
+          ${n > 0 ? spawnMotesHtml(n * 5) : ''}
+          ${zones.map((z, i) => lit.has(i)
+            ? `<div class="fx-medallion" style="left:${z.x}%;top:${z.y}%">🎺 ♪ ${bi('荣光赞美', 'Angelic Praise')} ♫</div>`
+            : `<button class="fx-dark-seal" style="left:${z.x}%;top:${z.y}%" data-fx-click="${i}" type="button">${bi(z.zh, z.en)}</button>`
+          ).join('')}
+          ${n === 3 ? `<div class="fx-sky-crest">🎺 ${bi('在至高之处荣耀归与神！（路加福音 2:14）', 'Glory to God in the Highest! (Luke 2:14)')}</div>` : ''}
+        `;
+        fx.querySelectorAll('[data-fx-click]').forEach(el => {
+          el.addEventListener('click', () => triggerStar(Number(el.dataset.fxClick)));
         });
-      });
+
+        zone.innerHTML = `
+          <div class="ix-btn-row">${zones.map((z, i) => `<button class="ix-chip-btn ${lit.has(i) ? 'unlocked' : ''}" data-i="${i}" type="button">${lit.has(i) ? `✨ ${bi('天军荣光照耀！', 'Glory Shines!')}` : bi(z.zh, z.en)}</button>`).join('')}</div>
+          <div id="ixOut">${n === 3 ? `<div class="ix-result-banner">🎺 ${bi('「在至高之处荣耀归与神！在地上平安归与祂所喜悦的人！」', '“Glory to God in the highest heaven, and on earth peace!”')}</div>` : ''}</div>`;
+        zone.querySelectorAll('.ix-chip-btn').forEach(btn => {
+          btn.addEventListener('click', () => triggerStar(Number(btn.dataset.i)));
+        });
+      }
+
+      function triggerStar(i) {
+        if (lit.has(i)) return;
+        lit.add(i);
+        if (window.JuniorAudio) window.JuniorAudio.sfx.correct(lit.size + 1);
+        syncD23();
+        if (lit.size === 3) markSceneDone(sc.id);
+      }
+      syncD23();
+
     } else if (sc.id === 'd2_4') {
       const chests = [
-        { zh: '👑 黄金宝匣', en: '👑 Gold Chest', meaningZh: '黄金＝尊贵君王（耶稣是万王之王）', meaningEn: 'Gold = Royal King (Jesus is King of Kings)' },
-        { zh: '🕊️ 乳香宝匣', en: '🕊️ Frankincense Chest', meaningZh: '乳香＝神圣大祭司（耶稣是神与人的中保）', meaningEn: 'Frankincense = Divine Priest (Mediator between God and us)' },
-        { zh: '🌿 没药宝匣', en: '🌿 Myrrh Chest', meaningZh: '没药＝安葬香料（伏笔预告第3天：耶稣将为世人受苦代赎！）', meaningEn: 'Myrrh = Burial Spice (Foreshadowing Day 3: Jesus’ sacrifice on the Cross!)' }
+        { x: 24, y: 28, badgeZh: '👑 黄金＝尊贵君王', badgeEn: '👑 Gold = Royal King', zh: '👑 黄金宝匣', en: '👑 Gold Chest', meaningZh: '黄金＝尊贵君王（耶稣是万王之王）', meaningEn: 'Gold = Royal King (Jesus is King of Kings)' },
+        { x: 52, y: 20, badgeZh: '🕊️ 乳香＝神圣祭司', badgeEn: '🕊️ Frankincense = Priest', zh: '🕊️ 乳香宝匣', en: '🕊️ Frankincense Chest', meaningZh: '乳香＝神圣大祭司（耶稣是神与人的中保）', meaningEn: 'Frankincense = Divine Priest (Mediator between God and us)' },
+        { x: 78, y: 28, badgeZh: '✝️ 没药＝代赎受苦伏笔', badgeEn: '✝️ Myrrh = Sacrifice', zh: '🌿 没药宝匣', en: '🌿 Myrrh Chest', meaningZh: '没药＝安葬香料（伏笔预告第3天：耶稣将为世人受苦代赎！）', meaningEn: 'Myrrh = Burial Spice (Foreshadowing Day 3: Jesus’ sacrifice on the Cross!)' }
       ];
       let opened = new Set();
-      zone.innerHTML = `<div class="ix-btn-row">${chests.map((c, i) => `<button class="ix-chip-btn" data-i="${i}" type="button">🎁 ${bi(c.zh, c.en)}</button>`).join('')}</div><div id="ixOut"></div>`;
-      zone.querySelectorAll('.ix-chip-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const i = Number(btn.dataset.i);
-          opened.add(i);
-          btn.classList.add('unlocked');
-          if (window.JuniorAudio) window.JuniorAudio.sfx.lockUnlock();
-          $('ixOut').innerHTML = `<div class="ix-result-banner">${Array.from(opened).sort().map(k => `• ${bi(chests[k].meaningZh, chests[k].meaningEn)}`).join('<br>')}</div>`;
-          if (opened.size === 3) markSceneDone(sc.id);
+
+      function syncD24() {
+        img.style.filter = `brightness(${(0.94 + opened.size * 0.06).toFixed(2)}) saturate(1.1)`;
+        fx.innerHTML = `
+          ${opened.size > 0 ? spawnMotesHtml(opened.size * 4) : ''}
+          ${opened.size === 3 ? `<div class="fx-star-burst" style="left:52%;top:18%"></div>` : ''}
+          ${chests.map((c, i) => opened.has(i) ? `<div class="fx-medallion" style="left:${c.x}%;top:${c.y}%">${bi(c.badgeZh, c.badgeEn)}</div>` : '').join('')}
+        `;
+        zone.innerHTML = `
+          <div class="ix-btn-row">${chests.map((c, i) => `<button class="ix-chip-btn ${opened.has(i) ? 'unlocked' : ''}" data-i="${i}" type="button">🎁 ${bi(c.zh, c.en)}</button>`).join('')}</div>
+          <div id="ixOut">${opened.size ? `<div class="ix-result-banner">${Array.from(opened).sort().map(k => `• ${bi(chests[k].meaningZh, chests[k].meaningEn)}`).join('<br>')}</div>` : ''}</div>`;
+        zone.querySelectorAll('.ix-chip-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            opened.add(Number(btn.dataset.i));
+            if (window.JuniorAudio) window.JuniorAudio.sfx.lockUnlock();
+            syncD24();
+            if (opened.size === 3) markSceneDone(sc.id);
+          });
         });
-      });
+      }
+      syncD24();
+
     } else if (sc.id === 'd3_1') {
+      let sawSilver = false;
+      let choseObey = false;
+
+      function syncD31() {
+        img.style.filter = choseObey ? 'brightness(1.14) contrast(1.06)' : sawSilver ? 'brightness(0.86) saturate(0.85)' : '';
+        fx.innerHTML = `
+          ${sawSilver ? `<div class="fx-medallion" style="left:24%;top:28%;border-color:#cbd5e1;color:#e2e8f0;">🪙 ×30 · ${bi('撒迦利亚书 11:12 应验', 'Zechariah 11:12 Fulfilled')}</div>` : ''}
+          ${choseObey ? `
+            <div class="fx-god-rays" style="opacity:0.9"></div>
+            ${spawnMotesHtml(10)}
+            <div class="fx-sky-crest">🙏 ${bi('「不要照我的意思，只要照你的意思！」', '“Not My will, but Yours be done!”')}</div>
+          ` : ''}
+        `;
+      }
+
       zone.innerHTML = `
         <div class="ix-btn-row">
           <button class="ix-chip-btn" id="btnSilver" type="button">🪙 ${bi('犹大的选择：30块银子', 'Judas: 30 Silver Coins')}</button>
@@ -905,60 +1090,117 @@
         </div>
         <div id="ixOut"></div>`;
       $('btnSilver').addEventListener('click', () => {
+        sawSilver = true;
+        syncD31();
         if (window.JuniorAudio) window.JuniorAudio.sfx.click();
         $('ixOut').innerHTML = `<div style="color:#92400e;font-weight:700;">🪙 ${bi('撒迦利亚书 11:12 早就预言了 30 块银子的背叛——人类的软弱无法阻挡神的救恩计划！请再点击耶稣的选择。', 'Zechariah 11:12 foretold the 30 pieces of silver—now tap Jesus’ choice!')}</div>`;
       });
       $('btnObey').addEventListener('click', () => {
+        choseObey = true;
         $('btnObey').classList.add('unlocked');
+        syncD31();
         if (window.JuniorAudio) window.JuniorAudio.sfx.stampVerified();
         $('ixOut').innerHTML = `<div class="ix-result-banner">❤️ ${bi('「不要照我的意思，只要照你的意思！」因着耶稣在客西马尼园的顺服，我们才有救恩！', '“Not My will, but Yours be done!” Because Jesus obeyed in love, we have salvation!')}</div>`;
         markSceneDone(sc.id);
       });
+
     } else if (sc.id === 'd3_2') {
       let paid = false;
+      let torn = false;
+
+      function syncD32() {
+        img.style.filter = torn ? 'brightness(1.16) saturate(1.15)' : paid ? 'brightness(1.02)' : 'brightness(0.75)';
+        fx.classList.toggle('fx-veil-torn', torn);
+        fx.innerHTML = `
+          ${torn ? `<div class="fx-god-rays" style="opacity:0.95"></div>${spawnMotesHtml(12)}` : ''}
+          <div class="fx-full-veil-half fx-full-veil-left"></div>
+          <div class="fx-full-veil-half fx-full-veil-right"></div>
+          ${!paid ? `<div class="fx-sky-crest" style="background:rgba(59,7,100,0.92);border-color:#c084fc;">🟣 ${bi('圣殿厚重幔子（隔绝神与人）', 'The Heavy Temple Curtain')}</div>` : ''}
+          ${paid ? `<div class="fx-image-stamp">✝️ 成了！TETELESTAI · PAID IN FULL</div>` : ''}
+          ${torn ? `<div class="fx-sky-crest">✨ ${bi('圣殿幔子从上到下裂为两半！通往天父的路敞开了！', 'Temple Veil Torn Top-to-Bottom! Way to God Open!')}</div>` : ''}
+        `;
+      }
+      syncD32();
+
       zone.innerHTML = `
         <div class="ix-btn-row">
           <button class="btn-gold-primary" id="btnPayDebt" type="button">🖋️ ${bi('步骤1：盖下「成了！罪债付清」', 'Step 1: Stamp PAID IN FULL')}</button>
           <button class="ix-chip-btn" id="btnTearVeil" type="button" disabled>⚡ ${bi('步骤2：见证圣殿幔子从上到下裂开', 'Step 2: Tear the Temple Veil')}</button>
         </div>
-        <div id="ixStampArea"></div>
-        <div class="veil-stage" id="veilStage">
-          <div class="veil-half veil-left"></div>
-          <div class="veil-half veil-right"></div>
-          <div class="veil-inner-msg">✨ ${bi('通往天父的道路完全敞开！', 'The Way to Father God Is Open!')} ✨</div>
-        </div>`;
+        <div id="ixOut"></div>`;
       $('btnPayDebt').addEventListener('click', () => {
         paid = true;
         if (window.JuniorAudio) window.JuniorAudio.sfx.stampVerified();
-        $('ixStampArea').innerHTML = `<div class="ix-stamp">✝️ 成了！TETELESTAI · PAID IN FULL</div>`;
+        syncD32();
         $('btnTearVeil').disabled = false;
       });
       $('btnTearVeil').addEventListener('click', () => {
         if (!paid) return;
-        $('veilStage').classList.add('torn');
+        torn = true;
+        frame.classList.add('quake');
         $('btnTearVeil').classList.add('unlocked');
+        syncD32();
         if (window.JuniorAudio) window.JuniorAudio.sfx.veilTear();
+        $('ixOut').innerHTML = `<div class="ix-result-banner">✝️ ${bi('罪债全数还清！神亲自从上到下裂开幔子，欢迎我们随时坦然来到祂面前！', 'Paid in full! God tore the curtain from top to bottom!')}</div>`;
         markSceneDone(sc.id);
       });
+
     } else if (sc.id === 'd3_3') {
-      zone.innerHTML = `
-        <div><button class="btn-gold-primary" id="btnRollTomb" type="button">🌅 ${bi('点击滚开墓门巨石！', 'Tap to Roll Away the Tomb Stone!')}</button></div>
-        <div class="tomb-stage" id="tombStage">
-          <div class="tomb-opening">☀️<br>EMPTY</div>
-          <div class="tomb-stone">🪨<br>STONE</div>
-          <div class="tomb-easter-text">${bi('🎉 祂已经复活了！哈利路亚！', '🎉 HE HAS RISEN! HALLELUJAH!')}</div>
-        </div>`;
-      $('btnRollTomb').addEventListener('click', () => {
-        $('tombStage').classList.add('rolled');
+      let rolled = false;
+
+      function syncD33() {
+        img.style.filter = rolled ? 'brightness(1.15) saturate(1.18)' : 'brightness(0.54) saturate(0.75)';
+        fx.innerHTML = `
+          ${rolled ? `<div class="fx-god-rays" style="opacity:0.95"></div>${spawnMotesHtml(14)}<div class="fx-sky-crest">🌅 ${bi('祂不在这里，已经照祂所说的复活了！', 'He Is Not Here — He Has Risen!')}</div>` : ''}
+          <button class="fx-tomb-boulder ${rolled ? 'rolled' : ''}" data-fx-click="roll" type="button">
+            🪨<br>${rolled ? 'EMPTY!' : bi('点击滚开', 'TAP ROLL')}
+          </button>
+        `;
+        const b = fx.querySelector('[data-fx-click="roll"]');
+        if (b && !rolled) b.addEventListener('click', doRoll);
+      }
+
+      function doRoll() {
+        if (rolled) return;
+        rolled = true;
+        frame.classList.add('quake');
         if (window.JuniorAudio) window.JuniorAudio.sfx.tombRoll();
+        syncD33();
+        const btn = $('btnRollTomb');
+        if (btn) btn.disabled = true;
+        $('ixOut').innerHTML = `<div class="ix-result-banner">🎉 ${bi('哈利路亚！墓石滚开，空坟墓发出荣耀晨光，耶稣胜过死亡永远活着！', 'Hallelujah! The stone rolled away and Jesus lives forevermore!')}</div>`;
         markSceneDone(sc.id);
-      });
+      }
+
+      syncD33();
+      zone.innerHTML = `
+        <div><button class="btn-gold-primary" id="btnRollTomb" type="button">🌅 ${bi('点击滚开墓门巨石（也可直接点击画中巨石）！', 'Tap to Roll Away the Tomb Stone!')}</button></div>
+        <div id="ixOut"></div>`;
+      $('btnRollTomb').addEventListener('click', doRoll);
+
     } else if (sc.id === 'd3_4') {
       const choices = [
-        { id: 'know', zh: '📖 我想更多读圣经认识耶稣', en: '📖 I want to know Jesus more through the Bible' },
-        { id: 'trust', zh: '❤️ 我愿意相信并接受耶稣作我的救主', en: '❤️ I choose to trust Jesus as my Savior' },
-        { id: 'share', zh: '🌟 我要把耶稣的爱分享给家人朋友', en: '🌟 I want to share Jesus’ love with others' }
+        { id: 'know', badgeZh: '📖 心愿：渴慕认识主耶稣', badgeEn: '📖 Desire: Know Jesus More', zh: '📖 我想更多读圣经认识耶稣', en: '📖 I want to know Jesus more through the Bible' },
+        { id: 'trust', badgeZh: '❤️ 决定：信靠救主耶稣', badgeEn: '❤️ Decision: Trust Jesus', zh: '❤️ 我愿意相信并接受耶稣作我的救主', en: '❤️ I choose to trust Jesus as my Savior' },
+        { id: 'share', badgeZh: '🌟 使命：分享福音好消息', badgeEn: '🌟 Mission: Share Good News', zh: '🌟 我要把耶稣的爱分享给家人朋友', en: '🌟 I want to share Jesus’ love with others' }
       ];
+
+      function syncD34() {
+        const picked = choices.find(c => c.id === state.faithResponse);
+        if (picked) {
+          img.style.filter = 'brightness(1.14) saturate(1.16)';
+          fx.innerHTML = `
+            <div class="fx-god-rays" style="opacity:0.9"></div>
+            ${spawnMotesHtml(12)}
+            <div class="fx-sky-crest">👑 ${bi('上帝永不改变的救赎计划 · 因信得生', 'God’s Unchanging Plan · Life in His Name')}</div>
+            <div class="fx-scroll-inscription" style="left:53%;top:66%">${bi(picked.badgeZh, picked.badgeEn)}</div>
+          `;
+        } else {
+          fx.innerHTML = spawnMotesHtml(4);
+        }
+      }
+      syncD34();
+
       zone.innerHTML = `
         <div class="ix-btn-row">${choices.map(c => `<button class="ix-chip-btn ${state.faithResponse === c.id ? 'unlocked' : ''}" data-fid="${c.id}" type="button">${bi(c.zh, c.en)}</button>`).join('')}</div>
         <div id="ixOut"></div>`;
@@ -968,10 +1210,12 @@
           saveState();
           zone.querySelectorAll('.ix-chip-btn').forEach(b => b.classList.remove('unlocked'));
           btn.classList.add('unlocked');
+          if (window.JuniorAudio) window.JuniorAudio.sfx.fanfare();
+          syncD34();
           markSceneDone(sc.id);
           $('ixOut').innerHTML = `
             <div class="ix-result-banner" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span>🙏 ${bi('天父听见你的心声！愿主耶稣常与你同在！', 'Father God hears your heart! May Jesus walk with you always!')}</span>
+              <span>🙏 ${bi('你的回应已铭刻在时光卷轴上！愿主耶稣常与你同在！', 'Your response is inscribed on the scroll! May Jesus walk with you always!')}</span>
               <button class="btn-gold-primary" id="btnOpenCertFromScene" type="button">🏆 ${bi('打开我的探险证书', 'Open My Certificate')}</button>
             </div>`;
           $('btnOpenCertFromScene').addEventListener('click', openBadgeModal);
