@@ -301,7 +301,8 @@
     const mp3El = $('portalBgmAudio');
     if (mp3El) mp3El.volume = BGM_TARGET_VOL;
     tryStartPortalBgm();
-    const unlockAutoplay = () => {
+    const unlockAutoplay = (e) => {
+      if (e && e.target && e.target.closest && e.target.closest('#btnPortalMusic')) return;
       if (!userMutedManually && mp3El && mp3El.paused) {
         tryStartPortalBgm();
       }
