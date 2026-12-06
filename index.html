@@ -16,8 +16,8 @@
   <!-- Click-Anywhere Multi-Heart & Starlight Fountain Layer -->
   <div id="portalBurstLayer" class="click-burst-layer" aria-hidden="true"></div>
 
-  <!-- Pre-wired Camp Portal Theme Music (Drop your MP3 at portal/portal-bgm.mp3!) -->
-  <audio id="portalBgmAudio" src="portal/portal-bgm.mp3" loop preload="auto"></audio>
+  <!-- Pre-wired Camp Portal Theme Music (Auto-plays softly at 20% volume) -->
+  <audio id="portalBgmAudio" src="portal/portal-bgm.mp3" loop preload="auto" autoplay></audio>
 
   <!-- Top Utility Header -->
   <header class="portal-topbar">
@@ -37,7 +37,7 @@
           <button class="lang-btn" data-lang="en" type="button">EN</button>
         </div>
 
-        <button class="top-pill" id="btnPortalMusic" type="button" title="营会背景音乐 / Theme Music">
+        <button class="top-pill active" id="btnPortalMusic" type="button" title="营会背景音乐 / Theme Music">
           <span id="musicIcon">🎵</span>
           <span class="bi-stack">
             <span class="t-zh">营会音乐</span>

@@ -12,10 +12,12 @@
   const bi = (zh, en) => `<span class="bi-stack"><span class="t-zh">${zh}</span><span class="t-en">${en}</span></span>`;
 
   /* ==================== WEB AUDIO SPARKLE & FALLBACK THEME MUSIC ==================== */
+  const BGM_TARGET_VOL = 0.20; // Low, gentle 20% background music volume
   let audioCtx = null;
   let synthTimer = null;
-  let musicPlaying = false;
-  let usingMp3 = false;
+  let musicPlaying = true; // Auto-on from the very start!
+  let usingMp3 = true;
+  let userMutedManually = false;
 
   function ensureAudio() {
     if (!audioCtx) {
@@ -75,26 +77,48 @@
     if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
   }
 
-  function togglePortalMusic() {
-    const mp3 = $('portalBgmAudio');
+  function syncMusicBtnUI(playing) {
     const btn = $('btnPortalMusic');
     const ico = $('musicIcon');
+    if (btn) btn.classList.toggle('active', playing);
+    if (ico) ico.textContent = playing ? '🎵' : '🔇';
+  }
 
-    if (musicPlaying) {
-      musicPlaying = false;
-      if (mp3) { try { mp3.pause(); } catch {} }
+  function tryStartPortalBgm() {
+    if (userMutedManually) return;
+    const mp3 = $('portalBgmAudio');
+    if (!mp3) return;
+    mp3.volume = BGM_TARGET_VOL;
+    mp3.play().then(() => {
+      musicPlaying = true;
+      usingMp3 = true;
       stopFallbackMusic();
-      btn.classList.remove('active');
-      ico.textContent = '🔇';
+      syncMusicBtnUI(true);
+    }).catch(() => {
+      // Browser waiting for first interaction; keep UI ready & auto-trigger on first tap/click
+      musicPlaying = false;
+      syncMusicBtnUI(false);
+    });
+  }
+
+  function togglePortalMusic() {
+    const mp3 = $('portalBgmAudio');
+
+    if (musicPlaying && mp3 && !mp3.paused) {
+      userMutedManually = true;
+      musicPlaying = false;
+      try { mp3.pause(); } catch {}
+      stopFallbackMusic();
+      syncMusicBtnUI(false);
       return;
     }
 
+    userMutedManually = false;
     musicPlaying = true;
-    btn.classList.add('active');
-    ico.textContent = '🎵';
+    syncMusicBtnUI(true);
 
     if (mp3) {
-      mp3.volume = 0.65;
+      mp3.volume = BGM_TARGET_VOL;
       mp3.play().then(() => {
         usingMp3 = true;
         stopFallbackMusic();
@@ -273,7 +297,19 @@
       });
     });
 
-    // Music & Fullscreen
+    // Music & Fullscreen: Auto-play right at opening (20% soft BGM volume), plus instant unlock on first gesture if browser gated autoplay
+    const mp3El = $('portalBgmAudio');
+    if (mp3El) mp3El.volume = BGM_TARGET_VOL;
+    tryStartPortalBgm();
+    const unlockAutoplay = () => {
+      if (!userMutedManually && mp3El && mp3El.paused) {
+        tryStartPortalBgm();
+      }
+    };
+    ['pointerdown', 'touchstart', 'keydown', 'click'].forEach(ev => {
+      window.addEventListener(ev, unlockAutoplay, { passive: true });
+    });
+
     $('btnPortalMusic').addEventListener('click', togglePortalMusic);
     $('btnPortalFullscreen').addEventListener('click', () => {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
