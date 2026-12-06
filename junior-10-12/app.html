@@ -13,6 +13,8 @@
 <body class="lang-both">
   <!-- Cosmic Nebula, Astrolabe & Shooting-Star Background -->
   <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
+  <!-- Interactive Click-Anywhere Multi-Heart & Starlight Burst Layer -->
+  <div id="clickBurstLayer" class="click-burst-layer" aria-hidden="true"></div>
 
   <!-- Top Navigation & Explorer HUD -->
   <header class="top-hud">
@@ -194,6 +196,13 @@
               <span class="bi-stack">
                 <span class="t-zh">听营会语音欢迎</span>
                 <span class="t-en">Play Welcome</span>
+              </span>
+            </button>
+            <button class="btn-glass-secondary danger-outline" id="btnHomeReset" type="button">
+              <span>🔄</span>
+              <span class="bi-stack">
+                <span class="t-zh">重置探险进度</span>
+                <span class="t-en">Reset Progress</span>
               </span>
             </button>
           </div>

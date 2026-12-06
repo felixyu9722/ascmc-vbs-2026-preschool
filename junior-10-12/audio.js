@@ -248,6 +248,12 @@ window.JuniorAudio = (() => {
     click() {
       playTone(F.G5, { type: 'sine', dur: 0.09, vol: 0.12 });
     },
+    heartSparkle() {
+      const notes = [F.C5, F.E5, F.G5, F.A5, F.C6];
+      const n1 = notes[Math.floor(Math.random() * notes.length)];
+      playTone(n1, { type: 'sine', dur: 0.28, vol: 0.085 });
+      playTone(n1 * 1.25, { type: 'triangle', delay: 0.06, dur: 0.34, vol: 0.075 });
+    },
     scrollUnfurl() {
       [F.D4, F.F4, F.A4, F.D5].forEach((n, i) => playTone(n, { type: 'triangle', delay: i * 0.055, dur: 0.35, vol: 0.11 }));
     },

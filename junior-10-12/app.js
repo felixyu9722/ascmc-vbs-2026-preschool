@@ -2353,6 +2353,82 @@
     $('badgeModal').classList.remove('hidden');
   }
 
+  /* ==================== CLICK-ANYWHERE MULTI-HEART & STARLIGHT BURST ==================== */
+  function initClickBurst() {
+    const layer = $('clickBurstLayer');
+    if (!layer) return;
+    const SYMBOLS = ['❤️', '💖', '💛', '💗', '🧡', '✨', '⭐', '💕', '✝️'];
+
+    window.addEventListener('pointerdown', (e) => {
+      // Check if clicking an interactive control vs empty space
+      const interactive = e.target && e.target.closest('button, a, input, textarea, select, summary, .game-tile, .day-mission-card');
+      const count = interactive ? 4 : 9;
+
+      if (!interactive && window.JuniorAudio && window.JuniorAudio.sfx.heartSparkle) {
+        window.JuniorAudio.sfx.heartSparkle();
+      }
+
+      // Expanding golden-pink ripple ring on empty space clicks
+      if (!interactive) {
+        const ring = document.createElement('span');
+        ring.className = 'burst-ripple';
+        ring.style.left = `${e.clientX}px`;
+        ring.style.top = `${e.clientY}px`;
+        layer.appendChild(ring);
+        setTimeout(() => ring.remove(), 680);
+      }
+
+      // Radial multi-heart & starlight fountain!
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('span');
+        p.className = 'burst-heart';
+        // Ensure at least 70% hearts so it clearly shows multiple lovely hearts!
+        const sym = i < Math.ceil(count * 0.72)
+          ? SYMBOLS[i % 5]
+          : SYMBOLS[5 + (i % (SYMBOLS.length - 5))];
+        p.textContent = sym;
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const dist = (interactive ? 28 : 46) + Math.random() * (interactive ? 24 : 52);
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - (interactive ? 10 : 22);
+        const rot = Math.round((Math.random() - 0.5) * 50);
+        const sz = (interactive ? 0.95 : 1.15) + Math.random() * 0.55;
+        const dur = Math.round(760 + Math.random() * 340);
+
+        p.style.left = `${e.clientX}px`;
+        p.style.top = `${e.clientY}px`;
+        p.style.setProperty('--dx', `${dx.toFixed(1)}px`);
+        p.style.setProperty('--dy', `${dy.toFixed(1)}px`);
+        p.style.setProperty('--rot', `${rot}deg`);
+        p.style.setProperty('--sz', `${sz.toFixed(2)}rem`);
+        p.style.setProperty('--dur', `${dur}ms`);
+
+        layer.appendChild(p);
+        setTimeout(() => p.remove(), dur + 60);
+      }
+    });
+  }
+
+  function resetAllProgress() {
+    if (!confirm('确定要重置全部探险进度（经验值、12枚勋章、已解锁关卡）吗？\nReset all Explorer XP, Badges, and Completed Quests?')) return;
+    state.xp = 0;
+    state.completedScenes = [];
+    state.clearedGames = [];
+    state.badges = [];
+    state.faithResponse = '';
+    saveState();
+    updateHudProgress();
+    renderGamesHub();
+    if (currentView === 'day1' || currentView === 'day2' || currentView === 'day3') {
+      renderStoryScene();
+    }
+    if (!$('badgeModal').classList.contains('hidden')) {
+      openBadgeModal();
+    }
+    if (window.JuniorAudio) window.JuniorAudio.sfx.scrollUnfurl();
+    showToast('🔄 探险进度已全部重置！可以重新出发啦！', 'All progress has been reset! Ready for a fresh quest!');
+  }
   /* ==================== GLOBAL CONTROLS & INIT ==================== */
   function applyLanguage(lang) {
     state.lang = lang;
@@ -2373,6 +2449,7 @@
     $('btnStartAdventure').addEventListener('click', () => switchView('day1'));
     $('btnJumpGames').addEventListener('click', () => switchView('games'));
     $('btnWelcomeVoice').addEventListener('click', () => VoicePlayer.play('welcome'));
+    $('btnHomeReset').addEventListener('click', resetAllProgress);
 
     document.querySelectorAll('.nav-tab').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2479,12 +2556,7 @@
     $('badgeModal').addEventListener('click', (e) => { if (e.target.id === 'badgeModal') $('badgeModal').classList.add('hidden'); });
     $('certNameInput').addEventListener('input', (e) => { state.explorerName = e.target.value; saveState(); });
     $('btnPrintCert').addEventListener('click', () => window.print());
-    $('btnResetProgress').addEventListener('click', () => {
-      if (!confirm('确定要清除你的个人勋章与经验值进度吗？/ Reset your personal badges and XP?')) return;
-      state.xp = 0; state.completedScenes = []; state.clearedGames = []; state.badges = []; state.faithResponse = '';
-      saveState(); updateHudProgress(); renderGamesHub(); openBadgeModal();
-      showToast('进度已重置！', 'Progress reset!');
-    });
+    $('btnResetProgress').addEventListener('click', resetAllProgress);
 
     window.addEventListener('keydown', (e) => {
       if (activeGameId !== 'g8' || e.repeat) return;
@@ -2500,6 +2572,7 @@
 
   function init() {
     initStarfield();
+    initClickBurst();
     applyLanguage(state.lang);
     $('hudSpeedLabel').textContent = `${state.speed.toFixed(state.speed === 1 ? 1 : 2)}×`;
     $('btnBgmToggle').classList.toggle('active', window.JuniorAudio.getBgm());
