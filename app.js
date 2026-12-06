@@ -42,10 +42,17 @@
     }
   }
 
-  function playVoiceClip(clipId, enFallback = '', force = true) {
-    if (!force && !autoRead) return;
-    if (!AudioFX.getSfx()) return;
+  function playVoiceClip(clipId, enFallback = '', force = true, onDone = null) {
+    if (!force && !autoRead) { if (onDone) onDone(); return; }
+    if (!AudioFX.getSfx()) { if (onDone) onDone(); return; }
     stopVoice();
+
+    let doneFired = false;
+    const fireDone = () => {
+      if (doneFired) return;
+      doneFired = true;
+      if (onDone) onDone();
+    };
 
     // Play bundled real human female voice MP3 — English (`voices/en/*.mp3`) in EN mode, Mandarin (`voices/*.mp3`) otherwise!
     if (clipId) {
@@ -57,23 +64,37 @@
       player.onended = () => {
         document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking-now'));
         if (currentVoiceAudio === player) currentVoiceAudio = null;
+        fireDone();
       };
       player.onerror = () => {
         document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking-now'));
         // Fallback to Web Speech only if MP3 failed
         if (langMode === 'en' && enFallback && 'speechSynthesis' in window) {
-          try { const u = new SpeechSynthesisUtterance(enFallback); u.lang = 'en-US'; u.rate = 0.92; window.speechSynthesis.speak(u); } catch (_) {}
+          try {
+            const u = new SpeechSynthesisUtterance(enFallback);
+            u.lang = 'en-US'; u.rate = 0.92; u.onend = fireDone; u.onerror = fireDone;
+            window.speechSynthesis.speak(u);
+            return;
+          } catch (_) {}
         }
+        fireDone();
       };
       player.play().catch(() => {
         document.querySelectorAll('.speak-btn').forEach(b => b.classList.remove('speaking-now'));
+        fireDone();
       });
       return;
     }
 
     if (langMode === 'en' && enFallback && 'speechSynthesis' in window) {
-      try { const u = new SpeechSynthesisUtterance(enFallback); u.lang = 'en-US'; u.rate = 0.92; window.speechSynthesis.speak(u); } catch (_) {}
+      try {
+        const u = new SpeechSynthesisUtterance(enFallback);
+        u.lang = 'en-US'; u.rate = 0.92; u.onend = fireDone; u.onerror = fireDone;
+        window.speechSynthesis.speak(u);
+        return;
+      } catch (_) {}
     }
+    fireDone();
   }
 
   // ==========================================================================
@@ -133,7 +154,7 @@
     activeCarry = null;
   }
 
-  function startCarry({ sourceEl, html, width, height, clientX, clientY, targets, onPlace }) {
+  function startCarry({ sourceEl, html, width, height, clientX, clientY, targets, onPlace, noHint = false }) {
     clearCarry();
     document.body.style.touchAction = 'none';
     AudioFX.ensureCtx();
@@ -148,7 +169,9 @@
     floater.classList.remove('flying');
     floater.style.display = 'block';
 
-    targets.forEach(t => t.el.classList.add(t.glowClass || 'carry-target-glow'));
+    if (!noHint) {
+      targets.forEach(t => t.el.classList.add(t.glowClass || 'carry-target-glow'));
+    }
     activeCarry = { sourceEl, targets, onPlace, startX: clientX, startY: clientY, startTime: performance.now() };
   }
 
@@ -1561,6 +1584,13 @@
       const s = document.createElement('button');
       s.type = 'button'; s.className = 'g2-slot'; s.dataset.id = it.id;
       s.innerHTML = `<span class="slot-art">${it.render()}</span>`;
+      s.addEventListener('pointerdown', () => {
+        // Gentle feedback if child taps a non-matching shadow while holding a token
+        if (activeCarry && !s.classList.contains('matched')) {
+          AudioFX.sfx.boing();
+          popAnim(s);
+        }
+      });
       slotsEl.appendChild(s);
     });
 
@@ -1578,6 +1608,7 @@
           sourceEl: t, html: `<div style="width:${rect.width}px;height:${rect.height}px;font-size:3rem;display:flex;align-items:center;justify-content:center;">${it.render()}</div>`,
           width: rect.width, height: rect.height, clientX: e.clientX, clientY: e.clientY,
           targets: [{ el: matchingSlot }],
+          noHint: true,
           onPlace: ({ el }) => {
             el.classList.add('matched'); t.classList.add('used'); done++;
             AudioFX.sfx.woodSnap(done + 1);
@@ -1607,10 +1638,10 @@
   // GAME 3: 12 UNIQUE AI BIBLE PUZZLES + RANDOM PICKER (Zero Directional Words!)
   // ==========================================================================
   const PUZZLES = [
-    { id: 'ark',          zh: '挪亚方舟与彩虹：点一块拼图拿起，再点画框发光处拼好！', en: "Noah's Ark & Rainbow: Tap a piece, then tap the glowing spot!", clip: 'v_gen9_13', verseRef: '创世记 9章13节', verseZh: '我把虹放在云彩中，这就可作我与地立约的记号了。', src: 'puzzles/puzzle_01_noahs_ark.jpg' },
-    { id: 'nativity',     zh: '救主耶稣降生马槽：点拿拼图块，再放到马槽画框发光处吧！', en: 'Baby Jesus in Manger: Tap a piece, then tap the glowing spot!', clip: 'v_luk2_11', verseRef: '路加福音 2章11节', verseZh: '因今天在大卫的城里，为你们生了救主，就是主基督。', src: 'puzzles/puzzle_02_nativity.jpg' },
+    { id: 'ark',          zh: '挪亚方舟与彩虹：点一块拼图拿起，再点画框对应位置拼好！', en: "Noah's Ark & Rainbow: Tap a piece, then tap the matching spot on the board!", clip: 'v_gen9_13', verseRef: '创世记 9章13节', verseZh: '我把虹放在云彩中，这就可作我与地立约的记号了。', src: 'puzzles/puzzle_01_noahs_ark.jpg' },
+    { id: 'nativity',     zh: '救主耶稣降生马槽：点拿拼图块，再放到马槽画框对应位置吧！', en: 'Baby Jesus in Manger: Tap a piece, then tap the matching spot!', clip: 'v_luk2_11', verseRef: '路加福音 2章11节', verseZh: '因今天在大卫的城里，为你们生了救主，就是主基督。', src: 'puzzles/puzzle_02_nativity.jpg' },
     { id: 'shepherd',     zh: '好牧人耶稣抱小羊：点拿拼图块，把好牧人图画拼完整吧！', en: 'Good Shepherd Jesus: Tap a piece, then tap the board!', clip: 'v_ps23_1', verseRef: '诗篇 23篇1节', verseZh: '耶和华是我的牧者，我必不至缺乏。', src: 'puzzles/puzzle_03_good_shepherd.jpg' },
-    { id: 'loaves',       zh: '五饼二鱼爱的分享：点拿拼图块，再点画框发光处拼好它！', en: '5 Loaves & 2 Fishes: Tap a piece, then tap the glowing spot!', clip: 'v_jhn6_11', verseRef: '约翰福音 6章11节', verseZh: '耶稣拿起饼来，祝谢了，就分给那坐着的人。', src: 'puzzles/puzzle_04_loaves_fishes.jpg' },
+    { id: 'loaves',       zh: '五饼二鱼爱的分享：点拿拼图块，再点画框对应位置拼好它！', en: '5 Loaves & 2 Fishes: Tap a piece, then tap the matching spot!', clip: 'v_jhn6_11', verseRef: '约翰福音 6章11节', verseZh: '耶稣拿起饼来，祝谢了，就分给那坐着的人。', src: 'puzzles/puzzle_04_loaves_fishes.jpg' },
     { id: 'creation',     zh: '天父创造阳光花园：一起拼出天父造的太阳、草地和小羊！', en: 'Wonderful Creation: Complete the sunny world God made!', clip: 'v_gen1_31', verseRef: '创世记 1章31节', verseZh: '上帝看着一切所造的都甚好。', src: 'proposal_images/01_day1_creation.jpg' },
     { id: 'light_sky',    zh: '创造日月星辰飞鸟：拼出天父造的白天太阳与夜晚月亮星星！', en: 'Sun, Moon & Birds: Complete Day & Night Creation!', clip: 'v_gen1_1', verseRef: '创世记 1章1节', verseZh: '起初，上帝创造天地。', src: 'stories/story_d1s1_light_sky.jpg' },
     { id: 'calm_storm',   zh: '耶稣平静海上风浪：拼出主耶稣在船上保护门徒的图画！', en: 'Jesus Calms the Storm: Complete the peaceful rainbow sea!', clip: 'v_ps136_1', verseRef: '诗篇 136篇1节', verseZh: '你们要称谢耶和华，因他本为善，他的慈爱永远长存！', src: 'stories/story_d2s2_calm_storm.jpg' },
@@ -1724,6 +1755,9 @@
         const slotDiv = document.createElement('div');
         slotDiv.className = 'slot-hit';
         slotDiv.style.cssText = `position:absolute;left:${(c / cols) * 100}%;top:${(r / rows) * 100}%;width:${100 / cols}%;height:${100 / rows}%;z-index:10;`;
+        slotDiv.addEventListener('pointerdown', () => {
+          if (activeCarry) AudioFX.sfx.boing();
+        });
         document.getElementById('g3-frame').appendChild(slotDiv);
         list.push({ idx, piecePath, tx, ty, g, slotDiv });
       }
@@ -1749,7 +1783,8 @@
         startCarry({
           sourceEl: btn, html: svgMarkup.replaceAll(tclip, `${tclip}-fly`),
           width: rect.width, height: rect.height, clientX: e.clientX, clientY: e.clientY,
-          targets: [{ el: p.slotDiv, glowClass: 'highlight-slot' }],
+          targets: [{ el: p.slotDiv }],
+          noHint: true,
           onPlace: () => {
             if (btn.classList.contains('placed')) return;
             btn.classList.add('placed'); p.g.style.opacity = '1'; p.slotDiv.style.pointerEvents = 'none';
@@ -2026,7 +2061,7 @@
 
       if (rd.win) {
         // Create 3 HIDDEN Faith Milestone badges (invisible until road is chosen!)
-        const milestoneTs = [0.34, 0.58, 0.80];
+        const milestoneTs = [0.24, 0.54, 0.82];
         const badgeObjs = milestoneTs.map((tVal, fIdx) => {
           const fp = sampleTangledPath(rd.pts, tVal);
           const fi = faithPicks[fIdx];
@@ -2052,9 +2087,10 @@
           meadow.querySelectorAll('.g5-road-entry').forEach(b => { b.style.opacity = '0.25'; b.style.pointerEvents = 'none'; });
 
           const startT = performance.now();
-          const duration = 3400;
+          const duration = 5800; // Unhurried cozy pace so every faith voice clip finishes clearly!
 
           function stepLamb(now) {
+            if (currentScreen !== 'screen-g5') { g5Walking = false; g5WalkRaf = null; return; }
             const prog = Math.min(1, (now - startT) / duration);
             const pt = sampleTangledPath(rd.pts, prog);
             lamb.style.left = `${pt.x}%`;
@@ -2066,7 +2102,7 @@
                 bo.shown = true;
                 bo.el.classList.add('pop-reveal');
                 AudioFX.sfx.woodSnap(bIdx + 2);
-                playVoiceClip(bo.fi.clip, '', true);
+                playVoiceClip(bo.fi.clip, bo.fi.labelEn, true);
                 const br = bo.el.getBoundingClientRect();
                 burstSprites(br.left + br.width / 2, br.top + br.height / 2, 18, ['glowstar', 'sparkles']);
               }
@@ -2078,22 +2114,33 @@
               g5WalkRaf = null;
               popAnim(jesus);
               AudioFX.sfx.sheep();
-              playVoiceClip('g5_win', '', true);
               const jr = jesus.getBoundingClientRect();
               burstSprites(jr.left + jr.width / 2, jr.top + jr.height / 2, 52, ['sparkheart', 'glowstar']);
+
+              // Wait until the full winning voice finishes speaking + 1.3s pause BEFORE showing ending menu!
+              const openEndingMenu = () => {
+                setTimeout(() => {
+                  g5Walking = false;
+                  if (currentScreen !== 'screen-g5') return;
+                  celebrate({
+                    icons: ['bible', 'pray', 'sparkheart'],
+                    praiseZh: `找对啦！一路「${faithPicks[0].label}、${faithPicks[1].label}、${faithPicks[2].label}」来到耶稣怀抱！`,
+                    praiseEn: `You found the way! ${faithPicks[0].labelEn}, ${faithPicks[1].labelEn}, ${faithPicks[2].labelEn} right into Jesus' arms!`,
+                    verseClip: 'v_jhn14_6',
+                    verseRef: '约翰福音 14章6节',
+                    verseZh: '耶稣说：我就是道路、真理、生命；若不借着我，没有人能到父那里去。',
+                    verseEn: 'John 14:6 — Jesus said, "I am the way, the truth, and the life."',
+                    againLabel: '🎲 随机新迷宫给下一位 ➔',
+                    againLabelEn: '🎲 New Random Maze ➔',
+                    onAgain: initG5, backTo: 'screen-games'
+                  });
+                }, 1300);
+              };
+
               setTimeout(() => {
-                g5Walking = false;
-                celebrate({
-                  icons: ['bible', 'pray', 'sparkheart'],
-                  praiseZh: `找对啦！一路「${faithPicks[0].label}、${faithPicks[1].label}、${faithPicks[2].label}」来到耶稣怀抱！`,
-                  verseClip: 'v_jhn14_6',
-                  verseRef: '约翰福音 14章6节',
-                  verseZh: '耶稣说：我就是道路、真理、生命；若不借着我，没有人能到父那里去。',
-                  verseEn: 'John 14:6 — Jesus said, "I am the way, the truth, and the life."',
-                  againLabel: '🎲 随机新迷宫给下一位 ➔',
-                  onAgain: initG5, backTo: 'screen-games'
-                });
-              }, 1150);
+                if (currentScreen !== 'screen-g5') { g5Walking = false; return; }
+                playVoiceClip('g5_win', 'You found the true way right into Jesus’ loving arms!', true, openEndingMenu);
+              }, 350);
             }
           }
           g5WalkRaf = requestAnimationFrame(stepLamb);
