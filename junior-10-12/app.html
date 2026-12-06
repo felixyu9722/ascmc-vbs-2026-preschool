@@ -33,8 +33,8 @@
             <span class="t-en">Chronicles of Salvation</span>
           </div>
           <div class="brand-sub">
-            <span class="t-zh">亚罗士打卫理公会 · 2026 少年探险营 (10–12岁)</span>
-            <span class="t-en">Alor Setar Methodist · 2026 Preteen VBS (Ages 10–12)</span>
+            <span class="t-zh">亚罗士打卫理公会 · 2026 少年组探险营</span>
+            <span class="t-en">Alor Setar Methodist · 2026 Junior Explorer</span>
           </div>
         </div>
       </div>
@@ -76,6 +76,29 @@
             <span class="t-en">Team PK</span>
           </span>
         </button>
+
+        <!-- Classroom Lucky Spinner / Number Picker -->
+        <button class="hud-pill spinner-toggle-btn" id="btnOpenSpinner" type="button" title="随机抽签转盘 / 点名器">
+          <span>🎲</span>
+          <span class="bi-stack">
+            <span class="t-zh">随机抽签</span>
+            <span class="t-en">Spinner</span>
+          </span>
+        </button>
+
+        <!-- One-Click Fullscreen Projection -->
+        <button class="hud-pill" id="btnFullscreen" type="button" title="一键全屏投影模式 / Fullscreen">
+          <span id="hudFsIcon">⛶</span>
+        </button>
+
+        <!-- Back to Unified Camp Portal -->
+        <a class="hud-pill portal-link-pill" href="../index.html" title="返回营会总入口">
+          <span>🚪</span>
+          <span class="bi-stack">
+            <span class="t-zh">总入口</span>
+            <span class="t-en">Portal</span>
+          </span>
+        </a>
       </div>
     </div>
 
@@ -533,6 +556,66 @@
             <span>🔄</span>
             <span class="bi-stack"><span class="t-zh">重置个人进度</span><span class="t-en">Reset Progress</span></span>
           </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Classroom Lucky Spinner & Custom Number Picker Modal -->
+  <div id="spinnerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="spinnerModalTitle">
+    <div class="modal-card spinner-modal-card">
+      <div class="modal-header">
+        <h2 id="spinnerModalTitle">
+          <span>🎲</span>
+          <span class="bi-stack">
+            <span class="t-zh">课堂互动神器 · 随机抽签转盘</span>
+            <span class="t-en">Classroom Lucky Spinner &amp; Number Picker</span>
+          </span>
+        </h2>
+        <button class="modal-close-btn" id="btnCloseSpinner" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="spinner-mode-tabs">
+          <button class="seg-btn active" data-spin-mode="num" type="button">🔢 号码抽签 · Numbers</button>
+          <button class="seg-btn" data-spin-mode="team" type="button">⚔️ 小组抽签 · PK Teams</button>
+        </div>
+
+        <!-- Custom Number Range Controls -->
+        <div id="spinnerNumConfig" class="spinner-config-bar">
+          <label class="spin-field">
+            <span class="bi-stack"><span class="t-zh">起始号码</span><span class="t-en">Min #</span></span>
+            <input type="number" id="spinMinInput" value="1" min="1" max="998" />
+          </label>
+          <label class="spin-field">
+            <span class="bi-stack"><span class="t-zh">最大号码（人数）</span><span class="t-en">Max # (Total)</span></span>
+            <input type="number" id="spinMaxInput" value="30" min="2" max="999" />
+          </label>
+          <label class="spin-check">
+            <input type="checkbox" id="spinNoRepeat" checked />
+            <span class="bi-stack"><span class="t-zh">不重复抽取</span><span class="t-en">No Repeat</span></span>
+          </label>
+          <button class="pk-mini-btn danger" id="btnSpinResetHistory" type="button">🔄 清空已抽</button>
+        </div>
+
+        <div class="spinner-stage-grid">
+          <div class="wheel-wrap">
+            <div class="wheel-pointer">▼</div>
+            <canvas id="spinnerWheelCanvas" width="290" height="290"></canvas>
+          </div>
+          <div class="spinner-result-panel">
+            <div class="spinner-winner-box" id="spinnerWinnerBox">
+              <div class="winner-kicker">READY TO SPIN</div>
+              <div class="winner-val" id="spinnerWinnerVal">?</div>
+            </div>
+            <button class="btn-gold-primary spin-go-btn" id="btnSpinStart" type="button">
+              <span>🎯</span>
+              <span class="bi-stack">
+                <span class="t-zh">开始旋转抽签！</span>
+                <span class="t-en">SPIN THE WHEEL!</span>
+              </span>
+            </button>
+            <div class="spin-history-box" id="spinHistoryBox"></div>
+          </div>
         </div>
       </div>
     </div>

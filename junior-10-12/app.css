@@ -200,6 +200,137 @@ body.lang-both .t-en {
 .badge-pill { background: linear-gradient(135deg, rgba(245, 184, 65, 0.26), rgba(217, 119, 6, 0.2)); border-color: var(--gold); }
 .pk-toggle-btn { border-color: rgba(56, 189, 248, 0.55); color: #bae6fd; text-align: left; }
 .pk-toggle-btn.active { background: rgba(56, 189, 248, 0.24); color: #fff; border-color: var(--sky); }
+.spinner-toggle-btn { border-color: rgba(244, 114, 182, 0.55); color: #fbcfe8; text-align: left; }
+.spinner-toggle-btn:hover { border-color: #f472b6; background: rgba(244, 114, 182, 0.2); }
+.portal-link-pill { text-decoration: none; border-color: rgba(16, 185, 129, 0.5); color: #a7f3d0; text-align: left; }
+
+/* ==================== LUCKY SPINNER MODAL ==================== */
+.spinner-modal-card { max-width: 680px; }
+.spinner-mode-tabs {
+  display: inline-flex;
+  background: rgba(8, 16, 36, 0.9);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 184, 65, 0.3);
+  margin-bottom: 14px;
+}
+.spinner-config-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(8, 16, 36, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  margin-bottom: 16px;
+}
+.spin-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #e2e8f0;
+}
+.spin-field input {
+  width: 74px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  border: 1.5px solid var(--gold);
+  background: #0f1f44;
+  color: #fef08a;
+  font-size: 1rem;
+  font-weight: 900;
+  text-align: center;
+}
+.spin-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #bae6fd;
+  cursor: pointer;
+}
+.spin-check input { width: 18px; height: 18px; accent-color: #10b981; }
+.spinner-stage-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+  align-items: center;
+}
+@media (max-width: 660px) { .spinner-stage-grid { grid-template-columns: 1fr; } }
+.wheel-wrap {
+  position: relative;
+  width: 290px;
+  height: 290px;
+  margin: 0 auto;
+}
+.wheel-pointer {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  font-size: 1.8rem;
+  color: #fde047;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.8));
+}
+#spinnerWheelCanvas {
+  width: 290px;
+  height: 290px;
+  border-radius: 50%;
+  box-shadow: 0 0 28px rgba(245, 184, 65, 0.35);
+}
+.spinner-result-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+}
+.spinner-winner-box {
+  padding: 18px;
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(245, 184, 65, 0.2), rgba(16, 185, 129, 0.16));
+  border: 2px solid var(--gold);
+  text-align: center;
+}
+.winner-kicker {
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #fde68a;
+}
+.winner-val {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #fff;
+  margin-top: 4px;
+  text-shadow: 0 0 20px rgba(253, 224, 71, 0.7);
+}
+.spin-go-btn {
+  justify-content: center;
+  padding: 13px 20px;
+  font-size: 1rem;
+}
+.spin-history-box {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  min-height: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+.drawn-chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(245, 184, 65, 0.4);
+  color: #fef08a;
+  font-weight: 800;
+}
 
 .segmented-group {
   display: inline-flex;

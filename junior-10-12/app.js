@@ -2429,6 +2429,150 @@
     if (window.JuniorAudio) window.JuniorAudio.sfx.scrollUnfurl();
     showToast('🔄 探险进度已全部重置！可以重新出发啦！', 'All progress has been reset! Ready for a fresh quest!');
   }
+  /* ==================== CLASSROOM LUCKY SPINNER & FULLSCREEN ==================== */
+  let spinMode = 'num'; // 'num' | 'team'
+  let drawnNumbers = [];
+  let wheelAngle = 0;
+  let isSpinning = false;
+
+  function getSpinnerItems() {
+    if (spinMode === 'team') {
+      return state.teams.slice(0, state.pkTeamCount || 4).map(t => ({ label: t.name, color: t.color }));
+    }
+    let min = parseInt($('spinMinInput').value, 10);
+    let max = parseInt($('spinMaxInput').value, 10);
+    if (isNaN(min) || min < 1) min = 1;
+    if (isNaN(max) || max < min) max = min + 1;
+    if (max - min > 300) max = min + 300;
+    const noRepeat = $('spinNoRepeat').checked;
+    const palette = ['#ef4444', '#f59e0b', '#10b981', '#0ea5e9', '#8b5cf6', '#ec4899', '#14b8a6', '#eab308'];
+    const pool = [];
+    for (let n = min; n <= max; n++) {
+      if (!noRepeat || !drawnNumbers.includes(n)) {
+        pool.push({ num: n, label: `#${n}`, color: palette[(n - min) % palette.length] });
+      }
+    }
+    return pool;
+  }
+
+  function drawSpinnerWheel() {
+    const canvas = $('spinnerWheelCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const items = getSpinnerItems();
+    const W = canvas.width, H = canvas.height, cx = W / 2, cy = H / 2, r = cx - 8;
+    ctx.clearRect(0, 0, W, H);
+
+    // If huge pool (> 24), show up to 24 representative slices visually while still picking fairly from full pool
+    const visual = items.length > 24
+      ? Array.from({ length: 24 }, (_, i) => items[Math.floor((i * items.length) / 24)])
+      : items;
+
+    if (!visual.length) {
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('全部号码已抽完！', cx, cy);
+      return;
+    }
+
+    const slice = (Math.PI * 2) / visual.length;
+    visual.forEach((it, i) => {
+      const a0 = wheelAngle + i * slice - Math.PI / 2;
+      const a1 = a0 + slice;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, r, a0, a1);
+      ctx.closePath();
+      ctx.fillStyle = it.color;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(a0 + slice / 2);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = visual.length > 16 ? 'bold 12px Outfit, sans-serif' : 'bold 15px Outfit, sans-serif';
+      ctx.fillText(it.label.slice(0, 10), r - 14, 5);
+      ctx.restore();
+    });
+
+    // Outer gold rim & center hub
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+    ctx.fillStyle = '#0b1633'; ctx.fill();
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#fde047'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('★', cx, cy + 6);
+  }
+
+  function renderSpinHistory() {
+    const box = $('spinHistoryBox');
+    if (!box) return;
+    if (spinMode !== 'num' || !drawnNumbers.length) {
+      box.innerHTML = '';
+      return;
+    }
+    box.innerHTML = `<span>📋 已抽中：</span>` + drawnNumbers.map(n => `<span class="drawn-chip">#${n}</span>`).join('');
+  }
+
+  function startWheelSpin() {
+    if (isSpinning) return;
+    const items = getSpinnerItems();
+    if (!items.length) {
+      showToast('所有号码都已抽过啦！请点击「清空已抽」重新开始！', 'All numbers drawn! Click Reset Drawn to start fresh!');
+      return;
+    }
+    isSpinning = true;
+    $('btnSpinStart').disabled = true;
+
+    const winner = items[Math.floor(Math.random() * items.length)];
+    const startAngle = wheelAngle;
+    const totalSpin = Math.PI * 2 * (6 + Math.random() * 3);
+    const dur = 2500;
+    const t0 = performance.now();
+    let lastTickStep = 0;
+
+    function frame(now) {
+      const p = Math.min(1, (now - t0) / dur);
+      const ease = 1 - Math.pow(1 - p, 3.4);
+      wheelAngle = startAngle + totalSpin * ease;
+      drawSpinnerWheel();
+
+      const tickStep = Math.floor(wheelAngle / (Math.PI / 6));
+      if (tickStep !== lastTickStep) {
+        lastTickStep = tickStep;
+        if (window.JuniorAudio) window.JuniorAudio.sfx.tick();
+      }
+      if (p < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        isSpinning = false;
+        $('btnSpinStart').disabled = false;
+        if (spinMode === 'num' && winner.num !== undefined && $('spinNoRepeat').checked) {
+          drawnNumbers.push(winner.num);
+        }
+        $('spinnerWinnerVal').textContent = winner.label;
+        renderSpinHistory();
+        drawSpinnerWheel();
+        if (window.JuniorAudio) window.JuniorAudio.sfx.fanfare();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  }
+
   /* ==================== GLOBAL CONTROLS & INIT ==================== */
   function applyLanguage(lang) {
     state.lang = lang;
@@ -2557,6 +2701,44 @@
     $('certNameInput').addEventListener('input', (e) => { state.explorerName = e.target.value; saveState(); });
     $('btnPrintCert').addEventListener('click', () => window.print());
     $('btnResetProgress').addEventListener('click', resetAllProgress);
+
+    // Lucky Spinner & Fullscreen events
+    $('btnOpenSpinner').addEventListener('click', () => {
+      $('spinnerModal').classList.remove('hidden');
+      drawSpinnerWheel();
+      renderSpinHistory();
+      if (window.JuniorAudio) window.JuniorAudio.sfx.scrollUnfurl();
+    });
+    $('btnCloseSpinner').addEventListener('click', () => $('spinnerModal').classList.add('hidden'));
+    $('spinnerModal').addEventListener('click', (e) => { if (e.target.id === 'spinnerModal') $('spinnerModal').classList.add('hidden'); });
+    document.querySelectorAll('[data-spin-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        spinMode = btn.dataset.spinMode;
+        document.querySelectorAll('[data-spin-mode]').forEach(b => b.classList.toggle('active', b === btn));
+        $('spinnerNumConfig').classList.toggle('hidden', spinMode !== 'num');
+        $('spinnerWinnerVal').textContent = '?';
+        drawSpinnerWheel();
+        renderSpinHistory();
+      });
+    });
+    ['spinMinInput', 'spinMaxInput', 'spinNoRepeat'].forEach(id => {
+      $(id).addEventListener('change', () => { drawSpinnerWheel(); renderSpinHistory(); });
+    });
+    $('btnSpinResetHistory').addEventListener('click', () => {
+      drawnNumbers = [];
+      $('spinnerWinnerVal').textContent = '?';
+      drawSpinnerWheel();
+      renderSpinHistory();
+      showToast('已清空抽签记录！', 'Spinner history cleared!');
+    });
+    $('btnSpinStart').addEventListener('click', startWheelSpin);
+
+    $('btnFullscreen').addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', () => {
+      const on = !!document.fullscreenElement;
+      $('btnFullscreen').classList.toggle('active', on);
+      $('hudFsIcon').textContent = on ? '🗗' : '⛶';
+    });
 
     window.addEventListener('keydown', (e) => {
       if (activeGameId !== 'g8' || e.repeat) return;
