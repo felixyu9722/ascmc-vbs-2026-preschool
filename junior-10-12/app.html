@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>时光卷轴 · 上帝永不改变的救赎计划｜10–12岁主日学少年探险App</title>
+  <meta name="description" content="亚罗士打华人卫理公会 2026主日学生活营高年组（10-12岁）中英双语互动圣经探险App：旧约预言、耶稣降生、十字架救赎与复活，搭配12幕互动剧场与8款难度可调圣经游戏。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body class="lang-both">
+  <!-- Ambient Starry Sky Background -->
+  <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation & Explorer HUD -->
+  <header class="top-hud">
+    <div class="hud-inner">
+      <div class="brand-block" id="btnBrandHome" role="button" tabindex="0" aria-label="返回探险大厅">
+        <div class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="16" stroke="#f5b841" stroke-width="1.8" fill="rgba(245,184,65,0.12)" />
+            <path d="M18 6v24M10 14h16" stroke="#f5b841" stroke-width="2.6" stroke-linecap="round" />
+            <circle cx="18" cy="14" r="3" fill="#fef08a" />
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <div class="brand-main">
+            <span class="t-zh">时光卷轴 · 救赎蓝图</span>
+            <span class="t-en">Chronicles of Salvation</span>
+          </div>
+          <div class="brand-sub">
+            <span class="t-zh">亚罗士打卫理公会 · 2026 少年探险营 (10–12岁)</span>
+            <span class="t-en">Alor Setar Methodist · 2026 Preteen VBS (Ages 10–12)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <!-- Explorer XP & Badges Pill -->
+        <button class="hud-pill badge-pill" id="btnOpenBadges" type="button" title="查看探险勋章与证书">
+          <span class="pill-icon">🏆</span>
+          <span id="hudBadgeCount">0/12</span>
+          <span class="pill-sep">·</span>
+          <span id="hudXpCount">0 XP</span>
+        </button>
+
+        <!-- Language Switcher -->
+        <div class="segmented-group" role="group" aria-label="语言切换">
+          <button class="seg-btn" data-lang="zh" type="button">中文</button>
+          <button class="seg-btn active" data-lang="both" type="button">中+EN</button>
+          <button class="seg-btn" data-lang="en" type="button">EN</button>
+        </div>
+
+        <!-- Voice Speed -->
+        <button class="hud-pill" id="btnSpeedToggle" type="button" title="朗读语速">
+          <span>🎙️</span> <span id="hudSpeedLabel">1.0×</span>
+        </button>
+
+        <!-- BGM & SFX -->
+        <button class="hud-pill active" id="btnBgmToggle" type="button" title="背景史诗配乐">
+          <span id="hudBgmIcon">🎵</span>
+        </button>
+        <button class="hud-pill active" id="btnSfxToggle" type="button" title="互动音效">
+          <span id="hudSfxIcon">🔊</span>
+        </button>
+
+        <!-- Classroom Team PK Toggle -->
+        <button class="hud-pill pk-toggle-btn" id="btnTogglePk" type="button" title="开启教室分组 PK 计分板">
+          <span>👥</span>
+          <span class="t-zh">小组PK</span>
+          <span class="t-en">Team PK</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Section Tabs -->
+    <nav class="main-nav" aria-label="主导航">
+      <button class="nav-tab active" data-view="home" type="button">
+        <span class="nav-ico">🧭</span>
+        <span class="t-zh">探险大厅</span>
+        <span class="t-en">Camp Hub</span>
+      </button>
+      <button class="nav-tab" data-view="day1" type="button">
+        <span class="nav-ico">📜</span>
+        <span class="t-zh">第一天 · 旧约预言</span>
+        <span class="t-en">Day 1 · Prophecy</span>
+      </button>
+      <button class="nav-tab" data-view="day2" type="button">
+        <span class="nav-ico">⭐</span>
+        <span class="t-zh">第二天 · 耶稣降生</span>
+        <span class="t-en">Day 2 · Nativity</span>
+      </button>
+      <button class="nav-tab" data-view="day3" type="button">
+        <span class="nav-ico">✝️</span>
+        <span class="t-zh">第三天 · 救赎复活</span>
+        <span class="t-en">Day 3 · Salvation</span>
+      </button>
+      <button class="nav-tab" data-view="games" type="button">
+        <span class="nav-ico">🎮</span>
+        <span class="t-zh">8大闯关挑战</span>
+        <span class="t-en">8 Bible Quests</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Classroom Team PK Floating Scoreboard Drawer -->
+  <aside id="teamPkDrawer" class="team-pk-drawer hidden" aria-label="课堂小组PK计分板">
+    <div class="pk-header">
+      <div class="pk-title">
+        <span>⚔️</span>
+        <span class="t-zh">教室分组 PK 计分板（点击队名可修改）</span>
+        <span class="t-en">Classroom Team PK Scoreboard (Click name to edit)</span>
+      </div>
+      <div class="pk-actions">
+        <button class="pk-mini-btn" id="btnPkCount2" type="button">2队</button>
+        <button class="pk-mini-btn active" id="btnPkCount4" type="button">4队</button>
+        <button class="pk-mini-btn danger" id="btnPkReset" type="button">清零 Reset</button>
+        <button class="pk-mini-btn" id="btnPkClose" type="button">✕</button>
+      </div>
+    </div>
+    <div id="pkTeamsGrid" class="pk-teams-grid"></div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="app-shell">
+    <!-- ==================== VIEW 1: HOME DASHBOARD ==================== -->
+    <section id="view-home" class="app-view active">
+      <div class="hero-card">
+        <div class="hero-media">
+          <img src="images/00_hero_chronicles.jpg" alt="时光卷轴：上帝永不改变的救赎计划" class="hero-img" />
+          <div class="hero-scrim"></div>
+        </div>
+        <div class="hero-overlay">
+          <div class="hero-eyebrow">
+            <span class="t-zh">2026 主日学生活营 · 高年组 10–12 岁专属</span>
+            <span class="t-en">2026 VBS · PRETEEN EXPLORER EDITION (AGES 10–12)</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="t-zh">上帝永不改变的救赎计划</span>
+            <span class="t-en">God’s Unchanging Plan of Salvation</span>
+          </h1>
+          <p class="hero-desc">
+            <span class="t-zh">跨越千年时光卷轴！从旧约先知的精准预言、伯利恒的奇迹降生，到十字架的完全代赎与空坟墓的复活得胜——用思考、探索与闯关印证真神的话语！</span>
+            <span class="t-en">Journey across the centuries! From Old Testament prophecies and the miracle in Bethlehem to the Cross and the Empty Tomb — explore, verify Scripture, and conquer 8 multi-level Bible quests!</span>
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn-gold-primary" id="btnStartAdventure" type="button">
+              <span>📜</span>
+              <span class="t-zh">开启第一天探险</span>
+              <span class="t-en">Start Day 1 Quest</span>
+            </button>
+            <button class="btn-glass-secondary" id="btnJumpGames" type="button">
+              <span>🎮</span>
+              <span class="t-zh">直接进入 8 大闯关</span>
+              <span class="t-en">Explore 8 Games</span>
+            </button>
+            <button class="btn-glass-secondary" id="btnWelcomeVoice" type="button">
+              <span>🎙️</span>
+              <span class="t-zh">听营会语音欢迎</span>
+              <span class="t-en">Play Welcome</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Day Journey Cards -->
+      <div class="section-heading">
+        <h2>
+          <span class="t-zh">🗺️ 三天救赎蓝图主线（12幕沉浸互动剧场）</span>
+          <span class="t-en">🗺️ 3-Day Salvation Blueprint (12 Interactive Scenes)</span>
+        </h2>
+      </div>
+      <div class="days-grid">
+        <article class="day-mission-card day-1-card" data-jump-day="day1">
+          <div class="day-card-thumb">
+            <img src="images/d1_2_isaiah_scroll.jpg" alt="第一天 旧约预言" loading="lazy" />
+            <span class="day-badge">DAY 1 · BC 4000–400</span>
+            <span class="day-progress-pill" id="homeProgDay1">0/4</span>
+          </div>
+          <div class="day-card-body">
+            <h3>
+              <span class="t-zh">旧约：预言耶稣的诞生</span>
+              <span class="t-en">Old Testament: Prophecies of the Messiah</span>
+            </h3>
+            <p>
+              <span class="t-zh">伊甸曙光、以赛亚四尊称、弥迦伯利恒雷达定位与数学概率见证！</span>
+              <span class="t-en">Eden’s promise, Isaiah’s 4 royal titles, Micah’s Bethlehem pin &amp; probability evidence!</span>
+            </p>
+            <span class="card-enter-link">
+              <span class="t-zh">进入第 1 天探秘 →</span>
+              <span class="t-en">Enter Day 1 →</span>
+            </span>
+          </div>
+        </article>
+
+        <article class="day-mission-card day-2-card" data-jump-day="day2">
+          <div class="day-card-thumb">
+            <img src="images/d2_3_shepherds_glory.jpg" alt="第二天 耶稣诞生" loading="lazy" />
+            <span class="day-badge">DAY 2 · FULFILLED</span>
+            <span class="day-progress-pill" id="homeProgDay2">0/4</span>
+          </div>
+          <div class="day-card-body">
+            <h3>
+              <span class="t-zh">新约：耶稣的奇迹诞生</span>
+              <span class="t-en">New Testament: The Birth of Jesus</span>
+            </h3>
+            <p>
+              <span class="t-zh">加百列报喜、140公里人口普查路线、牧羊人荣光与博士三样预言礼物！</span>
+              <span class="t-en">Gabriel’s visit, the 140 km census journey, shepherds’ glory &amp; the Magi’s 3 prophetic gifts!</span>
+            </p>
+            <span class="card-enter-link">
+              <span class="t-zh">进入第 2 天探秘 →</span>
+              <span class="t-en">Enter Day 2 →</span>
+            </span>
+          </div>
+        </article>
+
+        <article class="day-mission-card day-3-card" data-jump-day="day3">
+          <div class="day-card-thumb">
+            <img src="images/d3_3_empty_tomb.jpg" alt="第三天 救赎与复活" loading="lazy" />
+            <span class="day-badge">DAY 3 · PAID IN FULL</span>
+            <span class="day-progress-pill" id="homeProgDay3">0/4</span>
+          </div>
+          <div class="day-card-body">
+            <h3>
+              <span class="t-zh">救赎计划：十字架与复活</span>
+              <span class="t-en">Salvation Plan: Cross &amp; Resurrection</span>
+            </h3>
+            <p>
+              <span class="t-zh">客西马尼顺服、罪债还清撕裂幔子、滚开墓石见证复活与个人回应证书！</span>
+              <span class="t-en">Gethsemane obedience, tearing the temple veil, rolling the tomb stone &amp; Explorer Certificate!</span>
+            </p>
+            <span class="card-enter-link">
+              <span class="t-zh">进入第 3 天探秘 →</span>
+              <span class="t-en">Enter Day 3 →</span>
+            </span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Quick Access 8 Games Overview -->
+      <div class="section-heading">
+        <h2>
+          <span class="t-zh">⚔️ 8 款可调难度少年挑战赛（Easy / Normal / Hard）</span>
+          <span class="t-en">⚔️ 8 Difficulty-Adjustable Preteen Challenges</span>
+        </h2>
+      </div>
+      <div id="homeGamesPreview" class="games-hub-grid"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: STORY THEATER (DAY 1/2/3) ==================== -->
+    <section id="view-story" class="app-view">
+      <div class="theater-topbar">
+        <div class="theater-day-meta">
+          <span id="storyDayBadge" class="day-chip">DAY 1</span>
+          <h2 id="storyDayTitle" class="theater-day-title"></h2>
+        </div>
+        <div id="storyStepper" class="story-stepper" role="tablist" aria-label="场景切换"></div>
+      </div>
+
+      <div class="theater-grid">
+        <!-- Left / Top Visual + Interactive Mission Column -->
+        <div class="theater-visual-col">
+          <div class="scene-visual-frame">
+            <img id="sceneImg" src="images/d1_1_eden_promise.jpg" alt="圣经场景插画" class="scene-img" />
+            <div class="scene-img-vignette"></div>
+            <div class="scene-ref-pill" id="sceneRefPill">创世记 3:15 · Genesis 3:15</div>
+            <div class="scene-status-badge hidden" id="sceneDoneBadge">✅ 已完成探索 · Completed</div>
+          </div>
+
+          <!-- Unique Interactive Mini-Experiment / Activity per Scene -->
+          <div class="parchment-card interactive-mission-box">
+            <div class="mission-box-header">
+              <span class="mission-spark">✨</span>
+              <span id="missionPromptTitle"></span>
+            </div>
+            <div id="sceneInteractiveZone" class="interactive-zone"></div>
+          </div>
+        </div>
+
+        <!-- Right / Bottom Narration, Scripture Comparison & Teacher Discussion -->
+        <div class="theater-info-col">
+          <div class="glass-card story-narration-card">
+            <div class="scene-kicker" id="sceneKicker"></div>
+            <h3 class="scene-heading" id="sceneHeading"></h3>
+
+            <!-- Narrator Audio Player Bar -->
+            <div class="narrator-bar">
+              <button class="btn-narrator-play" id="btnSceneVoice" type="button">
+                <span id="sceneVoiceIcon">▶️</span>
+                <span class="t-zh">真人双语朗读</span>
+                <span class="t-en">Play Narration</span>
+              </button>
+              <button class="btn-narrator-verse" id="btnVerseVoice" type="button">
+                <span>📖</span>
+                <span class="t-zh">聆听核心金句</span>
+                <span class="t-en">Hear Key Verse</span>
+              </button>
+            </div>
+
+            <div class="story-body-text" id="sceneStoryText"></div>
+
+            <!-- OT <-> NT Prophecy Comparison Card -->
+            <div class="scripture-compare-card" id="sceneScriptureBox"></div>
+
+            <!-- Collapsible Teacher Discussion Prompt -->
+            <details class="teacher-prompt-box" id="teacherPromptDetails">
+              <summary>
+                <span>👩‍🏫</span>
+                <span class="t-zh">老师/小组深度思考题（点击展开）</span>
+                <span class="t-en">Teacher / Small-Group Discussion Question</span>
+              </summary>
+              <div id="sceneTeacherPrompt" class="teacher-prompt-content"></div>
+            </details>
+
+            <!-- Prev / Next Navigation -->
+            <div class="theater-nav-footer">
+              <button class="btn-glass-secondary" id="btnPrevScene" type="button">
+                ← <span class="t-zh">上一幕</span><span class="t-en">Prev</span>
+              </button>
+              <button class="btn-gold-primary" id="btnNextScene" type="button">
+                <span class="t-zh">下一幕</span><span class="t-en">Next</span> →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: 8 GAMES ARENA ==================== -->
+    <section id="view-games" class="app-view">
+      <!-- Hub List -->
+      <div id="gamesHubPanel">
+        <div class="games-header-bar">
+          <div>
+            <h2>
+              <span class="t-zh">🎮 少年圣经挑战赛大厅</span>
+              <span class="t-en">🎮 Preteen Bible Quest Arena</span>
+            </h2>
+            <p class="muted-sub">
+              <span class="t-zh">每款游戏皆支持三级难度自由切换，完成挑战可解锁专属探险勋章与经验值！</span>
+              <span class="t-en">Every game supports 3 difficulty tiers. Complete quests to unlock metallic badges &amp; XP!</span>
+            </p>
+          </div>
+          <!-- Global Default Difficulty Picker -->
+          <div class="difficulty-selector" id="hubDiffSelector" role="group" aria-label="选择游戏难度">
+            <button class="diff-btn diff-easy" data-diff="easy" type="button">🟢 <span class="t-zh">探索者</span><span class="t-en">Easy</span></button>
+            <button class="diff-btn diff-normal active" data-diff="normal" type="button">🟡 <span class="t-zh">探险家</span><span class="t-en">Normal</span></button>
+            <button class="diff-btn diff-hard" data-diff="hard" type="button">🔴 <span class="t-zh">密码大师</span><span class="t-en">Hard</span></button>
+          </div>
+        </div>
+        <div id="gamesHubGrid" class="games-hub-grid"></div>
+      </div>
+
+      <!-- Active Game Stage -->
+      <div id="gameStagePanel" class="hidden">
+        <div class="stage-toolbar">
+          <button class="btn-glass-secondary" id="btnBackToGames" type="button">
+            ← <span class="t-zh">返回游戏大厅</span><span class="t-en">All Games</span>
+          </button>
+          <div class="stage-title-wrap">
+            <h2 id="activeGameTitle"></h2>
+            <button class="btn-mini-voice" id="btnGameIntroVoice" type="button" title="播放玩法语音">🔊</button>
+          </div>
+          <div class="difficulty-selector" id="stageDiffSelector" role="group" aria-label="切换当前游戏难度">
+            <button class="diff-btn diff-easy" data-diff="easy" type="button">🟢 Easy</button>
+            <button class="diff-btn diff-normal active" data-diff="normal" type="button">🟡 Normal</button>
+            <button class="diff-btn diff-hard" data-diff="hard" type="button">🔴 Hard</button>
+          </div>
+        </div>
+        <div id="gameCanvasMount" class="game-stage-mount"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Explorer Badge Vault & Printable Certificate Modal -->
+  <div id="badgeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="badgeModalTitle">
+    <div class="modal-card badge-modal-card">
+      <div class="modal-header">
+        <h2 id="badgeModalTitle">
+          <span>🏆</span>
+          <span class="t-zh">少年探险家勋章馆与专属证书</span>
+          <span class="t-en">Preteen Explorer Badge Vault &amp; Certificate</span>
+        </h2>
+        <button class="modal-close-btn" id="btnCloseBadgeModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="explorer-stats-banner">
+          <div class="stat-tile">
+            <div class="stat-val" id="modalXpVal">0</div>
+            <div class="stat-lbl"><span class="t-zh">探险经验 XP</span><span class="t-en">Explorer XP</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-val" id="modalBadgeVal">0 / 12</div>
+            <div class="stat-lbl"><span class="t-zh">已解锁勋章</span><span class="t-en">Badges Earned</span></div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-val" id="modalRankVal">见习探险员</div>
+            <div class="stat-lbl"><span class="t-zh">当前称号</span><span class="t-en">Current Rank</span></div>
+          </div>
+        </div>
+
+        <div id="badgesGrid" class="badges-grid"></div>
+
+        <!-- Certificate Generator -->
+        <div class="cert-box" id="printableCertificate">
+          <div class="cert-inner">
+            <div class="cert-kicker">ALOR SETAR CHINESE METHODIST CHURCH · 2026 VBS</div>
+            <h3 class="cert-title">
+              <span class="t-zh">时光卷轴 · 救赎蓝图少年探险证书</span>
+              <span class="t-en">Chronicles of Salvation Explorer Certificate</span>
+            </h3>
+            <p class="cert-line">
+              <span class="t-zh">兹证明探险家</span> <span class="t-en">Awarded to Explorer</span>
+            </p>
+            <input type="text" id="certNameInput" class="cert-name-input" placeholder="输入你的名字 / Enter Your Name" maxlength="32" />
+            <p class="cert-promise">
+              <span class="t-zh">已用心探索旧约预言、主耶稣降生、十字架代赎与空坟墓复活的真理，印证上帝永不改变的救赎计划！</span>
+              <span class="t-en">Has explored Old Testament prophecies, the birth of Jesus, the Cross, and the Resurrection — witnessing God’s unchanging plan of salvation!</span>
+            </p>
+            <div class="cert-meta-row">
+              <span id="certStatsLine">🏆 0/12 勋章 · ⚡ 0 XP</span>
+              <span>2026 年 12 月 · 亚罗士打华人卫理公会主日学</span>
+            </div>
+          </div>
+        </div>
+        <div class="cert-actions-row">
+          <button class="btn-gold-primary" id="btnPrintCert" type="button">
+            🖨️ <span class="t-zh">打印 / 保存探险证书</span><span class="t-en">Print / Save Certificate</span>
+          </button>
+          <button class="btn-glass-secondary danger-outline" id="btnResetProgress" type="button">
+            🔄 <span class="t-zh">重置个人进度</span><span class="t-en">Reset Progress</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Celebration Notification -->
+  <div id="toastBanner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>💝 Felix Yu 爱心制作 · 2026年12月 ｜ 无版权限制，欢迎各教会主日学自由使用与分享，愿一切荣耀归于上帝！</p>
+    <p class="footer-en">Crafted with love by Felix Yu · Dec 2026 | Free &amp; Open for Churches &amp; Sunday Schools Everywhere. Soli Deo Gloria!</p>
+  </footer>
+
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

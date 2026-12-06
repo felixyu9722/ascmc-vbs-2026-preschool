@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <radialGradient id="parch" cx="52%" cy="46%" r="72%">
+      <stop offset="0%" stop-color="#f8edd1"/>
+      <stop offset="68%" stop-color="#e8d29f"/>
+      <stop offset="100%" stop-color="#cfa968"/>
+    </radialGradient>
+    <linearGradient id="sea" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2b5278"/>
+      <stop offset="70%" stop-color="#47749b"/>
+      <stop offset="100%" stop-color="#7ca4bf"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3c7399"/>
+      <stop offset="100%" stop-color="#255070"/>
+    </linearGradient>
+    <linearGradient id="hills" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d4b475"/>
+      <stop offset="100%" stop-color="#b58d4f"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Antique Parchment Base -->
+  <rect width="960" height="540" fill="url(#parch)"/>
+
+  <!-- Subtle Cartographic Grid Lines -->
+  <g stroke="#9b7840" stroke-opacity="0.16" stroke-width="1">
+    <line x1="0" y1="90" x2="960" y2="90"/><line x1="0" y1="180" x2="960" y2="180"/>
+    <line x1="0" y1="270" x2="960" y2="270"/><line x1="0" y1="360" x2="960" y2="360"/>
+    <line x1="0" y1="450" x2="960" y2="450"/>
+    <line x1="160" y1="0" x2="160" y2="540"/><line x1="320" y1="0" x2="320" y2="540"/>
+    <line x1="480" y1="0" x2="480" y2="540"/><line x1="640" y1="0" x2="640" y2="540"/>
+    <line x1="800" y1="0" x2="800" y2="540"/>
+  </g>
+
+  <!-- Mediterranean Sea (West Coast) -->
+  <path d="M0,0 L285,0 C272,62 252,112 238,162 C226,204 218,246 196,304 C174,362 145,425 112,540 L0,540 Z" fill="url(#sea)"/>
+  <!-- Shoreline ripple lines -->
+  <path d="M294,0 C281,62 261,112 247,162 C235,204 227,246 205,304 C183,362 154,425 121,540" fill="none" stroke="#856534" stroke-width="2" stroke-opacity="0.45"/>
+  <path d="M275,0 C262,62 242,112 228,162 C216,204 208,246 186,304 C164,362 135,425 102,540" fill="none" stroke="#dbeafe" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="6 6"/>
+
+  <!-- Sea of Galilee (Upper East) -->
+  <path d="M675,78 C705,72 722,102 716,132 C710,162 690,178 672,172 C652,165 646,134 654,104 C658,88 665,80 675,78 Z" fill="url(#lake)" stroke="#6d5026" stroke-width="1.8"/>
+
+  <!-- Winding Jordan River -->
+  <path d="M684,173 C678,205 696,225 685,255 C673,286 694,308 682,340 C674,362 686,380 680,398" fill="none" stroke="#3c7399" stroke-width="7" stroke-linecap="round"/>
+  <path d="M684,173 C678,205 696,225 685,255 C673,286 694,308 682,340 C674,362 686,380 680,398" fill="none" stroke="#93c5fd" stroke-width="2" stroke-opacity="0.55" stroke-linecap="round"/>
+
+  <!-- Dead Sea (Lower East) -->
+  <path d="M666,396 C698,390 726,412 724,458 C722,495 708,526 680,532 C652,535 642,502 646,456 C649,422 652,400 666,396 Z" fill="url(#lake)" stroke="#6d5026" stroke-width="2"/>
+
+  <!-- Illustrated Galilean & Judean Mountain Ridges -->
+  <g fill="url(#hills)" stroke="#7c5a28" stroke-width="1.4" opacity="0.88">
+    <!-- Northern Galilee Hills -->
+    <path d="M360,145 Q395,105 435,145 Z"/>
+    <path d="M415,152 Q458,108 502,152 Z"/>
+    <path d="M510,126 Q545,92 580,126 Z"/>
+    <!-- Central Samaria Hills -->
+    <path d="M400,255 Q448,208 498,255 Z"/>
+    <path d="M465,270 Q512,226 558,270 Z"/>
+    <!-- Judean Highlands around Jerusalem & Bethlehem -->
+    <path d="M395,365 Q446,312 496,365 Z"/>
+    <path d="M462,382 Q516,328 572,382 Z"/>
+    <path d="M410,455 Q465,406 520,455 Z"/>
+    <!-- Eastern Moab Hills -->
+    <path d="M770,190 Q820,136 872,190 Z"/>
+    <path d="M765,330 Q822,272 885,330 Z"/>
+    <path d="M775,460 Q835,404 895,460 Z"/>
+  </g>
+
+  <!-- Ancient Dotted Pilgrimage Route (Nazareth -> Jerusalem -> Bethlehem) -->
+  <path d="M476,142 C495,198 518,255 516,328 C515,368 492,402 478,432" fill="none" stroke="#8c2d19" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round" opacity="0.72"/>
+
+  <!-- Miniature Architectural Landmarks (Zero Text!) -->
+  <!-- 1. Nazareth Village (North) ~ x=475, y=138 -->
+  <g transform="translate(454,116)">
+    <rect x="8" y="16" width="16" height="12" fill="#f5e6c8" stroke="#6b4b22" stroke-width="1.5"/>
+    <path d="M5,16 L16,7 L27,16 Z" fill="#b45309" stroke="#6b4b22" stroke-width="1.3"/>
+    <rect x="24" y="19" width="13" height="9" fill="#f5e6c8" stroke="#6b4b22" stroke-width="1.4"/>
+    <circle cx="4" cy="21" r="5" fill="#4d7c0f" opacity="0.85"/>
+  </g>
+
+  <!-- 2. Jerusalem Walled City & Golden Temple (Center) ~ x=512, y=338 -->
+  <g transform="translate(486,306)" filter="url(#softGlow)">
+    <rect x="4" y="22" width="46" height="22" rx="2" fill="#e7d4ab" stroke="#6b4b22" stroke-width="1.8"/>
+    <path d="M4,22 L4,16 L10,16 L10,20 L16,20 L16,16 L22,16 L22,20 L32,20 L32,16 L38,16 L38,20 L44,20 L44,16 L50,16 L50,22" fill="#d8bf8c" stroke="#6b4b22" stroke-width="1.4"/>
+    <rect x="16" y="7" width="22" height="17" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+    <path d="M18,7 Q27,-5 36,7 Z" fill="#f5b841" stroke="#92400e" stroke-width="1.5"/>
+    <rect x="24" y="31" width="7" height="13" rx="3" fill="#5c3d1e"/>
+  </g>
+
+  <!-- 3. Mount of Olives / Gethsemane Olive Grove (Just East of Jerusalem) ~ x=582, y=342 -->
+  <g transform="translate(566,326)">
+    <ellipse cx="14" cy="14" rx="11" ry="8" fill="#4d7c0f" stroke="#365314" stroke-width="1.4"/>
+    <ellipse cx="26" cy="16" rx="9" ry="7" fill="#65a30d" stroke="#365314" stroke-width="1.4"/>
+    <line x1="14" y1="22" x2="14" y2="29" stroke="#5c3d1e" stroke-width="2.5"/>
+    <line x1="26" y1="23" x2="26" y2="29" stroke="#5c3d1e" stroke-width="2.2"/>
+  </g>
+
+  <!-- 4. Golgotha & Garden Tomb Ridge (Just NW of Jerusalem) ~ x=438, y=306 -->
+  <g transform="translate(422,286)">
+    <path d="M0,26 Q18,8 36,26 Z" fill="#a88b5a" stroke="#5c3d1e" stroke-width="1.5"/>
+    <line x1="18" y1="2" x2="18" y2="18" stroke="#5c2114" stroke-width="2.6"/>
+    <line x1="12" y1="7" x2="24" y2="7" stroke="#5c2114" stroke-width="2.2"/>
+  </g>
+
+  <!-- 5. Bethlehem Star Town (South of Jerusalem) ~ x=478, y=432 -->
+  <g transform="translate(458,412)">
+    <rect x="6" y="16" width="16" height="12" fill="#f7ead0" stroke="#6b4b22" stroke-width="1.5"/>
+    <path d="M6,16 Q14,8 22,16 Z" fill="#d97706" stroke="#6b4b22" stroke-width="1.3"/>
+    <rect x="22" y="19" width="14" height="9" fill="#f7ead0" stroke="#6b4b22" stroke-width="1.4"/>
+    <!-- Tiny Star Crest above Bethlehem -->
+    <path d="M16,-4 L18,2 L24,4 L18,6 L16,12 L14,6 L8,4 L14,2 Z" fill="#f5b841" stroke="#92400e" stroke-width="0.9"/>
+  </g>
+
+  <!-- Ornate Compass Rose (Lower Left in Mediterranean Sea - Zero Letters!) -->
+  <g transform="translate(88,448)" opacity="0.88">
+    <circle cx="0" cy="0" r="38" fill="none" stroke="#f5d07a" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="31" fill="none" stroke="#f5d07a" stroke-width="1" stroke-dasharray="3 3"/>
+    <polygon points="0,-34 7,-7 34,0 7,7 0,34 -7,7 -34,0 -7,-7" fill="#f5b841" stroke="#78350f" stroke-width="1.2"/>
+    <polygon points="0,-24 4,-4 24,0 4,4 0,24 -4,4 -24,0 -4,-4" fill="#fef3c7" transform="rotate(45)"/>
+    <circle cx="0" cy="0" r="5" fill="#78350f"/>
+  </g>
+
+  <!-- Decorative Antique Double Border Frame -->
+  <rect x="10" y="10" width="940" height="520" rx="8" fill="none" stroke="#7c5624" stroke-width="3" stroke-opacity="0.72"/>
+  <rect x="17" y="17" width="926" height="506" rx="5" fill="none" stroke="#7c5624" stroke-width="1" stroke-opacity="0.5"/>
+</svg>
