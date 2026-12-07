@@ -2602,8 +2602,25 @@
     });
   }
 
+  function setHudToolsOpen(open) {
+    const panel = $('hudControlsPanel');
+    const btn = $('btnToggleHudTools');
+    if (!panel || !btn) return;
+    panel.classList.toggle('collapsed', !open);
+    btn.classList.toggle('active', open);
+    btn.setAttribute('aria-expanded', String(open));
+    $('hudToolsZh').textContent = open ? '收起功能' : '功能选单';
+    $('hudToolsEn').textContent = open ? 'Hide Tools' : 'Tools';
+    $('hudToolsChev').textContent = open ? '▴' : '▾';
+  }
+
   function bindGlobalEvents() {
     $('btnBrandHome').addEventListener('click', () => switchView('home'));
+    $('btnToggleHudTools').addEventListener('click', () => {
+      const isHidden = $('hudControlsPanel').classList.contains('collapsed');
+      if (window.JuniorAudio) window.JuniorAudio.sfx.click();
+      setHudToolsOpen(isHidden);
+    });
     $('btnStartAdventure').addEventListener('click', () => switchView('day1'));
     $('btnJumpGames').addEventListener('click', () => switchView('games'));
     $('btnWelcomeVoice').addEventListener('click', () => VoicePlayer.play('welcome'));
@@ -2654,7 +2671,10 @@
       const drawer = $('teamPkDrawer');
       const hidden = drawer.classList.toggle('hidden');
       $('btnTogglePk').classList.toggle('active', !hidden);
-      if (!hidden) renderTeamPk();
+      if (!hidden) {
+        renderTeamPk();
+        if (window.innerWidth <= 768) setHudToolsOpen(false);
+      }
     });
     $('btnPkClose').addEventListener('click', () => {
       $('teamPkDrawer').classList.add('hidden');
@@ -2709,7 +2729,10 @@
       if (meta) VoicePlayer.play(meta.introClip);
     });
 
-    $('btnOpenBadges').addEventListener('click', openBadgeModal);
+    $('btnOpenBadges').addEventListener('click', () => {
+      if (window.innerWidth <= 768) setHudToolsOpen(false);
+      openBadgeModal();
+    });
     $('btnCloseBadgeModal').addEventListener('click', () => $('badgeModal').classList.add('hidden'));
     $('badgeModal').addEventListener('click', (e) => { if (e.target.id === 'badgeModal') $('badgeModal').classList.add('hidden'); });
     $('certNameInput').addEventListener('input', (e) => { state.explorerName = e.target.value; saveState(); });
@@ -2718,6 +2741,7 @@
 
     // Lucky Spinner & Fullscreen events
     $('btnOpenSpinner').addEventListener('click', () => {
+      if (window.innerWidth <= 768) setHudToolsOpen(false);
       $('spinnerModal').classList.remove('hidden');
       drawSpinnerWheel();
       renderSpinHistory();

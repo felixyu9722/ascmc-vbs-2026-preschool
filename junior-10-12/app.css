@@ -164,10 +164,17 @@ body.lang-both .t-en {
   margin: 0 auto;
   padding: 9px 16px 7px;
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.hud-brand-bar {
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  flex-wrap: wrap;
+  width: 100%;
 }
 
 .brand-block {
@@ -175,6 +182,7 @@ body.lang-both .t-en {
   align-items: center;
   gap: 10px;
   cursor: pointer;
+  min-width: 0;
 }
 .brand-crest { width: 40px; height: 40px; flex-shrink: 0; }
 .brand-main {
@@ -190,11 +198,46 @@ body.lang-both .t-en {
 }
 .brand-sub { font-size: 0.72rem; color: var(--text-muted); }
 
+.hud-tools-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(245, 184, 65, 0.52);
+  background: linear-gradient(145deg, rgba(24, 44, 88, 0.92), rgba(13, 25, 54, 0.92));
+  color: #fef08a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.16s, border-color 0.16s, background 0.16s;
+}
+.hud-tools-toggle:hover {
+  border-color: var(--gold-bright);
+  transform: translateY(-1px);
+}
+.hud-tools-toggle.active {
+  background: linear-gradient(135deg, rgba(245, 184, 65, 0.28), rgba(217, 119, 6, 0.22));
+  border-color: var(--gold-bright);
+}
+.tools-chevron {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
 .hud-controls {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(245, 184, 65, 0.24);
+  animation: fadeInUp 0.18s ease;
+}
+.hud-controls.collapsed {
+  display: none !important;
 }
 
 .hud-pill {
@@ -384,13 +427,26 @@ body.lang-both .t-en {
 .main-nav {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 6px 16px 8px;
+  padding: 6px 16px 9px;
   display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
+  flex-direction: column;
+  gap: 7px;
 }
-.main-nav::-webkit-scrollbar { display: none; }
+.nav-primary-row,
+.nav-days-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.day-text-tab {
+  justify-content: center;
+  text-align: center;
+}
+.day-text-tab .bi-stack {
+  align-items: center;
+  text-align: center;
+}
 
 .nav-tab {
   display: inline-flex;
@@ -2329,35 +2385,39 @@ body.lang-both .t-en {
   .desk-only { display: none !important; }
   #btnFullscreen { display: none !important; }
 
-  /* 1. Compact Symmetrical Top Header (Scrolls Away Smoothly) */
+  /* 1. Compact Top Brand Bar + Collapsible Utility Panel */
   .hud-inner {
-    padding: 8px 12px 6px;
-    flex-direction: column;
-    align-items: stretch;
+    padding: 8px 12px 7px;
     gap: 8px;
   }
   .brand-block {
-    gap: 9px;
+    gap: 8px;
   }
   .brand-crest {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
   }
   .brand-main {
-    font-size: 0.96rem;
+    font-size: 0.94rem;
   }
   .brand-main .t-en {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
   }
   .brand-sub {
-    font-size: 0.66rem;
-    line-height: 1.25;
+    font-size: 0.64rem;
+    line-height: 1.2;
   }
   body.lang-both .brand-sub .t-en {
     display: none !important;
   }
+  .hud-tools-toggle {
+    padding: 5px 10px;
+    border-radius: 11px;
+    gap: 5px;
+    font-size: 0.72rem;
+  }
 
-  /* 12-Column Flush Utility Grid:
+  /* 12-Column Flush Utility Grid (Hidden Until Toggled Open):
      Row 1 = Lang (5) + Speed (3) + BGM (2) + SFX (2)
      Row 2 = Badges (3) + Team PK (3) + Spinner (3) + Portal (3) */
   .hud-controls {
@@ -2365,6 +2425,7 @@ body.lang-both .t-en {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 6px;
     width: 100%;
+    padding-top: 8px;
   }
   .segmented-group {
     grid-column: span 5;
@@ -2425,42 +2486,62 @@ body.lang-both .t-en {
     display: none;
   }
 
-  /* 2. Sleek 5-Column Sticky Bottom-Style Top Navigation Bar */
-  .main-nav {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 5px;
-    padding: 6px 10px 7px;
-    overflow-x: visible;
+  /* 2. Two-Row Mobile Navigation:
+     Row 1 = Camp Hub + 8 Quests (2 equal columns)
+     Row 2 = Day 1, Day 2, Day 3 Pure Text Buttons (3 equal columns, NO emoji) */
+  .main-nav-shell {
+    position: relative;
   }
-  .nav-tab {
-    flex-direction: column;
+  .main-nav {
+    padding: 6px 12px 9px;
+    gap: 6px;
+  }
+  .nav-primary-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    width: 100%;
+  }
+  .nav-primary-row .nav-tab {
+    flex-direction: row;
     justify-content: center;
     align-items: center;
-    gap: 2px;
-    padding: 5px 3px;
+    gap: 7px;
+    padding: 7px 10px;
     border-radius: 11px;
-    font-size: 0.72rem;
-    text-align: center;
-    white-space: normal;
+    font-size: 0.8rem;
   }
-  .nav-tab .nav-ico {
+  .nav-primary-row .nav-ico {
     font-size: 1.05rem;
     line-height: 1;
   }
-  .nav-tab .bi-stack {
+  .nav-days-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+  .day-text-tab {
+    justify-content: center;
+    align-items: center;
+    padding: 7px 6px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    white-space: normal;
+  }
+  .day-text-tab .bi-stack {
     align-items: center;
     text-align: center;
-    line-height: 1.15;
+    line-height: 1.18;
   }
-  .nav-tab .t-en {
-    font-size: 0.62rem !important;
+  .day-text-tab .t-en {
+    font-size: 0.66rem !important;
     margin-top: 1px !important;
   }
 
   /* Team PK Floating Drawer */
   .team-pk-drawer {
-    top: 60px;
+    top: 8px;
     margin: 8px 10px 0;
     padding: 10px 12px;
   }
@@ -2798,6 +2879,9 @@ body.lang-both .t-en {
     padding: 5px 7px;
     gap: 5px;
   }
+  .match-col-title > span:first-child {
+    display: none;
+  }
   .evidence-thumb {
     display: none;
   }
@@ -2809,9 +2893,12 @@ body.lang-both .t-en {
     border-width: 1.5px;
   }
   .evidence-ref {
+    display: inline-block;
+    border-radius: 6px;
+    line-height: 1.25;
     font-size: 0.59rem;
-    padding: 1px 5px;
-    margin-bottom: 2px;
+    padding: 2px 5px;
+    margin-bottom: 3px;
   }
   .port-dot {
     width: 10px;
