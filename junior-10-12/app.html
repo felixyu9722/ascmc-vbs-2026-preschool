@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="app.css" />
+  <link rel="stylesheet" href="app.css?v=6" />
 </head>
 <body class="lang-both">
   <!-- Cosmic Nebula, Astrolabe & Shooting-Star Background -->
@@ -43,9 +43,11 @@
         <!-- Explorer XP & Badges Pill -->
         <button class="hud-pill badge-pill" id="btnOpenBadges" type="button" title="查看探险勋章与证书">
           <span class="pill-icon">🏆</span>
-          <span id="hudBadgeCount">0/12</span>
-          <span class="pill-sep">·</span>
-          <span id="hudXpCount">0 XP</span>
+          <span class="badge-pill-stats">
+            <span id="hudBadgeCount">0/12</span>
+            <span class="pill-sep">·</span>
+            <span id="hudXpCount">0 XP</span>
+          </span>
         </button>
 
         <!-- Language Switcher -->
@@ -101,46 +103,48 @@
         </a>
       </div>
     </div>
+  </header>
 
-    <!-- Primary Section Tabs -->
+  <!-- Primary Section Tabs (Sticky on Mobile & Desktop) -->
+  <div class="main-nav-shell">
     <nav class="main-nav" aria-label="主导航">
       <button class="nav-tab active" data-view="home" type="button">
         <span class="nav-ico">🧭</span>
         <span class="bi-stack">
           <span class="t-zh">探险大厅</span>
-          <span class="t-en">Camp Hub</span>
+          <span class="t-en"><span class="desk-only">Camp </span>Hub</span>
         </span>
       </button>
       <button class="nav-tab" data-view="day1" type="button">
         <span class="nav-ico">📜</span>
         <span class="bi-stack">
-          <span class="t-zh">第一天 · 旧约预言</span>
-          <span class="t-en">Day 1 · Prophecy</span>
+          <span class="t-zh">第一天<span class="desk-only"> · 旧约预言</span></span>
+          <span class="t-en">Day 1<span class="desk-only"> · Prophecy</span></span>
         </span>
       </button>
       <button class="nav-tab" data-view="day2" type="button">
         <span class="nav-ico">⭐</span>
         <span class="bi-stack">
-          <span class="t-zh">第二天 · 耶稣降生</span>
-          <span class="t-en">Day 2 · Nativity</span>
+          <span class="t-zh">第二天<span class="desk-only"> · 耶稣降生</span></span>
+          <span class="t-en">Day 2<span class="desk-only"> · Nativity</span></span>
         </span>
       </button>
       <button class="nav-tab" data-view="day3" type="button">
         <span class="nav-ico">✝️</span>
         <span class="bi-stack">
-          <span class="t-zh">第三天 · 救赎复活</span>
-          <span class="t-en">Day 3 · Salvation</span>
+          <span class="t-zh">第三天<span class="desk-only"> · 救赎复活</span></span>
+          <span class="t-en">Day 3<span class="desk-only"> · Salvation</span></span>
         </span>
       </button>
       <button class="nav-tab" data-view="games" type="button">
         <span class="nav-ico">🎮</span>
         <span class="bi-stack">
-          <span class="t-zh">8大闯关挑战</span>
-          <span class="t-en">8 Bible Quests</span>
+          <span class="t-zh">8大闯关<span class="desk-only">挑战</span></span>
+          <span class="t-en"><span class="desk-only">8 Bible </span>Quests</span>
         </span>
       </button>
     </nav>
-  </header>
+  </div>
 
   <!-- Classroom Team PK Floating Scoreboard Drawer -->
   <aside id="teamPkDrawer" class="team-pk-drawer hidden" aria-label="课堂小组PK计分板">
@@ -630,7 +634,7 @@
     <p class="footer-en">Crafted with love by Felix Yu · Dec 2026 | Free &amp; Open for Churches &amp; Sunday Schools Everywhere. Soli Deo Gloria!</p>
   </footer>
 
-  <script src="audio.js"></script>
-  <script src="app.js"></script>
+  <script src="audio.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

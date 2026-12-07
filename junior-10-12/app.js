@@ -2094,20 +2094,18 @@
             }).join('')}
           </div>
 
-          <div style="display:flex;flex-direction:column;gap:12px;">
-            <div class="parchment-card" style="margin-top:0;">
-              <div class="mission-box-header"><span>🔭</span> ${bi('探险望远镜当前任务：', 'Spyglass Target Clue:')}</div>
-              <div style="font-weight:800;font-size:0.92rem;">${bi(target.clueZh, target.clueEn)}</div>
-            </div>
-            ${lastCard ? `
-              <div class="map-postcard">
-                <img src="${lastCard.img}" alt="${lastCard.zh}" />
-                <div class="map-postcard-body">
-                  <div style="font-weight:900;color:#7c2d12;margin-bottom:4px;">✅ ${bi(`已收集明信片：${lastCard.zh}`, `Postcard Collected: ${lastCard.en}`)}</div>
-                  <div style="font-size:0.8rem;color:#3f2f19;">${bi(lastCard.clueZh, lastCard.clueEn)}</div>
-                </div>
-              </div>` : ''}
+          <div class="parchment-card map-clue-card">
+            <div class="mission-box-header"><span>🔭</span> ${bi('探险望远镜当前任务：', 'Spyglass Target Clue:')}</div>
+            <div style="font-weight:800;font-size:0.92rem;">${bi(target.clueZh, target.clueEn)}</div>
           </div>
+          ${lastCard ? `
+            <div class="map-postcard">
+              <img src="${lastCard.img}" alt="${lastCard.zh}" />
+              <div class="map-postcard-body">
+                <div style="font-weight:900;color:#7c2d12;margin-bottom:4px;">✅ ${bi(`已收集明信片：${lastCard.zh}`, `Postcard Collected: ${lastCard.en}`)}</div>
+                <div style="font-size:0.8rem;color:#3f2f19;">${bi(lastCard.clueZh, lastCard.clueEn)}</div>
+              </div>
+            </div>` : ''}
         </div>`;
 
       mount.querySelectorAll('.map-pin-btn').forEach(btn => {
@@ -2269,7 +2267,8 @@
             }).join('')}
           </div>` : ''}
 
-        <div class="piano-scroll-wrap">
+        <div class="piano-touch-hint">↔ 左右滑动琴键 · Swipe keys horizontally</div>
+        <div class="piano-scroll-wrap" id="g8PianoScroll">
           <div class="piano-keyboard">
             ${keys.map((k, idx) => `
               <button class="piano-key ${idx === targetKeyIdx ? 'target-glow' : ''}" data-kidx="${idx}" type="button">
@@ -2282,6 +2281,21 @@
         <div style="margin-top:10px;font-size:0.84rem;color:#cbd5e1;text-align:center;">
           📖 ${freePlay ? bi('「你们要向耶和华唱新歌！」——诗篇 96:1', '“Sing to the Lord a new song!” — Psalm 96:1') : bi(activeSong.ref, activeSong.refEn)}
         </div>`;
+
+      requestAnimationFrame(() => {
+        const wrap = $('g8PianoScroll');
+        const glowKey = wrap && wrap.querySelector('.piano-key.target-glow');
+        if (wrap && glowKey && wrap.scrollWidth > wrap.clientWidth) {
+          const targetLeft = glowKey.offsetLeft - (wrap.clientWidth / 2) + (glowKey.clientWidth / 2);
+          wrap.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+        const hw = mount.querySelector('.rhythm-highway');
+        const curGem = hw && hw.querySelector('.note-gem.current');
+        if (hw && curGem && hw.scrollWidth > hw.clientWidth) {
+          const gemLeft = curGem.offsetLeft - (hw.clientWidth / 2) + (curGem.clientWidth / 2);
+          hw.scrollTo({ left: Math.max(0, gemLeft), behavior: 'smooth' });
+        }
+      });
 
       mount.querySelectorAll('.piano-song-btn').forEach(btn => {
         btn.addEventListener('click', () => {

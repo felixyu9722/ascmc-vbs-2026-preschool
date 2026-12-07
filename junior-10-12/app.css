@@ -111,9 +111,28 @@ html, body {
 .bi-stack {
   display: inline-flex;
   flex-direction: column;
-  align-items: inherit;
-  line-height: 1.26;
-  text-align: inherit;
+  align-items: flex-start;
+  line-height: 1.25;
+  text-align: left;
+}
+.victory-panel .bi-stack,
+.spinner-winner-box .bi-stack,
+.badge-item .bi-stack,
+.stat-tile .bi-stack,
+.fx-sky-crest .bi-stack,
+.fx-scroll-inscription .bi-stack,
+.fx-medallion .bi-stack,
+.fx-radar-label .bi-stack,
+.fx-tomb-boulder .bi-stack,
+.toast-banner .bi-stack,
+.portal-slot .bi-stack {
+  align-items: center;
+  text-align: center;
+}
+.badge-pill-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 body.lang-zh .t-en { display: none !important; }
 body.lang-en .t-zh { display: none !important; }
@@ -134,13 +153,10 @@ body.lang-both .t-en {
 
 /* ==================== TOP HUD & NAVIGATION ==================== */
 .top-hud {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: rgba(8, 16, 36, 0.9);
+  position: relative;
+  z-index: 41;
+  background: rgba(8, 16, 36, 0.92);
   backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--gold-dim);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
 }
 
 .hud-inner {
@@ -355,10 +371,20 @@ body.lang-both .t-en {
   color: #0b1326;
 }
 
+.main-nav-shell {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(8, 16, 36, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--gold-dim);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42);
+}
+
 .main-nav {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 0 16px 8px;
+  padding: 6px 16px 8px;
   display: flex;
   gap: 8px;
   overflow-x: auto;
@@ -394,7 +420,7 @@ body.lang-both .t-en {
 /* ==================== CLASSROOM TEAM PK DRAWER ==================== */
 .team-pk-drawer {
   position: sticky;
-  top: 112px;
+  top: 64px;
   z-index: 35;
   max-width: 1208px;
   margin: 10px auto 0;
@@ -1404,8 +1430,8 @@ body.lang-both .t-en {
 }
 .detective-mid-spacer { width: 84px; }
 @media (max-width: 780px) {
-  .detective-board { grid-template-columns: 1fr; gap: 16px; }
-  .detective-mid-spacer, .detective-svg-layer { display: none; }
+  .detective-board { grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr); gap: 0; }
+  .detective-mid-spacer { width: 26px; }
 }
 .match-col-title {
   display: flex;
@@ -1772,7 +1798,7 @@ body.lang-both .t-en {
   border-color: #fef08a;
   box-shadow: 0 0 16px #10b981;
 }
-.vault- bolt.active {
+.vault-bolt.active {
   border-color: #fde047;
   box-shadow: 0 0 14px #fde047;
 }
@@ -1905,10 +1931,26 @@ body.lang-both .t-en {
 .map-explorer-layout {
   display: grid;
   grid-template-columns: 1.35fr 0.65fr;
-  gap: 16px;
+  gap: 14px;
   align-items: start;
 }
-@media (max-width: 900px) { .map-explorer-layout { grid-template-columns: 1fr; } }
+.map-quest-wrap {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+.map-clue-card {
+  grid-column: 2;
+  margin-top: 0 !important;
+}
+.map-postcard {
+  grid-column: 2;
+}
+@media (max-width: 900px) {
+  .map-explorer-layout { grid-template-columns: 1fr; gap: 12px; }
+  .map-clue-card { grid-column: 1; grid-row: auto; order: 1; }
+  .map-quest-wrap { grid-column: 1; grid-row: auto; order: 2; }
+  .map-postcard { grid-column: 1; grid-row: auto; order: 3; }
+}
 .map-quest-wrap {
   position: relative;
   border-radius: 18px;
@@ -2265,12 +2307,876 @@ body.lang-both .t-en {
 .app-footer p { margin: 3px 0; }
 .footer-en { font-size: 0.75rem; opacity: 0.78; }
 
+.piano-touch-hint {
+  display: none;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #93c5fd;
+  text-align: right;
+  margin-bottom: 5px;
+}
+
 @media print {
   body * { visibility: hidden; }
   #printableCertificate, #printableCertificate * { visibility: visible; }
   #printableCertificate { position: fixed; inset: 20px; margin: auto; height: fit-content; }
 }
-@media (max-width: 640px) {
-  .hero-overlay { padding: 20px; }
-  .explorer-stats-banner { grid-template-columns: 1fr; }
+
+/* ============================================================================
+   COMPREHENSIVE MOBILE & SMALL-SCREEN RESPONSIVE OVERHAUL (320px–768px)
+   ============================================================================ */
+@media (max-width: 768px) {
+  .desk-only { display: none !important; }
+  #btnFullscreen { display: none !important; }
+
+  /* 1. Compact Symmetrical Top Header (Scrolls Away Smoothly) */
+  .hud-inner {
+    padding: 8px 12px 6px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .brand-block {
+    gap: 9px;
+  }
+  .brand-crest {
+    width: 34px;
+    height: 34px;
+  }
+  .brand-main {
+    font-size: 0.96rem;
+  }
+  .brand-main .t-en {
+    font-size: 0.7rem;
+  }
+  .brand-sub {
+    font-size: 0.66rem;
+    line-height: 1.25;
+  }
+  body.lang-both .brand-sub .t-en {
+    display: none !important;
+  }
+
+  /* 12-Column Flush Utility Grid:
+     Row 1 = Lang (5) + Speed (3) + BGM (2) + SFX (2)
+     Row 2 = Badges (3) + Team PK (3) + Spinner (3) + Portal (3) */
+  .hud-controls {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+  .segmented-group {
+    grid-column: span 5;
+    order: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 2px;
+    height: 34px;
+  }
+  .seg-btn {
+    padding: 0 4px;
+    font-size: 0.71rem;
+    text-align: center;
+  }
+  #btnSpeedToggle {
+    grid-column: span 3;
+    order: 2;
+    height: 34px;
+    padding: 0 6px;
+    justify-content: center;
+    font-size: 0.75rem;
+  }
+  #btnBgmToggle {
+    grid-column: span 2;
+    order: 3;
+    height: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+  #btnSfxToggle {
+    grid-column: span 2;
+    order: 4;
+    height: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+  #btnOpenBadges,
+  #btnTogglePk,
+  #btnOpenSpinner,
+  .portal-link-pill {
+    grid-column: span 3;
+    order: 5;
+    min-height: 42px;
+    padding: 5px 6px;
+    border-radius: 12px;
+    justify-content: center;
+    gap: 4px;
+    font-size: 0.72rem;
+  }
+  .badge-pill-stats {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    line-height: 1.15;
+    font-size: 0.69rem;
+  }
+  .badge-pill .pill-sep {
+    display: none;
+  }
+
+  /* 2. Sleek 5-Column Sticky Bottom-Style Top Navigation Bar */
+  .main-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    padding: 6px 10px 7px;
+    overflow-x: visible;
+  }
+  .nav-tab {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    padding: 5px 3px;
+    border-radius: 11px;
+    font-size: 0.72rem;
+    text-align: center;
+    white-space: normal;
+  }
+  .nav-tab .nav-ico {
+    font-size: 1.05rem;
+    line-height: 1;
+  }
+  .nav-tab .bi-stack {
+    align-items: center;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .nav-tab .t-en {
+    font-size: 0.62rem !important;
+    margin-top: 1px !important;
+  }
+
+  /* Team PK Floating Drawer */
+  .team-pk-drawer {
+    top: 60px;
+    margin: 8px 10px 0;
+    padding: 10px 12px;
+  }
+  .pk-title {
+    font-size: 0.78rem;
+  }
+  .pk-teams-grid {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .pk-team-card {
+    padding: 7px 10px;
+  }
+
+  /* 3. Main App Shell & Home Hero Card */
+  .app-shell {
+    padding: 12px 12px 36px;
+  }
+  .hero-card {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #0b1736 0%, #09132c 100%);
+  }
+  .hero-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    flex-shrink: 0;
+  }
+  .hero-scrim {
+    background: linear-gradient(180deg, rgba(6, 13, 30, 0.04) 0%, rgba(6, 13, 30, 0.28) 65%, #0a1531 100%);
+  }
+  .hero-overlay {
+    padding: 14px 15px 18px;
+    max-width: 100%;
+  }
+  .hero-eyebrow {
+    font-size: 0.69rem;
+    padding: 4px 10px;
+    margin-bottom: 8px;
+  }
+  .hero-title {
+    font-size: 1.44rem;
+    margin-bottom: 8px;
+  }
+  .hero-title .t-en {
+    font-size: 0.92rem;
+    margin-top: 3px;
+  }
+  .hero-desc {
+    font-size: 0.85rem;
+    line-height: 1.48;
+    margin-bottom: 14px;
+  }
+  .hero-desc .t-en {
+    margin-top: 5px !important;
+    font-size: 0.78rem !important;
+  }
+  .hero-cta-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #btnStartAdventure {
+    grid-column: span 2;
+    justify-content: center;
+    padding: 11px 14px;
+    font-size: 0.9rem;
+  }
+  #btnJumpGames,
+  #btnWelcomeVoice {
+    grid-column: span 1;
+    justify-content: center;
+    padding: 9px 10px;
+    font-size: 0.8rem;
+  }
+  #btnHomeReset {
+    grid-column: span 2;
+    justify-content: center;
+    padding: 8px 12px;
+    font-size: 0.78rem;
+  }
+
+  .section-heading {
+    margin: 20px 0 10px;
+  }
+  .section-heading h2 {
+    font-size: 1.04rem;
+  }
+  .days-grid,
+  .games-hub-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .day-card-body {
+    padding: 13px 14px 15px;
+  }
+
+  /* 4. Story Theater Mobile Polish */
+  .theater-topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .theater-day-title {
+    font-size: 1.04rem;
+  }
+  .story-stepper {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+  .step-btn {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 4px;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    text-align: center;
+  }
+  .step-btn .bi-stack {
+    align-items: center;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .theater-grid {
+    gap: 12px;
+  }
+  .scene-visual-frame {
+    border-radius: 16px;
+  }
+  .scene-ref-pill {
+    bottom: 7px;
+    left: 7px;
+    padding: 3px 9px;
+    font-size: 0.66rem;
+  }
+  .scene-status-badge {
+    top: 7px;
+    right: 7px;
+    padding: 3px 9px;
+    font-size: 0.65rem;
+  }
+
+  /* Prevent floating in-image FX pills from colliding on small 16:9 mobile frames */
+  body.lang-both .scene-fx-overlay .t-en {
+    display: none !important;
+  }
+  .fx-dark-seal,
+  .fx-medallion {
+    padding: 4px 8px;
+    font-size: 0.64rem;
+    border-radius: 9px;
+    max-width: 46%;
+  }
+  .fx-sky-crest {
+    top: 6px;
+    width: max-content;
+    max-width: 90%;
+    padding: 4px 10px;
+    font-size: 0.66rem;
+    border-radius: 10px;
+  }
+  .fx-scroll-inscription {
+    padding: 4px 9px;
+    font-size: 0.66rem;
+    max-width: 86%;
+  }
+  .fx-radar-hud {
+    top: 6px;
+    left: 6px;
+    padding: 3px 7px;
+    font-size: 0.62rem;
+  }
+  .fx-radar-target {
+    width: 54px;
+    height: 54px;
+  }
+  .fx-radar-label {
+    top: 58px;
+    font-size: 0.62rem;
+    padding: 2px 7px;
+  }
+  .fx-image-stamp {
+    right: 4%;
+    bottom: 16%;
+    padding: 5px 10px;
+    font-size: 0.7rem;
+    border-width: 2px;
+    outline-width: 2px;
+  }
+  .fx-tomb-boulder {
+    width: 66px;
+    font-size: 0.62rem;
+    border-width: 2px;
+  }
+
+  .parchment-card {
+    margin-top: 10px;
+    padding: 13px 13px;
+    border-radius: 16px;
+  }
+  .mission-box-header {
+    font-size: 0.86rem;
+    margin-bottom: 10px;
+  }
+  .ix-btn-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .ix-chip-btn,
+  #btnStampFulfilled,
+  #btnRollTomb,
+  #btnPayDebt {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 0.82rem;
+  }
+  .glass-card {
+    padding: 15px 14px;
+    border-radius: 16px;
+  }
+  .scene-heading {
+    font-size: 1.12rem;
+    margin-bottom: 10px;
+  }
+  .narrator-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .btn-narrator-play,
+  .btn-narrator-verse {
+    width: 100%;
+    justify-content: center;
+    padding: 8px 8px;
+    font-size: 0.78rem;
+    border-radius: 12px;
+  }
+  .story-body-text {
+    font-size: 0.89rem;
+    line-height: 1.58;
+  }
+  .scripture-compare-card {
+    padding: 10px 12px;
+    font-size: 0.83rem;
+  }
+  .theater-nav-footer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .theater-nav-footer button {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 10px;
+    font-size: 0.84rem;
+  }
+
+  /* 5. Games Arena & Stage Toolbar */
+  .games-header-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .difficulty-selector {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 4px;
+  }
+  .diff-btn {
+    justify-content: center;
+    padding: 6px 4px;
+    font-size: 0.74rem;
+    gap: 4px;
+  }
+  .stage-toolbar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  #btnBackToGames {
+    padding: 7px 10px;
+    font-size: 0.76rem;
+    border-radius: 11px;
+  }
+  .stage-title-wrap {
+    justify-content: flex-end;
+    gap: 6px;
+    min-width: 0;
+  }
+  .stage-title-wrap h2 {
+    font-size: 0.94rem;
+    min-width: 0;
+  }
+  .btn-mini-voice {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+  #stageDiffSelector {
+    grid-column: span 2;
+  }
+  .game-stage-mount {
+    padding: 12px 10px;
+    border-radius: 16px;
+    min-height: 0;
+  }
+  .game-hud-strip {
+    padding: 8px 10px;
+    gap: 6px 10px;
+    font-size: 0.76rem;
+    margin-bottom: 10px;
+    border-radius: 11px;
+  }
+
+  /* Game 1: Side-by-Side Detective Columns + Live SVG Laser Beams */
+  .detective-col {
+    gap: 7px;
+  }
+  .match-col-title {
+    font-size: 0.72rem;
+    padding: 5px 7px;
+    gap: 5px;
+  }
+  .evidence-thumb {
+    display: none;
+  }
+  .evidence-card {
+    padding: 7px 7px;
+    gap: 5px;
+    font-size: 0.72rem;
+    border-radius: 11px;
+    border-width: 1.5px;
+  }
+  .evidence-ref {
+    font-size: 0.59rem;
+    padding: 1px 5px;
+    margin-bottom: 2px;
+  }
+  .port-dot {
+    width: 10px;
+    height: 10px;
+    border-width: 2px;
+  }
+  .beam-line {
+    stroke-width: 3;
+  }
+
+  /* Game 2: Compact 2-Column Portals + Clean Illustrated Deck */
+  .chronos-portal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .portal-slot {
+    min-height: 88px;
+    padding: 6px;
+    border-radius: 12px;
+  }
+  .portal-slot-scrim {
+    padding: 4px 6px;
+    font-size: 0.68rem;
+  }
+  .portal-num-badge {
+    width: 22px;
+    height: 22px;
+    font-size: 0.7rem;
+  }
+  .chronos-photo-pool {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .chronos-photo-card {
+    padding: 7px 9px;
+    font-size: 0.79rem;
+  }
+  .chronos-card-img {
+    width: 58px;
+    height: 46px;
+  }
+
+  /* Game 3: Spotlight Quiz */
+  .lifeline-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .lifeline-bar button {
+    width: 100%;
+    justify-content: center;
+    padding: 8px 8px;
+    font-size: 0.76rem;
+  }
+  .quiz-spotlight-card {
+    padding: 10px;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .quiz-spot-img {
+    aspect-ratio: 16 / 9;
+    max-height: 156px;
+  }
+  .quiz-options-grid {
+    gap: 8px;
+  }
+  .quiz-opt-btn {
+    padding: 10px 11px;
+    font-size: 0.83rem;
+    border-radius: 12px;
+  }
+  .buzzer-gem {
+    width: 31px;
+    height: 31px;
+    font-size: 0.88rem;
+  }
+
+  /* Game 4: Vault Escape */
+  .vault-arena {
+    gap: 12px;
+  }
+  .vault-door-visual {
+    width: 134px;
+    height: 134px;
+    border-width: 4px;
+  }
+  .vault-core-hub {
+    width: 54px;
+    height: 54px;
+    font-size: 0.7rem;
+    border-width: 2px;
+  }
+  .vault-core-hub span:first-child {
+    font-size: 1.1rem !important;
+  }
+  .vault-bolt {
+    width: 24px;
+    height: 24px;
+    font-size: 0.7rem;
+    border-width: 2px;
+  }
+  .vault-bolt.b0 { top: 6px; }
+  .vault-bolt.b1 { right: 6px; }
+  .vault-bolt.b2 { bottom: 6px; }
+  .vault-bolt.b3 { left: 6px; }
+  .stone-keypad {
+    max-width: 100%;
+    margin: 0 auto;
+    gap: 6px;
+  }
+  .stone-key {
+    padding: 10px 6px;
+    font-size: 1rem;
+  }
+  .cryptex-reels {
+    gap: 9px;
+  }
+  .cryptex-reel {
+    padding: 8px 10px;
+  }
+  #btnG4Ok2,
+  #btnG4Ok3 {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Game 5: Rune Scroll Forging */
+  #btnResetVerse {
+    padding: 5px 10px;
+    font-size: 0.74rem;
+  }
+  .scroll-banner-head {
+    padding: 8px 10px;
+    gap: 10px;
+  }
+  .scroll-banner-img {
+    width: 60px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+  .verse-answer-tray {
+    min-height: 70px;
+    padding: 10px;
+    gap: 7px;
+  }
+  .verse-word-pool {
+    gap: 7px;
+  }
+  .word-block {
+    padding: 8px 11px;
+    font-size: 0.85rem;
+    border-radius: 10px;
+  }
+
+  /* Game 6: Holy Land Atlas */
+  body.lang-both .map-pin-btn .t-en {
+    display: none !important;
+  }
+  .map-pin-btn {
+    padding: 2px 6px;
+    font-size: 0.62rem;
+    border-radius: 8px;
+    border-width: 1.5px;
+    gap: 3px;
+    white-space: nowrap;
+  }
+
+  /* Game 7: Shield vs Myth Hammer */
+  .tf-card-hero {
+    height: 126px;
+  }
+  .tf-arcade-body {
+    padding: 13px 12px 16px;
+  }
+  .tf-statement {
+    font-size: 0.94rem;
+    margin: 6px 0 13px;
+  }
+  .tf-btn-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .tf-btn {
+    min-width: 0;
+    width: 100%;
+    justify-content: center;
+    padding: 10px 8px;
+    font-size: 0.82rem;
+    gap: 6px;
+    border-radius: 13px;
+  }
+
+  /* Game 8: Worship Piano */
+  .piano-songs-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .piano-song-btn {
+    width: 100%;
+    padding: 6px 8px;
+    font-size: 0.74rem;
+    border-radius: 10px;
+  }
+  .rhythm-highway {
+    padding: 8px 10px;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .note-gem {
+    padding: 5px 9px;
+    font-size: 0.74rem;
+  }
+  .piano-touch-hint {
+    display: block;
+  }
+  .piano-keyboard {
+    min-width: 530px;
+    height: 172px;
+    padding: 8px;
+    gap: 4px;
+    border-radius: 14px;
+  }
+  .key-hot {
+    display: none;
+  }
+  .key-solfege {
+    font-size: 0.7rem;
+  }
+  .key-note {
+    font-size: 0.8rem;
+  }
+
+  /* 6. Modals, Badge Vault, Certificate & Lucky Spinner */
+  .modal-backdrop {
+    padding: 10px;
+  }
+  .modal-card {
+    max-height: 92vh;
+    border-radius: 18px;
+  }
+  .modal-header {
+    padding: 12px 14px;
+  }
+  .modal-header h2 {
+    font-size: 0.96rem;
+  }
+  .modal-body {
+    padding: 13px 14px 18px;
+  }
+  .explorer-stats-banner {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .stat-tile {
+    padding: 8px 5px;
+    border-radius: 11px;
+  }
+  .stat-val {
+    font-size: 0.96rem;
+  }
+  .stat-lbl {
+    font-size: 0.68rem;
+  }
+  .badges-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .badge-item {
+    padding: 8px 5px;
+    border-radius: 11px;
+  }
+  .badge-emblem {
+    font-size: 1.45rem;
+  }
+  .badge-name {
+    font-size: 0.68rem;
+  }
+  .cert-box {
+    padding: 8px;
+    border-radius: 14px;
+  }
+  .cert-inner {
+    padding: 12px 10px;
+  }
+  .cert-title {
+    font-size: 1rem;
+  }
+  .cert-name-input {
+    font-size: 1.05rem;
+  }
+  .cert-promise {
+    font-size: 0.78rem;
+  }
+  .cert-meta-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.7rem;
+  }
+  .cert-actions-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .cert-actions-row button {
+    width: 100%;
+    justify-content: center;
+    padding: 9px 8px;
+    font-size: 0.78rem;
+  }
+
+  /* Spinner Modal Mobile */
+  .spinner-mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .spinner-config-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 9px 10px;
+    margin-bottom: 12px;
+  }
+  .spin-field {
+    justify-content: space-between;
+    font-size: 0.74rem;
+  }
+  .spin-field input {
+    width: 62px;
+    padding: 5px 6px;
+    font-size: 0.92rem;
+  }
+  .spin-check {
+    font-size: 0.74rem;
+  }
+  .wheel-wrap,
+  #spinnerWheelCanvas {
+    width: min(226px, 66vw);
+    height: min(226px, 66vw);
+  }
+  .spinner-winner-box {
+    padding: 12px;
+  }
+  .winner-val {
+    font-size: 2rem;
+  }
+
+  .toast-banner {
+    width: calc(100vw - 24px);
+    max-width: 400px;
+    bottom: 14px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+  }
+  .app-footer {
+    padding: 16px 12px 26px;
+    font-size: 0.75rem;
+  }
 }
