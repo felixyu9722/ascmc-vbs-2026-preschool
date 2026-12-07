@@ -1959,7 +1959,7 @@
   ];
 
   function startG5(mount, diff) {
-    const count = diff === 'easy' ? 2 : diff === 'normal' ? 3 : 4;
+    const count = diff === 'easy' ? 2 : diff === 'normal' ? 3 : 5;
     const rounds = shuffle(G5_VERSES).slice(0, count);
     let rIdx = 0;
 
@@ -1967,8 +1967,7 @@
       const v = rounds[rIdx];
       const useEn = state.lang === 'en';
       const target = useEn ? v.en : v.zh;
-      const decoy = diff === 'hard' ? (useEn ? ['forevermore'] : ['从前有']) : [];
-      let pool = shuffle([...target, ...decoy].map((text, idx) => ({ id: `${idx}_${text}`, text })));
+      let pool = shuffle(target.map((text, idx) => ({ id: `${idx}_${text}`, text })));
       let chosen = [];
 
       function draw() {
@@ -2022,7 +2021,7 @@
                 VoicePlayer.play(v.clip);
                 draw();
                 $('g5Out').innerHTML = `
-                  <div class="ix-result-banner" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <div class="ix-result-banner" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(16,185,129,0.24);border-color:#34d399;color:#ecfdf5;">
                     <span>🎉 ${bi('古卷金印已加盖！正在为你朗读这段神的话语…', 'Sealed in gold! Playing Scripture narration...')}</span>
                     <button class="btn-gold-primary" id="btnNextG5" type="button">${rIdx + 1 < count ? bi('锻造下一卷 →', 'Next Scroll →') : bi('领取抄写员勋章 🏆', 'Claim Badge 🏆')}</button>
                   </div>`;
