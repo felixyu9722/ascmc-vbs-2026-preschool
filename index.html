@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=Outfit:wght@500;600;700;800&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="portal/portal.css?v=4" />
+  <link rel="stylesheet" href="portal/portal.css?v=5" />
 </head>
 <body class="lang-both">
   <!-- Full-Screen Animated Starlight, Sunbeam & Rainbow Bokeh Canvas -->
@@ -60,7 +60,7 @@
     <!-- ==================== HERO BANNER WITH OFFICIAL POSTER ART + LIVE FX ==================== -->
     <section class="portal-hero-card">
       <div class="poster-hero-stage">
-        <img src="portal/poster_hero.jpg" alt="主日学圣经学校：上帝永不改变的救赎计划" class="poster-hero-img" />
+        <img src="portal/poster_hero.jpg?v=5" alt="主日学圣经学校：上帝永不改变的救赎计划" class="poster-hero-img" />
         <!-- Live Dynamic FX Layered Over Poster Artwork -->
         <div class="poster-fx-overlay" aria-hidden="true">
           <div class="cross-halo-rays"></div>
@@ -91,17 +91,17 @@
         <!-- Quick Registration & Payment QR Triggers (Balanced Grid on Mobile!) -->
         <div class="qr-cta-group">
           <button class="qr-action-btn register-btn" id="btnOpenRegQr" type="button">
-            <span class="qr-btn-ico">📝</span>
+            <span class="qr-btn-ico">①</span>
             <span class="bi-stack">
               <span class="t-zh">报名二维码</span>
-              <span class="t-en">Register QR</span>
+              <span class="t-en">1. Register QR</span>
             </span>
           </button>
           <button class="qr-action-btn payment-btn" id="btnOpenPayQr" type="button">
-            <span class="qr-btn-ico">💳</span>
+            <span class="qr-btn-ico">②</span>
             <span class="bi-stack">
               <span class="t-zh">扫码付费 RM5</span>
-              <span class="t-en">DuitNow Pay</span>
+              <span class="t-en">2. Pay RM5 QR</span>
             </span>
           </button>
           <button class="qr-action-btn poster-btn span-full-xs" id="btnOpenFullPoster" type="button">
@@ -212,7 +212,7 @@
         <div class="act-chip"><span class="act-ico">🎄</span><span class="bi-stack"><span class="t-zh">圣诞节表演练习</span><span class="t-en">Xmas Practice</span></span></div>
       </div>
 
-      <!-- Church Contact Details -->
+      <!-- Church & Camp Coordinator Contact Details -->
       <div class="church-contact-bar">
         <div class="contact-item">
           <span class="contact-ico">🏛️</span>
@@ -222,15 +222,25 @@
           </div>
         </div>
 
-        <a href="tel:+6047365507" class="contact-phone-pill">
-          <span class="phone-badge">☎</span>
-          <div class="bi-stack">
-            <span class="t-zh">联络电话：04-736 5507（点击拨号）</span>
-            <span class="t-en">Call Church Office: +60 4-736 5507</span>
-          </div>
-        </a>
+        <div class="contact-btns-group">
+          <a href="https://wa.me/60193931937" target="_blank" rel="noopener noreferrer" class="contact-phone-pill whatsapp-pill">
+            <span class="phone-badge">💬</span>
+            <div class="bi-stack">
+              <span class="t-zh">WhatsApp 报名联系：Ms. Loh (019-393 1937)</span>
+              <span class="t-en">WhatsApp Ms. Loh: +60 19-393 1937</span>
+            </div>
+          </a>
+          <a href="tel:+60193931937" class="contact-phone-pill call-pill">
+            <span class="phone-badge">☎</span>
+            <div class="bi-stack">
+              <span class="t-zh">拨电联系：Ms. Loh (019-393 1937)</span>
+              <span class="t-en">Call Ms. Loh: 019-393 1937</span>
+            </div>
+          </a>
+        </div>
 
         <div class="contact-meta-links">
+          <a href="tel:+6047365507" class="contact-sub-link">📞 教会办事处 Office: 04-736 5507</a>
           <a href="mailto:ascmc1937@gmail.com" class="contact-sub-link">✉️ ascmc1937@gmail.com</a>
           <span class="contact-address">📍 36A, Lebuhraya Darul Aman, Jalan Kanchut, 05100 Alor Setar, Kedah</span>
         </div>
@@ -247,16 +257,23 @@
       </div>
       <div class="portal-modal-body">
         <div class="qr-switch-tabs">
-          <button class="qr-tab-btn" data-qr-tab="register" type="button">📝 报名</button>
-          <button class="qr-tab-btn" data-qr-tab="payment" type="button">💳 付费 RM5</button>
+          <button class="qr-tab-btn" data-qr-tab="register" type="button">① 报名二维码</button>
+          <button class="qr-tab-btn" data-qr-tab="payment" type="button">② 付款 RM5</button>
           <button class="qr-tab-btn" data-qr-tab="poster" type="button">🖼️ 完整海报</button>
         </div>
         <div class="qr-display-frame">
-          <img id="qrModalImg" src="portal/qr_register.png" alt="二维码预览" />
+          <img id="qrModalImg" src="portal/qr_register.png?v=5" alt="二维码预览" />
+        </div>
+        <div id="qrBankBox" class="qr-bank-box hidden">
+          <div class="bank-info-text">
+            <div><strong>Public Bank Berhad</strong> ｜ <strong>3247767509</strong></div>
+            <div style="font-size:0.78rem;opacity:0.88;">ASR Chinese Methodist Church（只需 RM5）</div>
+          </div>
+          <button id="btnCopyBankAcc" class="copy-acc-btn" type="button">📋 复制账号 Copy</button>
         </div>
         <div id="qrModalCaption" class="qr-caption-box"></div>
         <div class="qr-modal-actions">
-          <a id="qrDownloadLink" href="portal/qr_register.png" download class="qr-action-btn register-btn" style="text-decoration:none;justify-content:center;">
+          <a id="qrDownloadLink" href="portal/qr_register.png?v=5" download class="qr-action-btn register-btn" style="text-decoration:none;justify-content:center;">
             <span>💾</span>
             <span class="bi-stack">
               <span class="t-zh">保存图片到手机 / 电脑</span>
@@ -274,6 +291,6 @@
     <p class="footer-en">Crafted with love by Felix Yu · Dec 2026 · Free &amp; Open for Churches Everywhere · Soli Deo Gloria!</p>
   </footer>
 
-  <script src="portal/portal.js?v=4"></script>
+  <script src="portal/portal.js?v=5"></script>
 </body>
 </html>

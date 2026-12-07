@@ -213,25 +213,28 @@
   /* ==================== QR CODE & POSTER MODAL ==================== */
   const QR_VIEWS = {
     register: {
-      img: 'portal/qr_register.png',
-      titleZh: '📝 2026 主日学圣经学校 · 在线报名二维码',
-      titleEn: 'Online Camp Registration QR Code',
-      capZh: '请使用手机相机或微信/浏览器扫描上方二维码填写报名表格（如有疑问欢迎致电教会：04-736 5507）。',
-      capEn: 'Scan with your phone camera to open the registration form (Enquiries: +60 4-736 5507).'
+      img: 'portal/qr_register.png?v=5',
+      downloadName: 'VBS2026_报名二维码_Register_QR.png',
+      titleZh: '① 在线报名二维码 · 2026 主日学圣经学校',
+      titleEn: 'Step 1 · Online Registration QR Code',
+      capZh: '💡 手机浏览可直接【长按上方二维码图片】识别打开报名表格，或保存图片扫码！如有疑问请联系 Ms. Loh (019-393 1937)。',
+      capEn: 'Long-press or scan this QR code to open the registration form. Enquiries: Ms. Loh (+60 19-393 1937).'
     },
     payment: {
-      img: 'portal/qr_payment.png',
-      titleZh: '💳 报名费 RM5 · DuitNow 扫码付款',
-      titleEn: 'Camp Fee RM5 · DuitNow QR Payment',
-      capZh: '收款户口：ALOR SETAR CHINESE METHOD ｜ 报名费只需 RM5（含午餐与茶点），付款后请保留收据截图。',
-      capEn: 'Payee: ALOR SETAR CHINESE METHOD | Camp Fee: RM5 (Lunch & Tea included). Please save your receipt.'
+      img: 'portal/qr_payment.png?v=5',
+      downloadName: 'VBS2026_付款二维码_DuitNow_RM5.png',
+      titleZh: '② 报名费 RM5 · DuitNow 扫码或银行转账',
+      titleEn: 'Step 2 · RM5 DuitNow QR & Bank Transfer',
+      capZh: '报名费只需 RM5（含三天午餐与茶点）。扫码或转账至 Public Bank (3247767509) 后，请保存收据并发送给 Ms. Loh (019-393 1937)。',
+      capEn: 'Fee: RM5 (Lunch & Tea included). Scan DuitNow QR or transfer to Public Bank 3247767509, then send receipt to Ms. Loh.'
     },
     poster: {
-      img: 'portal/poster_full.jpg',
+      img: 'portal/poster_full.jpg?v=5',
+      downloadName: 'VBS2026_上帝永不改变的救赎计划_招募海报.jpg',
       titleZh: '🖼️ 2026 主日学圣经学校完整招募海报',
       titleEn: '2026 VBS Official Recruitment Poster',
-      capZh: '欢迎保存海报转发分享给身边的家长与小朋友，一起参加 12月10–12日 的欢乐圣经营！',
-      capEn: 'Save and share this poster with friends and families for Dec 10–12, 2026!'
+      capZh: '欢迎保存完整招募海报转发分享给家长与孩子们！（联系：Ms. Loh 019-393 1937）',
+      capEn: 'Save and share this official camp poster with families and friends!'
     }
   };
 
@@ -239,7 +242,10 @@
     const v = QR_VIEWS[tabKey] || QR_VIEWS.register;
     $('qrModalTitle').innerHTML = bi(v.titleZh, v.titleEn);
     $('qrModalImg').src = v.img;
-    $('qrDownloadLink').href = v.img;
+    const dl = $('qrDownloadLink');
+    dl.href = v.img;
+    dl.setAttribute('download', v.downloadName);
+    $('qrBankBox').classList.toggle('hidden', tabKey !== 'payment');
     $('qrModalCaption').innerHTML = bi(v.capZh, v.capEn);
     document.querySelectorAll('.qr-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.qrTab === tabKey));
     $('portalQrModal').classList.remove('hidden');
@@ -302,6 +308,16 @@
     document.querySelectorAll('.qr-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => openQrModal(btn.dataset.qrTab));
     });
+    const copyBtn = $('btnCopyBankAcc');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard?.writeText('3247767509').then(() => {
+          copyBtn.textContent = '✅ 已复制 3247767509';
+          playBell(880, 0, 0.25, 0.08);
+          setTimeout(() => { copyBtn.textContent = '📋 复制账号 Copy'; }, 2400);
+        }).catch(() => {});
+      });
+    }
   }
 
   document.addEventListener('DOMContentLoaded', init);
