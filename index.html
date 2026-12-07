@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=Outfit:wght@500;600;700;800&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="portal/portal.css?v=3" />
+  <link rel="stylesheet" href="portal/portal.css?v=4" />
 </head>
 <body class="lang-both">
   <!-- Full-Screen Animated Starlight, Sunbeam & Rainbow Bokeh Canvas -->
@@ -17,16 +17,16 @@
   <div id="portalBurstLayer" class="click-burst-layer" aria-hidden="true"></div>
 
   <!-- Camp Portal Theme Music: Directly plays portal/portal-bgm.mp3 at soft 20% volume -->
-  <audio id="portalBgmAudio" src="portal/portal-bgm.mp3?v=3" loop preload="auto" autoplay></audio>
+  <audio id="portalBgmAudio" src="portal/portal-bgm.mp3?v=4" loop preload="auto" autoplay></audio>
 
   <!-- Top Utility Header -->
   <header class="portal-topbar">
     <div class="topbar-wrap">
       <div class="church-brand">
-        <div class="church-cross-badge" aria-hidden="true">✝️</div>
+        <div class="church-cross-badge" aria-hidden="true">✝</div>
         <div class="bi-stack">
-          <span class="t-zh church-zh">亚罗士打华人卫理公会 · 2026 主日学圣经学校</span>
-          <span class="t-en church-en">Alor Setar Chinese Methodist Church · 2026 VBS Camp</span>
+          <span class="t-zh church-zh">亚罗士打华人卫理公会 · 主日学圣经学校</span>
+          <span class="t-en church-en">Alor Setar Chinese Methodist Church · 2026 VBS</span>
         </div>
       </div>
 
@@ -40,12 +40,12 @@
         <button class="top-pill active" id="btnPortalMusic" type="button" title="营会背景音乐 / Theme Music">
           <span id="musicIcon">🎵</span>
           <span class="bi-stack">
-            <span class="t-zh">营会音乐</span>
-            <span class="t-en">Music</span>
+            <span class="t-zh">音乐</span>
+            <span class="t-en">BGM</span>
           </span>
         </button>
 
-        <button class="top-pill" id="btnPortalFullscreen" type="button" title="全屏模式 / Fullscreen">
+        <button class="top-pill hide-xs" id="btnPortalFullscreen" type="button" title="全屏模式 / Fullscreen">
           <span id="fsIcon">⛶</span>
           <span class="bi-stack">
             <span class="t-zh">全屏</span>
@@ -77,9 +77,9 @@
       <div class="hero-welcome-strip">
         <div class="welcome-title-group">
           <div class="camp-pill-tag">
-            <span class="bi-stack">
-              <span class="t-zh">🌟 欢迎进入互动圣经学习大厅 · 请选择你的组别</span>
-              <span class="t-en">WELCOME TO THE INTERACTIVE VBS PORTAL · CHOOSE YOUR GROUP</span>
+            <span class="bi-stack bi-center-xs">
+              <span class="t-zh">🌟 欢迎进入互动圣经学习大厅 · 请选择组别</span>
+              <span class="t-en">INTERACTIVE VBS PORTAL · SELECT YOUR GROUP</span>
             </span>
           </div>
           <h1 class="portal-h1">
@@ -88,27 +88,27 @@
           </h1>
         </div>
 
-        <!-- Quick Registration & Payment QR Triggers -->
+        <!-- Quick Registration & Payment QR Triggers (Balanced Grid on Mobile!) -->
         <div class="qr-cta-group">
           <button class="qr-action-btn register-btn" id="btnOpenRegQr" type="button">
             <span class="qr-btn-ico">📝</span>
             <span class="bi-stack">
-              <span class="t-zh">立即报名登记</span>
-              <span class="t-en">Register (QR Code)</span>
+              <span class="t-zh">报名二维码</span>
+              <span class="t-en">Register QR</span>
             </span>
           </button>
           <button class="qr-action-btn payment-btn" id="btnOpenPayQr" type="button">
             <span class="qr-btn-ico">💳</span>
             <span class="bi-stack">
-              <span class="t-zh">扫码付费 (RM5)</span>
-              <span class="t-en">DuitNow QR Pay</span>
+              <span class="t-zh">扫码付费 RM5</span>
+              <span class="t-en">DuitNow Pay</span>
             </span>
           </button>
-          <button class="qr-action-btn poster-btn" id="btnOpenFullPoster" type="button">
+          <button class="qr-action-btn poster-btn span-full-xs" id="btnOpenFullPoster" type="button">
             <span class="qr-btn-ico">🖼️</span>
-            <span class="bi-stack">
-              <span class="t-zh">招募海报</span>
-              <span class="t-en">Camp Poster</span>
+            <span class="bi-stack bi-center-xs">
+              <span class="t-zh">查看完整招募海报</span>
+              <span class="t-en">View Full Camp Poster</span>
             </span>
           </button>
         </div>
@@ -136,8 +136,8 @@
             </span>
           </div>
           <div class="entrance-go-btn preschool-go">
-            <span>✨</span>
-            <span class="bi-stack">
+            <span class="go-badge-ico">🌈</span>
+            <span class="bi-stack bi-center">
               <span class="t-zh">点击进入幼儿组</span>
               <span class="t-en">Enter Preschool Group</span>
             </span>
@@ -165,8 +165,8 @@
             </span>
           </div>
           <div class="entrance-go-btn junior-go">
-            <span>⚡</span>
-            <span class="bi-stack">
+            <span class="go-badge-ico dark-pill">🧭</span>
+            <span class="bi-stack bi-center">
               <span class="t-zh">点击进入少年组</span>
               <span class="t-en">Enter Junior Group</span>
             </span>
@@ -182,54 +182,58 @@
         <div class="info-pill-card">
           <span class="info-ico">📅</span>
           <div class="bi-stack">
-            <span class="t-zh"><strong>日期：</strong>10–12 / 12 / 2026（星期四至星期六）</span>
-            <span class="t-en"><strong>Date:</strong> 10–12 Dec 2026 (Thursday – Saturday)</span>
+            <span class="t-zh"><strong>日期：</strong>2026年12月10–12日（四至六）</span>
+            <span class="t-en"><strong>Date:</strong> 10–12 Dec 2026 (Thu – Sat)</span>
           </div>
         </div>
         <div class="info-pill-card">
           <span class="info-ico">🕘</span>
           <div class="bi-stack">
-            <span class="t-zh"><strong>时间：</strong>早上 9:00am – 下午 4:00pm</span>
+            <span class="t-zh"><strong>时间：</strong>9:00am – 4:00pm</span>
             <span class="t-en"><strong>Time:</strong> 9:00 AM – 4:00 PM Daily</span>
           </div>
         </div>
         <div class="info-pill-card highlight-fee">
           <span class="info-ico">🍽️</span>
           <div class="bi-stack">
-            <span class="t-zh"><strong>报名费只需 RM5</strong>（包含午餐与茶点！）</span>
-            <span class="t-en"><strong>Only RM5</strong> (Lunch &amp; Tea Break Included!)</span>
+            <span class="t-zh"><strong>报名费只需 RM5</strong>（含午餐与茶点）</span>
+            <span class="t-en"><strong>Only RM5</strong> (Lunch &amp; Tea Included)</span>
           </div>
         </div>
       </div>
 
-      <!-- 6 Camp Activities from Poster -->
+      <!-- 6 Camp Activities from Poster (Uniform Grid!) -->
       <div class="activities-strip">
-        <span class="act-chip">📖 <span class="bi-stack"><span class="t-zh">认识圣经</span><span class="t-en">Know the Bible</span></span></span>
-        <span class="act-chip">📚 <span class="bi-stack"><span class="t-zh">讲故事</span><span class="t-en">Bible Stories</span></span></span>
-        <span class="act-chip">🎭 <span class="bi-stack"><span class="t-zh">话剧</span><span class="t-en">Drama</span></span></span>
-        <span class="act-chip">🏆 <span class="bi-stack"><span class="t-zh">游戏</span><span class="t-en">Fun Games</span></span></span>
-        <span class="act-chip">✂️ <span class="bi-stack"><span class="t-zh">手工</span><span class="t-en">Crafts</span></span></span>
-        <span class="act-chip">🎄 <span class="bi-stack"><span class="t-zh">圣诞节表演练习</span><span class="t-en">Christmas Practice</span></span></span>
+        <div class="act-chip"><span class="act-ico">📖</span><span class="bi-stack"><span class="t-zh">认识圣经</span><span class="t-en">Know Bible</span></span></div>
+        <div class="act-chip"><span class="act-ico">📚</span><span class="bi-stack"><span class="t-zh">讲故事</span><span class="t-en">Stories</span></span></div>
+        <div class="act-chip"><span class="act-ico">🎭</span><span class="bi-stack"><span class="t-zh">话剧</span><span class="t-en">Drama</span></span></div>
+        <div class="act-chip"><span class="act-ico">🏆</span><span class="bi-stack"><span class="t-zh">游戏</span><span class="t-en">Fun Games</span></span></div>
+        <div class="act-chip"><span class="act-ico">✂️</span><span class="bi-stack"><span class="t-zh">手工</span><span class="t-en">Crafts</span></span></div>
+        <div class="act-chip"><span class="act-ico">🎄</span><span class="bi-stack"><span class="t-zh">圣诞节表演练习</span><span class="t-en">Xmas Practice</span></span></div>
       </div>
 
       <!-- Church Contact Details -->
       <div class="church-contact-bar">
         <div class="contact-item">
-          <span>🏛️</span>
+          <span class="contact-ico">🏛️</span>
           <div class="bi-stack">
             <span class="t-zh"><strong>亚罗士打华人卫理公会</strong></span>
             <span class="t-en"><strong>Alor Setar Chinese Methodist Church</strong></span>
           </div>
         </div>
+
         <a href="tel:+6047365507" class="contact-phone-pill">
-          <span>📞</span>
+          <span class="phone-badge">☎</span>
           <div class="bi-stack">
-            <span class="t-zh">教会联络电话：04-736 5507</span>
-            <span class="t-en">Church Office: +60 4-736 5507</span>
+            <span class="t-zh">联络电话：04-736 5507（点击拨号）</span>
+            <span class="t-en">Call Church Office: +60 4-736 5507</span>
           </div>
         </a>
-        <a href="mailto:ascmc1937@gmail.com" class="contact-sub-link">✉️ ascmc1937@gmail.com</a>
-        <div class="contact-address">📍 36A, Lebuhraya Darul Aman, Jalan Kanchut, 05100 Alor Setar, Kedah</div>
+
+        <div class="contact-meta-links">
+          <a href="mailto:ascmc1937@gmail.com" class="contact-sub-link">✉️ ascmc1937@gmail.com</a>
+          <span class="contact-address">📍 36A, Lebuhraya Darul Aman, Jalan Kanchut, 05100 Alor Setar, Kedah</span>
+        </div>
       </div>
     </section>
   </main>
@@ -243,20 +247,20 @@
       </div>
       <div class="portal-modal-body">
         <div class="qr-switch-tabs">
-          <button class="qr-tab-btn" data-qr-tab="register" type="button">📝 报名二维码 · Register</button>
-          <button class="qr-tab-btn" data-qr-tab="payment" type="button">💳 付费二维码 · DuitNow</button>
-          <button class="qr-tab-btn" data-qr-tab="poster" type="button">🖼️ 完整海报 · Poster</button>
+          <button class="qr-tab-btn" data-qr-tab="register" type="button">📝 报名</button>
+          <button class="qr-tab-btn" data-qr-tab="payment" type="button">💳 付费 RM5</button>
+          <button class="qr-tab-btn" data-qr-tab="poster" type="button">🖼️ 完整海报</button>
         </div>
         <div class="qr-display-frame">
           <img id="qrModalImg" src="portal/qr_register.png" alt="二维码预览" />
         </div>
         <div id="qrModalCaption" class="qr-caption-box"></div>
         <div class="qr-modal-actions">
-          <a id="qrDownloadLink" href="portal/qr_register.png" download class="qr-action-btn register-btn" style="text-decoration:none;">
+          <a id="qrDownloadLink" href="portal/qr_register.png" download class="qr-action-btn register-btn" style="text-decoration:none;justify-content:center;">
             <span>💾</span>
             <span class="bi-stack">
-              <span class="t-zh">保存图片到手机/电脑</span>
-              <span class="t-en">Save Image</span>
+              <span class="t-zh">保存图片到手机 / 电脑</span>
+              <span class="t-en">Save Image to Device</span>
             </span>
           </a>
         </div>
@@ -265,10 +269,11 @@
   </div>
 
   <footer class="portal-footer">
-    <p>💝 Felix Yu 爱心制作 · 2026年12月 ｜ 无版权限制，欢迎各教会主日学自由使用与分享，愿一切荣耀归于上帝！</p>
-    <p class="footer-en">Crafted with love by Felix Yu · Dec 2026 | Free &amp; Open for Churches &amp; Sunday Schools Everywhere. Soli Deo Gloria!</p>
+    <p>💝 Felix Yu 爱心制作 · 2026年12月</p>
+    <p>无版权限制，欢迎各教会主日学自由使用与分享，愿一切荣耀归于上帝！</p>
+    <p class="footer-en">Crafted with love by Felix Yu · Dec 2026 · Free &amp; Open for Churches Everywhere · Soli Deo Gloria!</p>
   </footer>
 
-  <script src="portal/portal.js?v=3"></script>
+  <script src="portal/portal.js?v=4"></script>
 </body>
 </html>
