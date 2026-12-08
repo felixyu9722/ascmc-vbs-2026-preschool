@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="app.css?v=7" />
+  <link rel="stylesheet" href="app.css?v=9" />
 </head>
 <body class="lang-both">
   <!-- Cosmic Nebula, Astrolabe & Shooting-Star Background -->
@@ -361,11 +361,21 @@
         <!-- Left / Top Visual + Interactive Mission Column -->
         <div class="theater-visual-col">
           <div class="scene-visual-frame" id="sceneVisualFrame">
-            <img id="sceneImg" src="images/d1_1_eden_promise.jpg" alt="圣经场景插画" class="scene-img" />
-            <div id="sceneFxOverlay" class="scene-fx-overlay"></div>
-            <div class="scene-img-vignette"></div>
-            <div class="scene-ref-pill" id="sceneRefPill">创世记 3:15 · Genesis 3:15</div>
-            <div class="scene-status-badge hidden" id="sceneDoneBadge">✅ 已完成探索 · Completed</div>
+            <div class="scene-stage-media">
+              <img id="sceneImg" src="images/d1_1_eden_promise.jpg" alt="圣经场景插画" class="scene-img" />
+              <div id="sceneFxOverlay" class="scene-fx-overlay"></div>
+              <div class="scene-img-vignette"></div>
+            </div>
+            <div class="scene-caption-bar">
+              <div class="scene-ref-pill" id="sceneRefPill"></div>
+              <div class="scene-status-badge hidden" id="sceneDoneBadge">
+                <span>✅</span>
+                <span class="bi-stack">
+                  <span class="t-zh">已完成探索</span>
+                  <span class="t-en">Completed</span>
+                </span>
+              </div>
+            </div>
           </div>
 
           <!-- Unique Interactive Mini-Experiment / Activity per Scene -->
@@ -647,7 +657,7 @@
     <p class="footer-en">Crafted with love by Felix Yu · Dec 2026 | Free &amp; Open for Churches &amp; Sunday Schools Everywhere. Soli Deo Gloria!</p>
   </footer>
 
-  <script src="audio.js?v=8"></script>
-  <script src="app.js?v=8"></script>
+  <script src="audio.js?v=9"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

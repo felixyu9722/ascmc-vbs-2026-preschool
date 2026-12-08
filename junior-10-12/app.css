@@ -865,7 +865,15 @@ body.lang-both .t-en {
   overflow: hidden;
   border: 1.5px solid var(--gold-dim);
   box-shadow: var(--shadow-epic);
+  background: #081126;
+  display: flex;
+  flex-direction: column;
+}
+.scene-stage-media {
+  position: relative;
+  width: 100%;
   aspect-ratio: 16 / 9;
+  overflow: hidden;
   background: #0a142d;
 }
 .scene-visual-frame.quake { animation: tombQuake 0.55s ease; }
@@ -895,33 +903,38 @@ body.lang-both .t-en {
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: linear-gradient(180deg, rgba(6, 12, 28, 0.18) 0%, rgba(6, 12, 28, 0) 55%, rgba(6, 12, 28, 0.68) 100%);
+  background: linear-gradient(180deg, rgba(6, 12, 28, 0.16) 0%, rgba(6, 12, 28, 0) 58%, rgba(6, 12, 28, 0.52) 100%);
   pointer-events: none;
 }
+.scene-caption-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: rgba(7, 14, 32, 0.96);
+  border-top: 1px solid rgba(245, 184, 65, 0.28);
+}
 .scene-ref-pill {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  z-index: 6;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(8, 16, 36, 0.88);
-  border: 1px solid var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   color: #fde68a;
   font-size: 0.78rem;
   font-weight: 700;
+  min-width: 0;
 }
 .scene-status-badge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 6;
-  padding: 5px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
   border-radius: 999px;
   background: rgba(16, 185, 129, 0.94);
   color: #052e16;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 900;
+  flex-shrink: 0;
 }
 
 /* Scene Visual FX Classes */
@@ -1485,9 +1498,33 @@ body.lang-both .t-en {
   gap: 10px;
 }
 .detective-mid-spacer { width: 84px; }
+.g1-target-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(14, 116, 144, 0.42), rgba(30, 58, 138, 0.88));
+  border: 1.5px solid #38bdf8;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.25);
+  animation: fadeInUp 0.2s ease;
+}
+.g1-target-info {
+  font-size: 0.8rem;
+  color: #f0f9ff;
+  min-width: 0;
+}
+.g1-target-kicker {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 900;
+  color: #fde047;
+  margin-bottom: 2px;
+}
 @media (max-width: 780px) {
-  .detective-board { grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr); gap: 0; }
-  .detective-mid-spacer { width: 26px; }
+  .detective-board { grid-template-columns: 1fr; gap: 16px; }
+  .detective-mid-spacer, .detective-svg-layer { display: none; }
 }
 .match-col-title {
   display: flex;
@@ -2587,11 +2624,11 @@ body.lang-both .t-en {
     margin-bottom: 8px;
   }
   .hero-title {
-    font-size: 1.44rem;
+    font-size: 1.3rem;
     margin-bottom: 8px;
   }
   .hero-title .t-en {
-    font-size: 0.92rem;
+    font-size: 0.86rem;
     margin-top: 3px;
   }
   .hero-desc {
@@ -2651,7 +2688,8 @@ body.lang-both .t-en {
     margin-bottom: 12px;
   }
   .theater-day-title {
-    font-size: 1.04rem;
+    font-size: 0.98rem;
+    line-height: 1.3;
   }
   .story-stepper {
     display: grid;
@@ -2680,16 +2718,16 @@ body.lang-both .t-en {
   .scene-visual-frame {
     border-radius: 16px;
   }
+  .scene-caption-bar {
+    padding: 7px 11px;
+    gap: 8px;
+  }
   .scene-ref-pill {
-    bottom: 7px;
-    left: 7px;
-    padding: 3px 9px;
-    font-size: 0.66rem;
+    font-size: 0.72rem;
+    gap: 5px;
   }
   .scene-status-badge {
-    top: 7px;
-    right: 7px;
-    padding: 3px 9px;
+    padding: 3px 8px;
     font-size: 0.65rem;
   }
 
@@ -2699,50 +2737,53 @@ body.lang-both .t-en {
   }
   .fx-dark-seal,
   .fx-medallion {
-    padding: 4px 8px;
-    font-size: 0.64rem;
-    border-radius: 9px;
-    max-width: 46%;
+    padding: 3px 7px;
+    font-size: 0.61rem;
+    line-height: 1.2;
+    border-radius: 8px;
+    max-width: 44%;
   }
   .fx-sky-crest {
     top: 6px;
     width: max-content;
     max-width: 90%;
-    padding: 4px 10px;
-    font-size: 0.66rem;
-    border-radius: 10px;
+    padding: 3px 9px;
+    font-size: 0.63rem;
+    line-height: 1.22;
+    border-radius: 9px;
   }
   .fx-scroll-inscription {
-    padding: 4px 9px;
-    font-size: 0.66rem;
-    max-width: 86%;
+    padding: 3px 8px;
+    font-size: 0.63rem;
+    line-height: 1.22;
+    max-width: 84%;
   }
   .fx-radar-hud {
     top: 6px;
     left: 6px;
-    padding: 3px 7px;
-    font-size: 0.62rem;
+    padding: 2px 7px;
+    font-size: 0.6rem;
   }
   .fx-radar-target {
-    width: 54px;
-    height: 54px;
+    width: 48px;
+    height: 48px;
   }
   .fx-radar-label {
-    top: 58px;
-    font-size: 0.62rem;
-    padding: 2px 7px;
+    top: 52px;
+    font-size: 0.6rem;
+    padding: 2px 6px;
   }
   .fx-image-stamp {
     right: 4%;
-    bottom: 16%;
-    padding: 5px 10px;
-    font-size: 0.7rem;
+    bottom: 8%;
+    padding: 4px 9px;
+    font-size: 0.66rem;
     border-width: 2px;
     outline-width: 2px;
   }
   .fx-tomb-boulder {
-    width: 66px;
-    font-size: 0.62rem;
+    width: 62px;
+    font-size: 0.6rem;
     border-width: 2px;
   }
 
@@ -2773,7 +2814,8 @@ body.lang-both .t-en {
     border-radius: 16px;
   }
   .scene-heading {
-    font-size: 1.12rem;
+    font-size: 1.04rem;
+    line-height: 1.32;
     margin-bottom: 10px;
   }
   .narrator-bar {
@@ -2870,43 +2912,43 @@ body.lang-both .t-en {
     border-radius: 11px;
   }
 
-  /* Game 1: Side-by-Side Detective Columns + Live SVG Laser Beams */
+  /* Game 1: Spacious Top & Bottom Illustrated Cards + Auto-Jump Banner */
   .detective-col {
-    gap: 7px;
+    gap: 9px;
+    scroll-margin-top: 12px;
   }
   .match-col-title {
-    font-size: 0.72rem;
-    padding: 5px 7px;
-    gap: 5px;
-  }
-  .match-col-title > span:first-child {
-    display: none;
+    font-size: 0.82rem;
+    padding: 6px 10px;
+    gap: 7px;
   }
   .evidence-thumb {
-    display: none;
+    display: block;
+    width: 48px;
+    height: 40px;
   }
   .evidence-card {
-    padding: 7px 7px;
-    gap: 5px;
-    font-size: 0.72rem;
-    border-radius: 11px;
+    padding: 9px 11px;
+    gap: 10px;
+    font-size: 0.81rem;
+    border-radius: 13px;
     border-width: 1.5px;
+  }
+  .evidence-card.matched {
+    opacity: 0.66;
   }
   .evidence-ref {
     display: inline-block;
     border-radius: 6px;
     line-height: 1.25;
-    font-size: 0.59rem;
-    padding: 2px 5px;
+    font-size: 0.66rem;
+    padding: 2px 6px;
     margin-bottom: 3px;
   }
   .port-dot {
-    width: 10px;
-    height: 10px;
+    width: 12px;
+    height: 12px;
     border-width: 2px;
-  }
-  .beam-line {
-    stroke-width: 3;
   }
 
   /* Game 2: Compact 2-Column Portals + Clean Illustrated Deck */

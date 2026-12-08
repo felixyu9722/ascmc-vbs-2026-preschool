@@ -788,7 +788,7 @@
 
     $('sceneImg').src = sc.img;
     $('sceneImg').alt = sc.titleZh;
-    $('sceneRefPill').innerHTML = `${sc.refZh} · ${sc.refEn}`;
+    $('sceneRefPill').innerHTML = `<span>📖</span> ${bi(sc.refZh, sc.refEn)}`;
     $('sceneDoneBadge').classList.toggle('hidden', !state.completedScenes.includes(sc.id));
 
     $('sceneKicker').innerHTML = bi(sc.kickerZh, sc.kickerEn);
@@ -838,9 +838,9 @@
 
     if (sc.id === 'd1_1') {
       const seals = [
-        { zh: '封印一：罪带来的隔绝', en: 'Seal 1: Brokenness', x: 24, y: 58 },
-        { zh: '封印二：黑暗的权势', en: 'Seal 2: Darkness', x: 52, y: 36 },
-        { zh: '封印三：绝望的咒诅', en: 'Seal 3: Hopelessness', x: 76, y: 54 }
+        { zh: '封印一：罪带来的隔绝', en: 'Seal 1: Brokenness', x: 24, y: 62 },
+        { zh: '封印二：黑暗的权势', en: 'Seal 2: Darkness', x: 50, y: 32 },
+        { zh: '封印三：绝望的咒诅', en: 'Seal 3: Hopelessness', x: 76, y: 62 }
       ];
       let opened = new Set();
 
@@ -911,10 +911,10 @@
 
     } else if (sc.id === 'd1_3') {
       const cities = [
-        { id: 'jer', icon: '🏛️', x: 26, y: 34, zh: '耶路撒冷（首都王宫）', en: 'Jerusalem (Royal Capital)', ok: false, tipZh: '不是这里！虽然是大卫的首都，但弥迦书预言的是更小的地方。', tipEn: 'Not here! Jerusalem was the capital, but Micah named a smaller town.' },
-        { id: 'bab', icon: '🏯', x: 84, y: 24, zh: '巴比伦（东方帝国）', en: 'Babylon (Eastern Empire)', ok: false, tipZh: '太远了！预言明确指出是在犹大地区。', tipEn: 'Too far! The prophecy points to the land of Judah.' },
-        { id: 'bet', icon: '⭐', x: 62, y: 39, zh: '伯利恒（犹大小城）', en: 'Bethlehem (Small Judean Town)', ok: true, tipZh: '🎯 精准锁定！弥迦书 5:2 提前 700 年精准指向伯利恒！', tipEn: 'Target Locked! Micah 5:2 pinpointed Bethlehem 700 years early!' },
-        { id: 'naz', icon: '🏘️', x: 34, y: 22, zh: '拿撒勒（北方村庄）', en: 'Nazareth (Northern Village)', ok: false, tipZh: '那是耶稣长大的地方，但祂出生的预言地点在南方犹大！', tipEn: 'Jesus grew up in Nazareth, but Micah named His southern birthplace!' }
+        { id: 'jer', icon: '🏛️', x: 28, y: 46, zh: '耶路撒冷（首都王宫）', en: 'Jerusalem (Royal Capital)', ok: false, tipZh: '不是这里！虽然是大卫的首都，但弥迦书预言的是更小的地方。', tipEn: 'Not here! Jerusalem was the capital, but Micah named a smaller town.' },
+        { id: 'bab', icon: '🏯', x: 78, y: 34, zh: '巴比伦（东方帝国）', en: 'Babylon (Eastern Empire)', ok: false, tipZh: '太远了！预言明确指出是在犹大地区。', tipEn: 'Too far! The prophecy points to the land of Judah.' },
+        { id: 'bet', icon: '⭐', x: 62, y: 46, zh: '伯利恒（犹大小城）', en: 'Bethlehem (Small Judean Town)', ok: true, tipZh: '🎯 精准锁定！弥迦书 5:2 提前 700 年精准指向伯利恒！', tipEn: 'Target Locked! Micah 5:2 pinpointed Bethlehem 700 years early!' },
+        { id: 'naz', icon: '🏘️', x: 42, y: 34, zh: '拿撒勒（北方村庄）', en: 'Nazareth (Northern Village)', ok: false, tipZh: '那是耶稣长大的地方，但祂出生的预言地点在南方犹大！', tipEn: 'Jesus grew up in Nazareth, but Micah named His southern birthplace!' }
       ];
       let curTarget = { x: 48, y: 46, state: 'idle', labelZh: '雷达待命扫描中…', labelEn: 'Radar Ready...' };
 
@@ -1064,9 +1064,9 @@
     } else if (sc.id === 'd2_3') {
       let lit = new Set();
       const zones = [
-        { zh: '夜空星域一', en: 'Sky Sector 1', x: 24, y: 24 },
-        { zh: '中央天军星海', en: 'Sky Sector 2', x: 52, y: 18 },
-        { zh: '伯利恒山谷星域', en: 'Sky Sector 3', x: 78, y: 26 }
+        { zh: '夜空星域一', en: 'Sky Sector 1', x: 23, y: 44 },
+        { zh: '中央天军星海', en: 'Sky Sector 2', x: 50, y: 66 },
+        { zh: '伯利恒山谷星域', en: 'Sky Sector 3', x: 77, y: 44 }
       ];
 
       function syncD23() {
@@ -1098,9 +1098,9 @@
 
     } else if (sc.id === 'd2_4') {
       const chests = [
-        { icon: '👑', x: 24, y: 28, badgeZh: '黄金＝尊贵君王', badgeEn: 'Gold = Royal King', zh: '黄金宝匣', en: 'Gold Chest', meaningZh: '👑 黄金＝尊贵君王（耶稣是万王之王）', meaningEn: 'Gold = Royal King (Jesus is King of Kings)' },
-        { icon: '🕊️', x: 52, y: 20, badgeZh: '乳香＝神圣祭司', badgeEn: 'Frankincense = Priest', zh: '乳香宝匣', en: 'Frankincense Chest', meaningZh: '🕊️ 乳香＝神圣大祭司（耶稣是神与人的中保）', meaningEn: 'Frankincense = Divine Priest (Mediator between God and us)' },
-        { icon: '🌿', x: 78, y: 28, badgeZh: '没药＝代赎受苦伏笔', badgeEn: 'Myrrh = Sacrifice', zh: '没药宝匣', en: 'Myrrh Chest', meaningZh: '🌿 没药＝安葬香料（伏笔预告第3天：耶稣将为世人受苦代赎！）', meaningEn: 'Myrrh = Burial Spice (Foreshadowing Day 3: Jesus’ sacrifice on the Cross!)' }
+        { icon: '👑', x: 24, y: 30, badgeZh: '黄金＝尊贵君王', badgeEn: 'Gold = Royal King', zh: '黄金宝匣', en: 'Gold Chest', meaningZh: '👑 黄金＝尊贵君王（耶稣是万王之王）', meaningEn: 'Gold = Royal King (Jesus is King of Kings)' },
+        { icon: '🕊️', x: 50, y: 58, badgeZh: '乳香＝神圣祭司', badgeEn: 'Frankincense = Priest', zh: '乳香宝匣', en: 'Frankincense Chest', meaningZh: '🕊️ 乳香＝神圣大祭司（耶稣是神与人的中保）', meaningEn: 'Frankincense = Divine Priest (Mediator between God and us)' },
+        { icon: '🌿', x: 76, y: 30, badgeZh: '没药＝代赎受苦伏笔', badgeEn: 'Myrrh = Sacrifice', zh: '没药宝匣', en: 'Myrrh Chest', meaningZh: '🌿 没药＝安葬香料（伏笔预告第3天：耶稣将为世人受苦代赎！）', meaningEn: 'Myrrh = Burial Spice (Foreshadowing Day 3: Jesus’ sacrifice on the Cross!)' }
       ];
       let opened = new Set();
 
@@ -1130,7 +1130,7 @@
       function syncD31() {
         img.style.filter = choseObey ? 'brightness(1.14) contrast(1.06)' : sawSilver ? 'brightness(0.86) saturate(0.85)' : '';
         fx.innerHTML = `
-          ${sawSilver ? `<div class="fx-medallion" style="left:24%;top:28%;border-color:#cbd5e1;color:#e2e8f0;">🪙 ${bi('30银币 · 撒迦利亚书 11:12', '30 Coins · Zechariah 11:12')}</div>` : ''}
+          ${sawSilver ? `<div class="fx-medallion" style="left:50%;top:58%;border-color:#cbd5e1;color:#e2e8f0;">🪙 ${bi('30银币 · 撒迦利亚书 11:12', '30 Coins · Zechariah 11:12')}</div>` : ''}
           ${choseObey ? `
             <div class="fx-god-rays" style="opacity:0.9"></div>
             ${spawnMotesHtml(10)}
@@ -1373,14 +1373,32 @@
     const otList = shuffle(active);
     const ntList = shuffle(active);
     let selectedOt = null;
+    let selectedNt = null;
     let matched = new Set();
     let mistakes = 0, combo = 0;
     let timeLeft = diff === 'hard' ? 80 : 0;
 
+    function formatRefBadge(refStr) {
+      const parts = refStr.split(' · ');
+      if (parts.length !== 2) return refStr;
+      if (state.lang === 'zh') return parts[0];
+      if (state.lang === 'en') return parts[1];
+      return refStr;
+    }
+
+    function isStackedMobile() {
+      return window.innerWidth <= 780;
+    }
+
+    function scrollSectionIntoView(el, block = 'start') {
+      if (!el || !isStackedMobile()) return;
+      el.scrollIntoView({ behavior: 'smooth', block });
+    }
+
     function updateLines() {
       const svg = $('g1SvgLines');
       const board = $('g1Board');
-      if (!svg || !board) return;
+      if (!svg || !board || isStackedMobile()) return;
       const bRect = board.getBoundingClientRect();
       if (bRect.width < 10) return;
       svg.setAttribute('viewBox', `0 0 ${bRect.width} ${bRect.height}`);
@@ -1412,7 +1430,44 @@
       svg.innerHTML = paths;
     }
 
+    function handlePairAttempt(pickedId, targetId, wrongBtn) {
+      if (pickedId === targetId) {
+        matched.add(targetId);
+        combo++;
+        selectedOt = null;
+        selectedNt = null;
+        if (window.JuniorAudio) window.JuniorAudio.sfx.correct(combo);
+        draw();
+        if (matched.size === count) {
+          setTimeout(() => {
+            renderVictory(mount, 'g1', '预言侦探全胜破案！', 'Prophecy Detective Cleared!',
+              `你成功配对印证了 ${count} 组跨越千年的圣经预言！`,
+              `You connected all ${count} Old-to-New Testament prophecies!`,
+              diff === 'hard' ? 120 : diff === 'normal' ? 90 : 70);
+          }, 650);
+        } else if (isStackedMobile()) {
+          showToast(`✅ 配对成功！连击 ×${combo}`, `Matched! Combo ×${combo}`);
+          setTimeout(() => {
+            const otCol = $('g1OtCol');
+            const nextCard = otCol && (otCol.querySelector('.evidence-card:not(.matched)') || otCol);
+            scrollSectionIntoView(nextCard, 'center');
+          }, 480);
+        }
+      } else {
+        mistakes++;
+        combo = 0;
+        if (wrongBtn) {
+          wrongBtn.classList.add('wrong-shake');
+          setTimeout(() => wrongBtn.classList.remove('wrong-shake'), 400);
+        }
+        if (window.JuniorAudio) window.JuniorAudio.sfx.wrong();
+      }
+    }
+
     function draw() {
+      const pickedOtObj = selectedOt ? active.find(x => x.id === selectedOt) : null;
+      const pickedNtObj = selectedNt ? active.find(x => x.id === selectedNt) : null;
+
       mount.innerHTML = `
         <div class="game-hud-strip">
           <span class="hud-stat">🔍 ${bi(`破案连线：${matched.size} / ${count}`, `Verified: ${matched.size} / ${count}`)}</span>
@@ -1422,27 +1477,45 @@
         </div>
         <div class="detective-board" id="g1Board">
           <svg class="detective-svg-layer" id="g1SvgLines"></svg>
-          <div class="detective-col">
+          <div class="detective-col" id="g1OtCol">
             <div class="match-col-title"><span>📜</span> ${bi('旧约预言证物（点选其一）', 'OT Prophecy Scrolls (Select)')}</div>
+            ${pickedNtObj ? `
+              <div class="g1-target-banner">
+                <div class="g1-target-info">
+                  <span class="g1-target-kicker">📌 ${bi('已选新约应验 · 请在下方点选对应的旧约预言：', 'Selected NT · Tap its matching OT prophecy below:')}</span>
+                  <strong>${formatRefBadge(pickedNtObj.ntRef)}</strong>
+                  <div>${bi(pickedNtObj.ntZh, pickedNtObj.ntEn)}</div>
+                </div>
+                <button class="pk-mini-btn" id="btnG1CancelNt" type="button">✕ ${bi('重选', 'Cancel')}</button>
+              </div>` : ''}
             ${otList.map(p => `
               <button class="evidence-card ot-side ${selectedOt === p.id ? 'selected' : ''} ${matched.has(p.id) ? 'matched' : ''}" data-ot="${p.id}" ${matched.has(p.id) ? 'disabled' : ''} type="button">
                 <img src="${p.img}" alt="" class="evidence-thumb" />
                 <div>
-                  <span class="evidence-ref">${p.otRef}</span>
+                  <span class="evidence-ref">${formatRefBadge(p.otRef)}</span>
                   ${bi(p.otZh, p.otEn)}
                 </div>
                 <span class="port-dot"></span>
               </button>`).join('')}
           </div>
           <div class="detective-mid-spacer"></div>
-          <div class="detective-col">
+          <div class="detective-col" id="g1NtCol">
             <div class="match-col-title"><span>✨</span> ${bi('新约应验现场（连接配对）', 'NT Fulfillments (Connect)')}</div>
+            ${pickedOtObj ? `
+              <div class="g1-target-banner">
+                <div class="g1-target-info">
+                  <span class="g1-target-kicker">📌 ${bi('已选旧约预言 · 请在下方点选对应的新约应验：', 'Selected OT · Tap its matching NT fulfillment below:')}</span>
+                  <strong>${formatRefBadge(pickedOtObj.otRef)}</strong>
+                  <div>${bi(pickedOtObj.otZh, pickedOtObj.otEn)}</div>
+                </div>
+                <button class="pk-mini-btn" id="btnG1BackOt" type="button">▴ ${bi('重选', 'Back')}</button>
+              </div>` : ''}
             ${ntList.map(p => `
-              <button class="evidence-card nt-side ${matched.has(p.id) ? 'matched' : ''}" data-nt="${p.id}" ${matched.has(p.id) ? 'disabled' : ''} type="button">
+              <button class="evidence-card nt-side ${selectedNt === p.id ? 'selected' : ''} ${matched.has(p.id) ? 'matched' : ''}" data-nt="${p.id}" ${matched.has(p.id) ? 'disabled' : ''} type="button">
                 <span class="port-dot"></span>
                 <img src="${p.img}" alt="" class="evidence-thumb" />
                 <div>
-                  <span class="evidence-ref">${p.ntRef}</span>
+                  <span class="evidence-ref">${formatRefBadge(p.ntRef)}</span>
                   ${bi(p.ntZh, p.ntEn)}
                 </div>
               </button>`).join('')}
@@ -1451,42 +1524,53 @@
 
       requestAnimationFrame(updateLines);
 
-      mount.querySelectorAll('[data-ot]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          selectedOt = btn.dataset.ot;
+      const backOtBtn = $('btnG1BackOt');
+      if (backOtBtn) {
+        backOtBtn.addEventListener('click', () => {
+          selectedOt = null;
           if (window.JuniorAudio) window.JuniorAudio.sfx.click();
           draw();
+          requestAnimationFrame(() => scrollSectionIntoView($('g1OtCol'), 'start'));
+        });
+      }
+
+      const cancelNtBtn = $('btnG1CancelNt');
+      if (cancelNtBtn) {
+        cancelNtBtn.addEventListener('click', () => {
+          selectedNt = null;
+          if (window.JuniorAudio) window.JuniorAudio.sfx.click();
+          draw();
+          requestAnimationFrame(() => scrollSectionIntoView($('g1NtCol'), 'start'));
+        });
+      }
+
+      mount.querySelectorAll('[data-ot]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const otId = btn.dataset.ot;
+          if (selectedNt) {
+            handlePairAttempt(selectedNt, otId, btn);
+            return;
+          }
+          selectedOt = otId;
+          selectedNt = null;
+          if (window.JuniorAudio) window.JuniorAudio.sfx.click();
+          draw();
+          setTimeout(() => scrollSectionIntoView($('g1NtCol'), 'start'), 120);
         });
       });
 
       mount.querySelectorAll('[data-nt]').forEach(btn => {
         btn.addEventListener('click', () => {
-          if (!selectedOt) {
-            showToast('请先在旧约预言栏点选一张证物卡！', 'Select an Old Testament card first!');
+          const ntId = btn.dataset.nt;
+          if (selectedOt) {
+            handlePairAttempt(selectedOt, ntId, btn);
             return;
           }
-          const ntId = btn.dataset.nt;
-          if (ntId === selectedOt) {
-            matched.add(ntId);
-            combo++;
-            selectedOt = null;
-            if (window.JuniorAudio) window.JuniorAudio.sfx.correct(combo);
-            draw();
-            if (matched.size === count) {
-              setTimeout(() => {
-                renderVictory(mount, 'g1', '预言侦探全胜破案！', 'Prophecy Detective Cleared!',
-                  `你用金色激光连线印证了 ${count} 组跨越千年的圣经预言！`,
-                  `You connected all ${count} Old-to-New Testament prophecies!`,
-                  diff === 'hard' ? 120 : diff === 'normal' ? 90 : 70);
-              }, 650);
-            }
-          } else {
-            mistakes++;
-            combo = 0;
-            btn.classList.add('wrong-shake');
-            if (window.JuniorAudio) window.JuniorAudio.sfx.wrong();
-            setTimeout(() => btn.classList.remove('wrong-shake'), 400);
-          }
+          selectedNt = ntId;
+          selectedOt = null;
+          if (window.JuniorAudio) window.JuniorAudio.sfx.click();
+          draw();
+          setTimeout(() => scrollSectionIntoView($('g1OtCol'), 'start'), 120);
         });
       });
     }
@@ -2052,12 +2136,12 @@
 
   /* ==================== GAME 6: 圣地地理大寻迹 (HAND-DRAWN ATLAS + TRAIL + POSTCARD!) ==================== */
   const G6_PLACES = [
-    { id: 'naz', x: 56.0, y: 14.0, img: 'images/d2_1_annunciation.jpg', zh: '拿撒勒', en: 'Nazareth', clueZh: '北方加利利山地小城：天使加百列在这里向马利亚报喜！', clueEn: 'Northern Galilean hill village where Gabriel visited Mary!' },
-    { id: 'gal', x: 73.5, y: 12.0, img: 'images/d2_2_journey_bethlehem.jpg', zh: '加利利海', en: 'Sea of Galilee', clueZh: '北方的竖琴形淡水湖，约旦河从这里蜿蜒向南流出！', clueEn: 'Northern freshwater lake feeding the winding Jordan River!' },
-    { id: 'gol', x: 51.5, y: 39.5, img: 'images/d3_2_calvary_cross.jpg', zh: '各各他与空坟墓', en: 'Golgotha & Tomb', clueZh: '耶路撒冷城西北侧山丘：耶稣在此钉十架并从园墓复活！', clueEn: 'Hillside just outside Jerusalem of the Cross & Empty Tomb!' },
-    { id: 'jer', x: 60.8, y: 43.5, img: 'images/d1_2_isaiah_scroll.jpg', zh: '耶路撒冷圣殿', en: 'Jerusalem Temple', clueZh: '中央山地金色圣殿城池！耶稣说「成了」时殿幔裂开！', clueEn: 'Walled capital with the Golden Temple whose curtain tore!' },
-    { id: 'get', x: 67.8, y: 50.5, img: 'images/d3_1_gethsemane.jpg', zh: '客西马尼园', en: 'Gethsemane', clueZh: '耶路撒冷东侧橄榄山麓，耶稣在此月下顺服祷告！', clueEn: 'Olive grove east of Jerusalem where Jesus prayed in obedience!' },
-    { id: 'bet', x: 54.5, y: 78.5, img: 'images/d1_3_bethlehem_hills.jpg', zh: '伯利恒', en: 'Bethlehem', clueZh: '耶路撒冷以南的梯田牧羊小城——弥迦预言的救主诞生地！', clueEn: 'Terraced Judean town south of Jerusalem where Jesus was born!' }
+    { id: 'naz', x: 51.0, y: 14.0, img: 'images/d2_1_annunciation.jpg', zh: '拿撒勒', en: 'Nazareth', clueZh: '北方加利利山地小城：天使加百列在这里向马利亚报喜！', clueEn: 'Northern Galilean hill village where Gabriel visited Mary!' },
+    { id: 'gal', x: 76.5, y: 13.0, img: 'images/d2_2_journey_bethlehem.jpg', zh: '加利利海', en: 'Sea of Galilee', clueZh: '北方的竖琴形淡水湖，约旦河从这里蜿蜒向南流出！', clueEn: 'Northern freshwater lake feeding the winding Jordan River!' },
+    { id: 'gol', x: 44.0, y: 31.0, img: 'images/d3_2_calvary_cross.jpg', zh: '各各他与空坟墓', en: 'Golgotha & Tomb', clueZh: '耶路撒冷城西北侧山丘：耶稣在此钉十架并从园墓复活！', clueEn: 'Hillside just outside Jerusalem of the Cross & Empty Tomb!' },
+    { id: 'jer', x: 58.5, y: 46.0, img: 'images/d1_2_isaiah_scroll.jpg', zh: '耶路撒冷圣殿', en: 'Jerusalem Temple', clueZh: '中央山地金色圣殿城池！耶稣说「成了」时殿幔裂开！', clueEn: 'Walled capital with the Golden Temple whose curtain tore!' },
+    { id: 'get', x: 72.5, y: 61.0, img: 'images/d3_1_gethsemane.jpg', zh: '客西马尼园', en: 'Gethsemane', clueZh: '耶路撒冷东侧橄榄山麓，耶稣在此月下顺服祷告！', clueEn: 'Olive grove east of Jerusalem where Jesus prayed in obedience!' },
+    { id: 'bet', x: 54.5, y: 80.0, img: 'images/d1_3_bethlehem_hills.jpg', zh: '伯利恒', en: 'Bethlehem', clueZh: '耶路撒冷以南的梯田牧羊小城——弥迦预言的救主诞生地！', clueEn: 'Terraced Judean town south of Jerusalem where Jesus was born!' }
   ];
 
   function startG6(mount, diff) {
