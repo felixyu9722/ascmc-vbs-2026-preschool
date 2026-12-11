@@ -463,6 +463,138 @@ body.lang-both .t-en {
 .go-arrow { font-size: 1.35rem; font-weight: 900; flex-shrink: 0; transition: transform 0.2s; }
 .entrance-card:hover .go-arrow { transform: translateX(5px); }
 
+/* ==================== FEATURED BIBLE JIGSAW STUDIO CARD ==================== */
+.puzzle-feature-card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(16, 33, 74, 0.94), rgba(24, 24, 68, 0.92));
+  border: 2px solid rgba(56, 189, 248, 0.5);
+  box-shadow: 0 18px 44px rgba(2, 6, 23, 0.55), 0 0 28px rgba(56, 189, 248, 0.14);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  transition: transform 0.22s ease, border-color 0.22s, box-shadow 0.22s;
+}
+.puzzle-feature-card:hover {
+  transform: translateY(-4px);
+  border-color: #fde047;
+  box-shadow: 0 22px 50px rgba(245, 184, 65, 0.24);
+}
+.puzzle-art-collage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 5px;
+  padding: 10px;
+  background: rgba(8, 16, 38, 0.72);
+  text-decoration: none;
+  min-height: 230px;
+}
+.collage-main, .collage-side img {
+  border-radius: 14px;
+  overflow: hidden;
+}
+.collage-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+.collage-side {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 5px;
+}
+.collage-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+.puzzle-feature-card:hover .collage-main img,
+.puzzle-feature-card:hover .collage-side img {
+  transform: scale(1.04);
+}
+.puzzle-float-badge {
+  bottom: 16px;
+  left: 18px;
+  border-color: #38bdf8;
+}
+
+.puzzle-feature-body {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 11px;
+}
+.puzzle-new-pill {
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(168, 85, 247, 0.26));
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  color: #e0f2fe;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.puzzle-feature-title {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: #fef08a;
+}
+.puzzle-feature-title .t-zh {
+  font-family: 'ZCOOL KuaiLe', 'Noto Sans SC', sans-serif;
+  letter-spacing: 0.03em;
+}
+.puzzle-feature-title .t-en {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.98rem !important;
+  color: #bae6fd;
+}
+.puzzle-feature-desc {
+  font-size: 0.86rem;
+  color: #e2e8f0;
+  line-height: 1.48;
+}
+.puzzle-cta-row {
+  margin-top: 4px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 10px;
+}
+.puzzle-go-btn {
+  padding: 11px 14px;
+  border-radius: 15px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 900;
+  font-size: 0.9rem;
+  transition: transform 0.16s, filter 0.16s;
+}
+.puzzle-go-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+}
+.primary-play-go {
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  color: #ffffff;
+  border: 1.5px solid #f5d0fe;
+  box-shadow: 0 8px 22px rgba(236, 72, 153, 0.34);
+}
+.secondary-pdf-go {
+  background: rgba(16, 185, 129, 0.22);
+  color: #a7f3d0;
+  border: 1.5px solid #34d399;
+  justify-content: center;
+}
+
 /* ==================== CAMP INFO & CHURCH CONTACT PANEL ==================== */
 .camp-info-panel {
   border-radius: 24px;
@@ -696,6 +828,8 @@ body.lang-both .t-en {
 @media (max-width: 980px) {
   .info-cards-row { grid-template-columns: 1fr; }
   .activities-strip { grid-template-columns: repeat(3, 1fr); }
+  .puzzle-feature-card { grid-template-columns: 1fr; }
+  .puzzle-art-collage { min-height: 195px; }
 }
 
 @media (max-width: 720px) {
@@ -759,6 +893,14 @@ body.lang-both .t-en {
   .entrance-title { font-size: 1.55rem; }
   .entrance-desc { font-size: 0.84rem; }
   .entrance-go-btn { padding: 11px 14px; font-size: 0.94rem; }
+
+  .puzzle-feature-card { border-radius: 20px; }
+  .puzzle-art-collage { padding: 8px; min-height: 175px; }
+  .puzzle-feature-body { padding: 14px 16px 16px; gap: 10px; }
+  .puzzle-feature-title { font-size: 1.48rem; }
+  .puzzle-feature-desc { font-size: 0.83rem; }
+  .puzzle-cta-row { grid-template-columns: 1fr; gap: 9px; }
+  .puzzle-go-btn { padding: 11px 14px; font-size: 0.9rem; }
 
   .camp-info-panel { padding: 14px; gap: 12px; }
   .info-cards-row { gap: 9px; }

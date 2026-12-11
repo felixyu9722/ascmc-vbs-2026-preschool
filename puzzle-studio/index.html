@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>圣经救赎拼图乐园 · 在线拼图 & A4打印/PDF｜亚罗士打华人卫理公会 2026 VBS</title>
+  <meta name="description" content="亚罗士打华人卫理公会 2026 主日学圣经学校《上帝永不改变的救赎计划》互动拼图乐园：7幅主题圣经插画，4至24片分级在线触控拼图，支持A4参考图打印与300DPI印刷店高清PDF导出。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=Outfit:wght@500;600;700;800&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="puzzle.css?v=1" />
+</head>
+<body class="lang-both">
+  <!-- Ambient Starlight & Bokeh Background (Hidden in @media print) -->
+  <canvas id="studioBgCanvas" class="no-print" aria-hidden="true"></canvas>
+  <div id="studioBurstLayer" class="click-burst-layer no-print" aria-hidden="true"></div>
+  <div id="dragGhostLayer" class="drag-ghost-layer no-print" aria-hidden="true"></div>
+
+  <!-- Soft Background Music Reusing Portal BGM -->
+  <audio id="studioBgmAudio" src="../portal/portal-bgm.mp3?v=4" loop preload="none"></audio>
+
+  <!-- ==================== TOP HEADER BAR ==================== -->
+  <header class="studio-topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand-left">
+        <a href="../index.html" class="back-portal-btn" title="返回营会总入口 / Back to Main Portal">
+          <span class="back-ico">←</span>
+          <span class="bi-stack">
+            <span class="t-zh">返回主网页</span>
+            <span class="t-en">Main Portal</span>
+          </span>
+        </a>
+        <div class="studio-brand-title">
+          <span class="brand-badge-ico">🧩</span>
+          <div class="bi-stack">
+            <span class="t-zh">圣经救赎拼图乐园</span>
+            <span class="t-en">Bible Salvation Jigsaw Studio</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="lang-switch" role="group" aria-label="语言切换">
+          <button class="lang-btn" data-lang="zh" type="button">中文</button>
+          <button class="lang-btn active" data-lang="both" type="button">中+EN</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+        </div>
+
+        <button class="top-pill" id="btnStudioMusic" type="button" title="背景音乐 / BGM">
+          <span id="studioMusicIcon">🔇</span>
+          <span class="bi-stack">
+            <span class="t-zh">音乐</span>
+            <span class="t-en">BGM</span>
+          </span>
+        </button>
+
+        <button class="top-pill active" id="btnStudioSfx" type="button" title="拼图音效 / Sound Effects">
+          <span id="studioSfxIcon">🔊</span>
+          <span class="bi-stack">
+            <span class="t-zh">音效</span>
+            <span class="t-en">SFX</span>
+          </span>
+        </button>
+
+        <button class="top-pill hide-xs" id="btnStudioFullscreen" type="button" title="全屏模式 / Fullscreen">
+          <span id="studioFsIcon">⛶</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Mode Tabs: Play Online vs Print A4 / Export PDF -->
+    <div class="mode-tabs-bar">
+      <button class="mode-main-tab active" data-studio-tab="play" id="tabBtnPlay" type="button">
+        <span class="tab-ico">🎮</span>
+        <span class="bi-stack">
+          <span class="t-zh">在线互动拼图</span>
+          <span class="t-en">Play Jigsaw Online</span>
+        </span>
+      </button>
+      <button class="mode-main-tab" data-studio-tab="print" id="tabBtnPrint" type="button">
+        <span class="tab-ico">🖨️</span>
+        <span class="bi-stack">
+          <span class="t-zh">打印参考图 &amp; 输出 PDF</span>
+          <span class="t-en">Print A4 Reference &amp; PDF</span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== TAB 1: INTERACTIVE ONLINE JIGSAW GAME ==================== -->
+  <main id="viewPlay" class="studio-view active no-print">
+    <div class="play-container">
+      <!-- 1. Artwork Gallery Selector Strip -->
+      <section class="gallery-card" aria-label="选择拼图图画">
+        <div class="gallery-head">
+          <div class="gallery-title">
+            <span>🎨</span>
+            <span class="bi-stack">
+              <span class="t-zh">选择一幅圣经图画开始拼图（共 7 幅主题插画）：</span>
+              <span class="t-en">Choose a Bible Illustration to Play (7 Salvation Plan Artworks):</span>
+            </span>
+          </div>
+          <div class="gallery-actions">
+            <span class="trophy-pill" id="solvedCounterPill">🏆 0 / 7</span>
+            <label class="custom-upload-pill" title="上传自己手机或电脑里的图片玩拼图">
+              <span>📷</span>
+              <span class="bi-stack">
+                <span class="t-zh">自选图片</span>
+                <span class="t-en">My Photo</span>
+              </span>
+              <input type="file" id="inpPlayCustomImg" accept="image/*" style="display:none;" />
+            </label>
+          </div>
+        </div>
+        <div class="thumb-strip" id="playThumbStrip"></div>
+      </section>
+
+      <!-- 2. Difficulty & Helper Toolbar -->
+      <section class="controls-bar-card">
+        <div class="diff-group" role="group" aria-label="拼图片数难度">
+          <span class="diff-label">
+            <span class="bi-stack">
+              <span class="t-zh">难度片数：</span>
+              <span class="t-en">Pieces:</span>
+            </span>
+          </span>
+          <div class="diff-pills" id="diffPillsRow">
+            <button type="button" class="diff-pill" data-dims="2x2">4片</button>
+            <button type="button" class="diff-pill" data-dims="3x2">6片</button>
+            <button type="button" class="diff-pill active" data-dims="3x3">9片</button>
+            <button type="button" class="diff-pill" data-dims="4x3">12片</button>
+            <button type="button" class="diff-pill" data-dims="4x4">16片</button>
+            <button type="button" class="diff-pill challenge-diff" data-dims="6x4">24片⭐</button>
+          </div>
+        </div>
+
+        <div class="helper-btns-row">
+          <button type="button" class="tool-chip ref-chip" id="btnOpenRefModal">
+            <span>🖼️</span>
+            <span class="bi-stack">
+              <span class="t-zh">看完整参考图</span>
+              <span class="t-en">Reference Art</span>
+            </span>
+          </button>
+
+          <button type="button" class="tool-chip active" id="btnToggleGhost">
+            <span id="ghostEyeIcon">👁️</span>
+            <span class="bi-stack">
+              <span class="t-zh" id="ghostTxtZh">底图浅影：开</span>
+              <span class="t-en" id="ghostTxtEn">Guide: ON</span>
+            </span>
+          </button>
+
+          <button type="button" class="tool-chip hint-chip" id="btnGiveHint">
+            <span>💡</span>
+            <span class="bi-stack">
+              <span class="t-zh">提示一块</span>
+              <span class="t-en">Hint</span>
+            </span>
+          </button>
+
+          <button type="button" class="tool-chip" id="btnRandomPuzzle">
+            <span>🎲</span>
+            <span class="bi-stack">
+              <span class="t-zh">换一幅</span>
+              <span class="t-en">Next</span>
+            </span>
+          </button>
+
+          <button type="button" class="tool-chip" id="btnRestartPuzzle">
+            <span>🔄</span>
+            <span class="bi-stack">
+              <span class="t-zh">重玩</span>
+              <span class="t-en">Reset</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Active Puzzle Header + Live Progress & Instruction Banner -->
+      <section class="workspace-grid">
+        <!-- Left / Top: Jigsaw Frame Board -->
+        <div class="board-column" id="boardColumn">
+          <div class="board-status-strip">
+            <div class="current-story-meta">
+              <span class="story-tag-badge" id="playStoryBadge">DAY 1</span>
+              <div class="bi-stack">
+                <span class="t-zh story-name-zh" id="playStoryTitleZh"></span>
+                <span class="t-en story-name-en" id="playStoryTitleEn"></span>
+              </div>
+            </div>
+            <div class="live-metrics">
+              <span class="metric-chip" id="metricProgress">🧩 0 / 9</span>
+              <span class="metric-chip" id="metricTimer">⏱️ 00:00</span>
+            </div>
+          </div>
+
+          <!-- Pinned Interactive Tip Banner when a piece is selected via Tap -->
+          <div class="tap-clue-banner hidden" id="tapClueBanner">
+            <span class="clue-pulse">✨</span>
+            <div class="bi-stack">
+              <span class="t-zh">已选中拼图块！请直接点击画框里对应的格子放入（或拖曳拼图块吸附）</span>
+              <span class="t-en">Piece selected! Tap its matching spot on the board to place it!</span>
+            </div>
+            <button type="button" class="clue-cancel-btn" id="btnCancelSelect">取消</button>
+          </div>
+
+          <div class="jigsaw-board-wrap" id="jigsawBoardWrap">
+            <svg id="jigsawBoardSvg" class="jigsaw-board-svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid meet"></svg>
+            <div id="boardHitGrid" class="board-hit-grid"></div>
+          </div>
+
+          <!-- Scripture Memory Bar Under Board -->
+          <div class="scripture-bar">
+            <button type="button" class="speak-verse-btn" id="btnSpeakVerse" title="朗读圣经金句 / Read Scripture">
+              <span>🔊</span>
+            </button>
+            <div class="bi-stack scripture-text-wrap">
+              <span class="t-zh" id="playVerseZh"></span>
+              <span class="t-en" id="playVerseEn"></span>
+            </div>
+            <button type="button" class="quick-print-this-btn" id="btnPrintCurrent" title="打印这幅参考图或导出PDF">
+              <span>🖨️</span>
+              <span class="bi-stack">
+                <span class="t-zh">打印此图</span>
+                <span class="t-en">Print / PDF</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right / Bottom: Scrambled Jigsaw Pieces Tray OR Completion Celebration Panel -->
+        <div class="tray-column">
+          <div class="tray-panel" id="trayPanel">
+            <div class="tray-header">
+              <div class="bi-stack">
+                <span class="t-zh">🧩 待拼碎片盒（可「拖曳到画板」或「先点碎片、再点画板」）</span>
+                <span class="t-en">Puzzle Pieces (Drag onto board, OR tap a piece then tap its spot)</span>
+              </div>
+              <button type="button" class="shuffle-mini-btn" id="btnShuffleTray" title="打乱碎片顺序">🔀 整理</button>
+            </div>
+            <div class="pieces-tray-grid" id="piecesTrayGrid"></div>
+          </div>
+
+          <!-- Victory & Seek-and-Count Treasure Panel (Shown on Completion!) -->
+          <div class="victory-panel hidden" id="victoryPanel">
+            <div class="victory-crown">🎉🏆✨</div>
+            <h2 class="victory-title">
+              <span class="bi-stack bi-center">
+                <span class="t-zh" id="victoryTitleZh">太棒了！拼图圆满完成！</span>
+                <span class="t-en" id="victoryTitleEn">Awesome! Puzzle Completed!</span>
+              </span>
+            </h2>
+            <div class="victory-stats" id="victoryStatsLine"></div>
+
+            <div class="victory-verse-card">
+              <div class="bi-stack">
+                <span class="t-zh" id="victoryVerseZh"></span>
+                <span class="t-en" id="victoryVerseEn"></span>
+              </div>
+              <button type="button" class="victory-voice-btn" id="btnVictorySpeak">🔊 听金句朗读 Listen</button>
+            </div>
+
+            <!-- Interactive Seek-and-Count Checklist for Challenge Artworks (#6 & #7) -->
+            <div class="seek-treasure-box hidden" id="victorySeekBox">
+              <div class="seek-head">
+                <span>🔍</span>
+                <div class="bi-stack">
+                  <span class="t-zh">进阶眼力寻宝：在拼好的画里找一找、数一数（找到就打勾 ✓）：</span>
+                  <span class="t-en">Seek &amp; Count Bonus Quest! Spot and tick each hidden detail in the artwork:</span>
+                </div>
+              </div>
+              <div class="seek-checklist" id="victorySeekList"></div>
+            </div>
+
+            <div class="victory-actions">
+              <button type="button" class="v-btn v-btn-gold" id="btnNextUnsolved">
+                <span>➡️</span>
+                <span class="bi-stack">
+                  <span class="t-zh">挑战下一幅拼图</span>
+                  <span class="t-en">Next Puzzle</span>
+                </span>
+              </button>
+              <button type="button" class="v-btn v-btn-emerald" id="btnLevelUpPieces">
+                <span>⬆️</span>
+                <span class="bi-stack">
+                  <span class="t-zh">升级更多片数再战</span>
+                  <span class="t-en">Try More Pieces</span>
+                </span>
+              </button>
+              <button type="button" class="v-btn v-btn-glass" id="btnVictoryPrint">
+                <span>🖨️</span>
+                <span class="bi-stack">
+                  <span class="t-zh">打印参考图 / 下载PDF</span>
+                  <span class="t-en">Print A4 / Save PDF</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== TAB 2: PRINT A4 REFERENCE & EXPORT 300-DPI PDF ==================== -->
+  <section id="viewPrint" class="studio-view">
+    <div class="print-control-panel no-print">
+      <div class="print-panel-inner">
+        <div class="print-top-row">
+          <div>
+            <h2 class="print-h2">
+              <span class="bi-stack">
+                <span class="t-zh">🖨️ A4 拼图参考图打印 &amp; 印刷店高清 PDF 一键导出</span>
+                <span class="t-en">A4 Full-Color Reference Sheet &amp; 300-DPI Print-Shop PDF Generator</span>
+              </span>
+            </h2>
+            <div class="print-sub-note">
+              <span class="bi-stack">
+                <span class="t-zh">自由勾选图片：可单独打印「A4 完整彩色参考图」给学生对照，也可连同「裁剪虚线拼图卡」一键输出 300 DPI 标准 PDF 拿去打印店彩印！</span>
+                <span class="t-en">Select any artworks to print A4 Reference Sheets or Dashed Cutout Puzzle Cards, or export a 300-DPI A4 Landscape PDF for commercial print shops!</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="print-main-actions">
+            <button type="button" class="btn-export-pdf" id="btnExportPdf">
+              <span>📥</span>
+              <span class="bi-stack">
+                <span class="t-zh">输出高清 PDF（拿去店打印）</span>
+                <span class="t-en">Download High-Res PDF</span>
+              </span>
+            </button>
+            <button type="button" class="btn-direct-print" id="btnBrowserPrint">
+              <span>🖨️</span>
+              <span class="bi-stack">
+                <span class="t-zh">直接打印 A4</span>
+                <span class="t-en">Print A4 Now</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 1: Multi-select Images -->
+        <div class="print-step-box">
+          <div class="print-step-head">
+            <span class="step-badge-title">
+              <span class="bi-stack">
+                <span class="t-zh">① 点击勾选要打印/导出 PDF 的图画（每张可单独选片数）：</span>
+                <span class="t-en">1. Select Pictures to Print / Export PDF (Customize pieces per image):</span>
+              </span>
+            </span>
+            <div class="print-quick-btns">
+              <button type="button" class="p-mini-btn" id="btnPrintSelAll">☑ 全选 7 张</button>
+              <button type="button" class="p-mini-btn" id="btnPrintSelBasic">🎨 前 5 张常规款</button>
+              <button type="button" class="p-mini-btn" id="btnPrintSelChal">⭐ 2 张挑战款</button>
+              <button type="button" class="p-mini-btn" id="btnPrintSelNone">☐ 清空</button>
+              <label class="p-mini-btn upload-accent" style="cursor:pointer;">
+                ➕ 添加自选图片
+                <input type="file" id="inpPrintCustomImg" accept="image/*" multiple style="display:none;" />
+              </label>
+            </div>
+          </div>
+          <div id="printPickerGrid" class="print-picker-grid"></div>
+        </div>
+
+        <!-- Step 2: Page Modes & Layout Settings -->
+        <div class="print-step-box">
+          <div class="print-step-head">
+            <span class="step-badge-title">
+              <span class="bi-stack">
+                <span class="t-zh">② 勾选要生成的 A4 页面类型（可单选「参考图」，也可多项一起打包进 PDF）：</span>
+                <span class="t-en">2. Choose A4 Page Types (Combine Reference Sheets, Cutout Cards &amp; Base Mats):</span>
+              </span>
+            </span>
+          </div>
+
+          <div class="print-modes-grid">
+            <label class="p-mode-card checked" id="boxModeRef">
+              <input type="checkbox" id="chkModeRef" checked />
+              <div class="bi-stack">
+                <span class="t-zh"><strong>🖼️ A4 完整彩色参考图（无裁剪虚线）</strong><br><small>完整高清原图，摆在桌面或贴白板供学生对照着拼图</small></span>
+                <span class="t-en"><strong>Full-Color Reference Sheet (No Cut Lines)</strong><br><small>Clean full picture for students to view while piecing together</small></span>
+              </div>
+            </label>
+
+            <label class="p-mode-card checked" id="boxModeCut">
+              <input type="checkbox" id="chkModeCut" checked />
+              <div class="bi-stack">
+                <span class="t-zh"><strong>✂️ 剪裁用彩色拼图卡（带裁剪虚线）</strong><br><small>建议 200g–250g 厚卡纸彩印（可过塑），沿虚线剪成拼图块</small></span>
+                <span class="t-en"><strong>Cuttable Jigsaw Sheet (With Dashed Cut Lines)</strong><br><small>Print on 200–250gsm cardstock &amp; cut along dashed guides</small></span>
+              </div>
+            </label>
+
+            <label class="p-mode-card" id="boxModeMat">
+              <input type="checkbox" id="chkModeMat" />
+              <div class="bi-stack">
+                <span class="t-zh"><strong>🧩 26% 浅色对位底板纸（不剪开）</strong><br><small>适合 4–5 岁低龄幼儿：把剪好的彩片直接摆在浅色底图上对位</small></span>
+                <span class="t-en"><strong>26% Faded Base Mat (Do Not Cut)</strong><br><small>For ages 4–5: place cutout pieces directly onto matching faded guide</small></span>
+              </div>
+            </label>
+          </div>
+
+          <div class="print-options-bar">
+            <label class="p-opt-item">
+              <span>🖼️ 参考图排版：</span>
+              <select id="selRefLayout">
+                <option value="1" selected>1 页 1 张（A4 满版大参考图）</option>
+                <option value="2">1 页 2 张（对开中号参考卡）</option>
+                <option value="4">1 页 4 张（四格桌面小参考卡）</option>
+              </select>
+            </label>
+
+            <label class="p-opt-item">
+              <span>✂️ 批量设片数：</span>
+              <select id="selGlobalPieces">
+                <option value="2x2">4片 (2×2 · 启蒙)</option>
+                <option value="3x2">6片 (3×2 · 4岁)</option>
+                <option value="3x3" selected>9片 (3×3 · 5岁)</option>
+                <option value="4x3">12片 (4×3 · 5-6岁)</option>
+                <option value="4x4">16片 (4×4 · 进阶)</option>
+                <option value="5x4">20片 (5×4 · 高手)</option>
+                <option value="6x4">24片 (6×4 · 终极)</option>
+              </select>
+            </label>
+
+            <label class="p-opt-item">
+              <span>〰️ 裁剪虚线：</span>
+              <select id="selCutStyle">
+                <option value="line" selected>直线方格虚线（裁纸刀快切）</option>
+                <option value="jig">凹凸拼图弧线（趣味剪裁）</option>
+                <option value="none">不印虚线（纯彩图自由剪）</option>
+              </select>
+            </label>
+
+            <label class="p-opt-item">
+              <span>🏷️ 标题金句栏：</span>
+              <select id="selHeaderMode">
+                <option value="with_text" selected>保留营会标题 ＋ 圣经金句</option>
+                <option value="clean">纯大图满版（无文字最大化）</option>
+              </select>
+            </label>
+
+            <label class="p-opt-item">
+              <span>📄 PDF 清晰度：</span>
+              <select id="selPdfDpi">
+                <option value="300" selected>印刷店超清 300 DPI</option>
+                <option value="200">标准高清 200 DPI（体积较小）</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="print-preview-banner no-print" id="printPreviewSummary"></div>
+    <div id="sheetsMount" class="sheets-mount"></div>
+  </section>
+
+  <!-- ==================== FULL REFERENCE IMAGE & SEEK-AND-COUNT MODAL ==================== -->
+  <div id="refModalBackdrop" class="studio-modal-backdrop hidden no-print" role="dialog" aria-modal="true">
+    <div class="studio-modal-card">
+      <div class="studio-modal-head">
+        <div class="bi-stack">
+          <span class="t-zh" id="refModalTitleZh">拼图完整参考原图</span>
+          <span class="t-en" id="refModalTitleEn">Full Reference Artwork</span>
+        </div>
+        <button type="button" class="studio-close-btn" id="btnCloseRefModal">✕</button>
+      </div>
+      <div class="studio-modal-body">
+        <div class="ref-modal-img-frame">
+          <img id="refModalImg" src="" alt="完整参考图" />
+        </div>
+        <div class="ref-modal-verse" id="refModalVerse"></div>
+        <div id="refModalSeekWrap" class="seek-treasure-box hidden">
+          <div class="seek-head">
+            <span>🔍</span>
+            <div class="bi-stack">
+              <span class="t-zh">挑战款寻宝提示（拼完可以逐一找出来数一数！）：</span>
+              <span class="t-en">Seek &amp; Count Clues (Find and count them all!):</span>
+            </div>
+          </div>
+          <div id="refModalSeekList" class="seek-checklist"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PDF EXPORT PROGRESS OVERLAY ==================== -->
+  <div id="pdfOverlay" class="studio-modal-backdrop hidden no-print">
+    <div class="pdf-progress-card">
+      <div style="font-size:2.3rem;">🖨️</div>
+      <div class="pdf-prog-title" id="pdfModalTitle">正在生成印刷店高清 A4 PDF…</div>
+      <div class="pdf-prog-track"><div class="pdf-prog-fill" id="pdfProgFill"></div></div>
+      <div class="pdf-prog-sub" id="pdfModalSub">正在准备高清画布…</div>
+    </div>
+  </div>
+
+  <footer class="studio-footer no-print">
+    <p>💝 Felix Yu 爱心制作 · 亚罗士打华人卫理公会 2026 主日学圣经学校《上帝永不改变的救赎计划》</p>
+    <p class="footer-en">Crafted with love by Felix Yu · Free &amp; Open for Sunday Schools Everywhere · Soli Deo Gloria!</p>
+  </footer>
+
+  <script src="puzzle.js?v=1"></script>
+</body>
+</html>
